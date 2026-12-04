@@ -5,7 +5,7 @@ import { SOCIAL } from './site';
 
 export const SITE_URL = 'https://www.heseos.com';
 export const SITE_NAME = 'Heseos';
-export const LEGAL_NAME = 'Heseos Technology Pvt. Ltd';
+export const LEGAL_NAME = 'Heseos Innovations Private Limited';
 export const TWITTER = '@heyheseos';
 export const OG_IMAGE = { url: '/og.png', width: 1730, height: 909, alt: 'Heseos smart home automation' };
 
