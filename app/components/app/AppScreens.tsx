@@ -44,7 +44,7 @@ export function CustomerScreen() {
 export function PartnerSignup() {
  return <div className="ws ws-photo" style={{ backgroundImage: 'linear-gradient(180deg,#070d1a55,#070d1a 62%),url(/media/app/partner-studio-4m.webp)' }}>
   <div className="ws-pad ws-signup">
-   <h4>Join the Heseos Partner <em>Network</em></h4>
+   <p className="ws-title">Join the Heseos Partner <em>Network</em></p>
    <p>Create your account and start punching quality leads.</p>
    {['Full Name', 'Mobile Number', 'Pincode (6 digits)', 'Create Password'].map((f, n) => <span key={f} className="ws-input ws-fill" style={{ '--d': `${.25 + n * .35}s` } as CSSProperties}>{f}</span>)}
    <span className="ws-check"><i><Check/></i>I agree to the <em>Terms</em> and <em>Privacy Policy</em></span>

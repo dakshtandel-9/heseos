@@ -15,7 +15,7 @@ export const PRODUCT_DIRECTORY:DirectoryCategory[]=[
    item('magnetic-touch-panel','Magnetic Touch Panel (TPM)'),
    item('touch-panel-series','Touch Panel Series (TP)'),
    item('edge-panel-series','Edge Panel Series (TEA)'),
-   item('bezzel-panel-series','Bezzel Panel Series (TPB)'),
+   item('bezel-panel-series','Bezel Panel Series (TPB)'),
    item('k-panel-series','K Panel Series (TPK)'),
   ]},
   {slug:'retrofit-modules',name:'Retrofit Modules',products:[item('smart-retrofit-module','Smart Retrofit Module','retrofit-module')]},

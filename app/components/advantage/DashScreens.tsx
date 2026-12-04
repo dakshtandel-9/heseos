@@ -36,7 +36,7 @@ const Card = ({ title, meta, className = '', children }: { title: string; meta?:
   <section className={`dsh-card ${className}`}><h5>{title}{meta}</h5>{children}</section>;
 
 const Kpi = ({ label, value, unit, i, tone = '', live = false }: { label: string; value: string; unit?: string; i: number; tone?: string; live?: boolean }) =>
-  <div className={`dsh-card dsh-kpi ${tone}`} style={v({ '--i': i })}><span>{live && <i className="dsh-live" />}{label}</span><b>{value}{unit && <small>{unit}</small>}</b></div>;
+  <div className={`dsh-card dsh-kpi ${tone}`} style={v({ '--i': i })}><span>{live && <i className="dsh-live" />}{label}</span><b>{value}{unit && <small>{'\u00a0'}{unit}</small>}</b></div>;
 
 const Legend = ({ items }: { items: [string, string][] }) =>
   <span className="dsh-leg">{items.map(([name, c]) => <span key={name}><i style={v({ '--c': c })} />{name}</span>)}</span>;
@@ -133,12 +133,12 @@ const POWER = Array.from({ length: 97 }, (_, i) => {
 });
 const FROM_GRID = [12, 105, 78, 92, 86, 84, 88, 61, 38, 16, 12, 14, 30, 6];
 const TO_GRID = [5, 0, 0, 0, 9, 0, 14, 8, 0, 11, 0, 6, 0, 0];
-const DETAIL: [string, string, string][] = [['Bill', '₹0', '₹189.07'], ['Income', '₹0', '₹0'], ['Exported energy', '0 kWh', '53.09 kWh'], ['Grid consumption', '0 kWh', '822.05 kWh'], ['Peak', '0 kWh', '0 kWh'], ['Off-peak', '0 kWh', '0 kWh'], ['Standard', '0 kWh', '822.05 kWh']];
+const DETAIL: [string, string, string][] = [['Bill', '₹4.23', '₹189.07'], ['Income', '₹0', '₹0'], ['Exported energy', '1.2 kWh', '53.09 kWh'], ['Grid consumption', '18.4 kWh', '822.05 kWh'], ['Peak', '0 kWh', '0 kWh'], ['Off-peak', '0 kWh', '0 kWh'], ['Standard', '18.4 kWh', '822.05 kWh']];
 export function EnergyDash() {
   return <Shell kind="energy" title="Power consumption analytics" sub="SHEMS: Smart Home Energy Management System">
     <div className="dsh-row k5">
       <Kpi i={0} live label="Power now" value="3.074" unit="kW" />
-      <Kpi i={1} label="Today's energy" value="0" unit="kWh" />
+      <Kpi i={1} label="Today’s energy" value="18.4" unit="kWh" />
       <Kpi i={2} label="This month" value="822.05" unit="kWh" />
       <Kpi i={3} label="This year" value="3,011.26" unit="kWh" />
       <Kpi i={4} label="Total energy" value="10.69" unit="MWh" />

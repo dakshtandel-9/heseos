@@ -54,7 +54,8 @@ export default async function FamilyPage({params}:Params){
   {icon:ShieldCheck,title:'Covered from day one.',body:p.warranty?`${p.warranty} warranty. Full terms come with your quote.`:'Warranty terms come with your quote.'},
   {icon:MessageCircle,title:'Help when you need it.',body:'Questions about compatibility or setup? Our team is a message away.',link:{label:'Chat on WhatsApp',href:contact.whatsapp,external:true}},
  ];
- const specs=[...p.specs,...(p.highlights?.length?[{label:'Features',value:p.highlights.join(', ')}]:[]),...(p.worksWith?[{label:'Works with',value:p.worksWith.join(', ')}]:[]),...(install?[{label:'Installation',value:install}]:[]),...(p.warranty?[{label:'Warranty',value:p.warranty}]:[])];
+ // Rows already in the brochure specs (Warranty, Works with…) are not added a second time.
+ const specs=[...p.specs,...(p.highlights?.length?[{label:'Features',value:p.highlights.join(', ')}]:[]),...(p.worksWith?[{label:'Works with',value:p.worksWith.join(', ')}]:[]),...(install?[{label:'Installation',value:install}]:[]),...(p.warranty?[{label:'Warranty',value:p.warranty}]:[])].filter((x,i,all)=>all.findIndex(y=>y.label===x.label)===i);
 
  const ld=[
   {'@context':'https://schema.org','@type':'Product','@id':abs(path)+'#product',name:p.name,description:p.summary,url:abs(path),image:[p.image,...gallery].filter(Boolean).slice(0,10).map(abs),sku:p.code??p.slug,...(models.length?{mpn:models[0].model}:{}),category:rangeName,brand:{'@type':'Brand',name:SITE_NAME},manufacturer:{'@id':ORG_ID}},

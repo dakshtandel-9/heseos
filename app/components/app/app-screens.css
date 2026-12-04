@@ -49,7 +49,7 @@
 .ws-steps em{width:3.4em;height:2px;background:#1f2c47}.ws-steps em.done{background:var(--wa-or)}
 .ws-photo{background-size:cover;background-position:center}
 .ws-signup{margin-top:auto;padding-bottom:1.6em}
-.ws-signup h4{font-size:1.55em;line-height:1.1;letter-spacing:-.035em}.ws-signup h4 em{color:var(--wa-or);font-style:normal}
+.ws-signup .ws-title{font-size:1.55em;line-height:1.1;letter-spacing:-.035em}.ws-signup .ws-title em{color:var(--wa-or);font-style:normal}
 .ws-signup p{margin:.4em 0 .8em;color:#c4ccda;font-size:.82em}
 .ws-signup .ws-input{margin-bottom:.45em;color:#8f9bb3;background:#0c1528d9}
 .ws-check{display:flex;align-items:center;gap:.5em;font-size:.72em;color:#c4ccda}.ws-check i{display:grid;place-items:center;width:1.4em;height:1.4em;border-radius:.3em;background:var(--wa-or);color:#fff}.ws-check em{color:var(--wa-or);font-style:normal;font-weight:700}

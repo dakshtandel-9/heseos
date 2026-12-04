@@ -34,7 +34,7 @@
 .rg-hero h1{max-width:700px;margin:0;font-size:clamp(46px,6vw,82px);font-weight:600;line-height:.98;letter-spacing:-.055em;text-wrap:balance}
 .rg-tagline{max-width:560px;margin-top:18px;font-size:clamp(19px,1.8vw,24px);font-weight:500;line-height:1.25;letter-spacing:-.025em;color:#f5f3ef}
 .rg-desc{max-width:520px;margin:12px 0 30px;color:#e9e5dec2;font-size:15px;line-height:1.55}
-.rg-caption{position:absolute;right:20px;bottom:14px;color:#ffffff8f;font-size:9px;letter-spacing:.03em}
+.rg-caption{position:absolute;right:20px;bottom:14px;color:#ffffffd9;font-size:12px;letter-spacing:.03em;text-shadow:0 1px 3px #0009}
 
 /* Facts strip */
 .rg-facts{background:#101110;color:#f5f3ef}
@@ -43,7 +43,7 @@
 .rg-facts-grid>div{display:grid;grid-template-columns:20px 1fr;column-gap:12px;align-content:center;min-height:96px;padding:18px 24px 18px 0}
 .rg-facts-grid>div+div{padding-left:24px;border-left:1px solid #ffffff1f}
 .rg-facts-grid svg{grid-row:span 2;margin-top:2px;color:#ff8a4d}
-.rg-facts-grid dt{color:#e1dfd98c;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.rg-facts-grid dt{color:#e1dfd9cc;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
 .rg-facts-grid dd{margin:4px 0 0;font-size:14px;line-height:1.4}
 
 /* Range */
@@ -57,7 +57,7 @@
 .rg-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
 .rg-card-image{position:relative;display:block;aspect-ratio:1;overflow:hidden}
 .rg-card:hover .rg-photo img:not(.rg-photo-fill){transform:scale(1.04)}
-.rg-code{position:absolute;top:14px;left:14px;padding:5px 10px;border-radius:999px;background:#151515d9;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;backdrop-filter:blur(6px)}
+.rg-code{position:absolute;top:14px;left:14px;padding:5px 10px;border-radius:999px;background:#151515;color:#fff;font-size:12px;font-weight:700;letter-spacing:.08em;backdrop-filter:blur(6px)}
 .rg-card-body{display:flex;flex:1;flex-direction:column;gap:8px;padding:20px 20px 18px}
 .rg-card-body>strong{font-size:19px;font-weight:600;line-height:1.2;letter-spacing:-.025em}
 .rg-card-tagline{color:#5d5a54;font-size:14px;line-height:1.45}
@@ -104,7 +104,7 @@
 .rg-feature-list strong{color:#151515;font-weight:600}
 .rg-feature-specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:26px 0 30px;border-top:1px solid #1515151f}
 .rg-feature-specs>div{padding:14px 16px 14px 0;border-bottom:1px solid #1515151f}
-.rg-feature-specs dt{color:#8a857c;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.rg-feature-specs dt{color:#66625b;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
 .rg-feature-specs dd{margin:4px 0 0;font-size:14px;line-height:1.4}
 
 
@@ -185,7 +185,7 @@
  .rg-tagline{font-size:19px}
  .rg-desc{font-size:14px;margin-bottom:24px}
  .rg-actions .rg-btn{flex:1 1 auto}
- .rg-caption{right:12px;bottom:10px;font-size:8px}
+ .rg-caption{right:12px;bottom:10px;font-size:12px}
  .rg-facts-grid,.rg-facts-grid[data-count]{--n:1}
  .rg-facts-grid>div,.rg-facts-grid[data-count]>div:nth-child(n){min-height:0;padding:16px 0;border-left:0}
  .rg-facts-grid>div+div,.rg-facts-grid[data-count]>div+div{border-top:1px solid #ffffff1f}
@@ -193,7 +193,7 @@
  .rg-grid,.rg-grid[data-count="2"],.rg-grid[data-count="4"]{grid-template-columns:1fr;gap:14px}
  .rg-card{display:grid;grid-template-columns:120px 1fr;border-radius:18px}
  .rg-card-image{aspect-ratio:auto;min-height:100%}
- .rg-code{top:8px;left:8px;padding:3px 7px;font-size:9.5px}
+ .rg-code{top:8px;left:8px;padding:4px 8px;font-size:12px}
  .rg-card-body{padding:16px 16px 14px;gap:6px}
  .rg-card-body>strong{font-size:16px}
  .rg-card-tagline{font-size:13px}

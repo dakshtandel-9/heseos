@@ -604,3 +604,6 @@
  .adv-dash{height:auto}
  .adv-dash-stage{position:relative;height:auto;padding-block:120px}
 }
+/* “or” between the two glass chips, so the finishes read as a choice rather than “Acro Glass Glass”. */
+.adv-series li p span.adv-series-or{padding:4px 0;border:0;color:#a8a49c}
+.adv-series li p span{font-size:12px}

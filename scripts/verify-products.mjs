@@ -70,7 +70,7 @@ assert.deepEqual(facets('smart-switches/touch-panels'),['finish','availability']
 assert.deepEqual(facets('smart-security/door-locks'),['doorType','unlocking']);checks++;
 assert.deepEqual(facets('smart-switches/retrofit-modules'),[],'a single family needs no filters');checks++;
 const related=lib.relatedTo(edge);
-check(related.length===4&&!related.includes(edge)&&related[0].slug==='bezzel-panel-series','related families');
+check(related.length===4&&!related.includes(edge)&&related[0].slug==='bezel-panel-series','related families');
 check(lib.familyCard(lib.family('wooden-door-lock')).models.includes('HWL-818-TY'),'family cards carry model codes for search');
 // Navigation: the mega menu covers every subcategory, and footer links into the catalogue resolve.
 assert.deepEqual(lib.productNavGroups().flatMap(g=>g.links.map(l=>l.href)),SUBCATEGORIES.map(lib.subcategoryHref));checks++;

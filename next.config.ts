@@ -5,7 +5,7 @@ import type { NextConfig } from 'next';
 const MEDIA_URL = process.env.NEXT_PUBLIC_MEDIA_URL?.replace(/\/$/, '');
 
 // Old heseos.com URLs (Django site) → their pages on this site, so links and search rankings carry over.
-// /privacy-policies, /terms-condition and /return-refund-cancellation-policies are left alone: the footer links to them.
+// /privacy-policies, /terms-condition and /return-refund-cancellation-policies keep their old addresses (app/(site)/<slug>).
 const P = {
   touch: '/products/smart-switches/touch-panels/touch-panel-series',
   modular: '/products/smart-switches/modular-switches/modular-smart-switch',
@@ -40,7 +40,10 @@ const OLD_SITE_REDIRECTS = [
   ]),
   { source: '/product-info/:slug', destination: '/products', permanent: true },
   { source: '/product/:slug', destination: '/products', permanent: true },
+  // The Bezel Panel Series was first published with the misspelt slug “bezzel”.
+  { source: '/products/:cat/:sub/bezzel-panel-series', destination: '/products/:cat/:sub/bezel-panel-series', permanent: true },
   { source: '/home', destination: '/', permanent: true },
+  { source: '/cancellation-policies', destination: '/return-refund-cancellation-policies', permanent: true },
   { source: '/contact', destination: '/support', permanent: true },
   { source: '/faq', destination: '/support', permanent: true },
   { source: '/heseos-app', destination: '/app', permanent: true },

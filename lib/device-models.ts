@@ -147,7 +147,7 @@ export function apartmentProduct(spec:InstalledProduct):InstalledModel{
    mesh(group,t.keep(new THREE.CylinderGeometry(.024,.024,.018,32)),knob,.08,-.097,.036).rotation.x=Math.PI/2;
    act=s=>{display.redraw(s.on?'Welcome home':'Lights off',`${s.level}% · ${s.reading} W`);setIndicator(s.on);};
   }else{
-   const count=spec.kind==='modular'?4:spec.id==='touch-panel-series'||spec.id==='edge-panel-series'?4:spec.id==='bezzel-panel-series'?4:2;
+   const count=spec.kind==='modular'?4:spec.id==='touch-panel-series'||spec.id==='edge-panel-series'?4:spec.id==='bezel-panel-series'?4:2;
    const ring=t.keep(new THREE.MeshBasicMaterial({color:'#76899b',toneMapped:false})),torus=t.keep(new THREE.TorusGeometry(.009,.0014,8,24));
    for(let i=0;i<count;i++){
     const cols=count>2?2:1,rows=Math.ceil(count/cols),x=(i%cols-(cols-1)/2)*.045,y=((rows-1)/2-Math.floor(i/cols))*.046;

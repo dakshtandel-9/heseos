@@ -12,7 +12,7 @@ Save a generated image at the path below and it appears on the page. No code cha
 
 Tips: keep the product accurate to the studio shot in public/media/products/studio/ (pass it as a reference image), use warm natural light, and keep text and logos out of the scene. Export as WebP at about 80% quality.
 
-## Checklist (37 products, 215 images, 124 done)
+## Checklist (37 products, 215 images, 215 done)
 
 ### Magnetic Touch Panel
 Folder: public/media/products/pdp/magnetic-touch-panel/
@@ -41,14 +41,14 @@ Folder: public/media/products/pdp/edge-panel-series/
 - [x] detail.webp (4:5): macro close-up of the Edge Panel Series, materials and edges, soft raking light, shallow depth of field
 - [x] in-use.webp (4:3): a hand using the Edge Panel Series at home, natural light, candid lifestyle photo
 
-### Bezzel Panel Series
-Folder: public/media/products/pdp/bezzel-panel-series/
-- [x] hero.webp (21:9): Bezzel Panel Series installed in a premium modern Indian home interior, warm evening light, photorealistic
-- [x] feature-1.webp (16:9): “Five finishes”. Rose Gold, Grey, Gold, Chrome or Black bezels to match your interiors. Show the Bezzel Panel Series.
-- [x] feature-2.webp (16:9): “Scenes and schedules”. Set schedules and workflows in the HESEOS app so lights and appliances follow your day. Show the Bezzel Panel Series.
-- [x] feature-3.webp (16:9): “Touch, app or voice”. Use the panel, your phone, or Google Home, Amazon Alexa and Apple Siri. Show the Bezzel Panel Series.
-- [x] detail.webp (4:5): macro close-up of the Bezzel Panel Series, materials and edges, soft raking light, shallow depth of field
-- [x] in-use.webp (4:3): a hand using the Bezzel Panel Series at home, natural light, candid lifestyle photo
+### Bezel Panel Series
+Folder: public/media/products/pdp/bezel-panel-series/
+- [x] hero.webp (21:9): Bezel Panel Series installed in a premium modern Indian home interior, warm evening light, photorealistic
+- [x] feature-1.webp (16:9): “Five finishes”. Rose Gold, Grey, Gold, Chrome or Black bezels to match your interiors. Show the Bezel Panel Series.
+- [x] feature-2.webp (16:9): “Scenes and schedules”. Set schedules and workflows in the HESEOS app so lights and appliances follow your day. Show the Bezel Panel Series.
+- [x] feature-3.webp (16:9): “Touch, app or voice”. Use the panel, your phone, or Google Home, Amazon Alexa and Apple Siri. Show the Bezel Panel Series.
+- [x] detail.webp (4:5): macro close-up of the Bezel Panel Series, materials and edges, soft raking light, shallow depth of field
+- [x] in-use.webp (4:3): a hand using the Bezel Panel Series at home, natural light, candid lifestyle photo
 
 ### K Panel Series
 Folder: public/media/products/pdp/k-panel-series/
@@ -88,48 +88,48 @@ Folder: public/media/products/pdp/premium-glass-touch-switch/
 
 ### Screen Control Panel
 Folder: public/media/products/pdp/screen-control-panel/
-- [ ] hero.webp (21:9): Screen Control Panel installed in a premium modern Indian home interior, warm evening light, photorealistic
-- [ ] feature-1.webp (16:9): “Everything, one screen”. Comprehensive control over all your smart home devices from a single, intuitive interface. Show the Screen Control Panel.
-- [ ] feature-2.webp (16:9): “Knob and voice”. Adjust with the knob switch or speak a command. Show the Screen Control Panel.
-- [ ] feature-3.webp (16:9): “Scenes and climate”. Switch scene modes and see temperature and weather at a glance. Show the Screen Control Panel.
-- [ ] detail.webp (4:5): macro close-up of the Screen Control Panel, materials and edges, soft raking light, shallow depth of field
-- [ ] in-use.webp (4:3): a hand using the Screen Control Panel at home, natural light, candid lifestyle photo
+- [x] hero.webp (21:9): Screen Control Panel installed in a premium modern Indian home interior, warm evening light, photorealistic
+- [x] feature-1.webp (16:9): “Everything, one screen”. Comprehensive control over all your smart home devices from a single, intuitive interface. Show the Screen Control Panel.
+- [x] feature-2.webp (16:9): “Knob and voice”. Adjust with the knob switch or speak a command. Show the Screen Control Panel.
+- [x] feature-3.webp (16:9): “Scenes and climate”. Switch scene modes and see temperature and weather at a glance. Show the Screen Control Panel.
+- [x] detail.webp (4:5): macro close-up of the Screen Control Panel, materials and edges, soft raking light, shallow depth of field
+- [x] in-use.webp (4:3): a hand using the Screen Control Panel at home, natural light, candid lifestyle photo
 
 ### Smart Plug 16A
 Folder: public/media/products/pdp/smart-plug-16a/
-- [ ] hero.webp (21:9): Smart Plug 16A installed in a premium modern Indian home interior, warm evening light, photorealistic
-- [ ] feature-1.webp (16:9): “Built for heavy appliances”. Turn 16 A appliances like ACs and geysers on or off using your phone. Show the Smart Plug 16A.
-- [ ] feature-2.webp (16:9): “Effortless control”. Simply plug your appliance into the HESEOS Smart Plug and manage it remotely. Show the Smart Plug 16A.
-- [ ] feature-3.webp (16:9): “Remote access”. Manage your appliances from anywhere, even when you're not at home. Show the Smart Plug 16A.
-- [ ] detail.webp (4:5): macro close-up of the Smart Plug 16A, materials and edges, soft raking light, shallow depth of field
-- [ ] in-use.webp (4:3): a hand using the Smart Plug 16A at home, natural light, candid lifestyle photo
+- [x] hero.webp (21:9): Smart Plug 16A installed in a premium modern Indian home interior, warm evening light, photorealistic
+- [x] feature-1.webp (16:9): “Built for heavy appliances”. Turn 16 A appliances like ACs and geysers on or off using your phone. Show the Smart Plug 16A.
+- [x] feature-2.webp (16:9): “Effortless control”. Simply plug your appliance into the HESEOS Smart Plug and manage it remotely. Show the Smart Plug 16A.
+- [x] feature-3.webp (16:9): “Remote access”. Manage your appliances from anywhere, even when you're not at home. Show the Smart Plug 16A.
+- [x] detail.webp (4:5): macro close-up of the Smart Plug 16A, materials and edges, soft raking light, shallow depth of field
+- [x] in-use.webp (4:3): a hand using the Smart Plug 16A at home, natural light, candid lifestyle photo
 
 ### IR Blaster
 Folder: public/media/products/pdp/ir-blaster/
-- [ ] hero.webp (21:9): IR Blaster installed in a premium modern Indian home interior, warm evening light, photorealistic
-- [ ] feature-1.webp (16:9): “Universal compatibility”. Controls a wide range of infrared devices. Show the IR Blaster.
-- [ ] feature-2.webp (16:9): “Easy setup”. Plug into any USB outlet, such as a phone charger, and connect with the HESEOS app. Show the IR Blaster.
-- [ ] feature-3.webp (16:9): “Control from anywhere”. Manage your devices from anywhere using your smartphone. Show the IR Blaster.
-- [ ] detail.webp (4:5): macro close-up of the IR Blaster, materials and edges, soft raking light, shallow depth of field
-- [ ] in-use.webp (4:3): a hand using the IR Blaster at home, natural light, candid lifestyle photo
+- [x] hero.webp (21:9): IR Blaster installed in a premium modern Indian home interior, warm evening light, photorealistic
+- [x] feature-1.webp (16:9): “Universal compatibility”. Controls a wide range of infrared devices. Show the IR Blaster.
+- [x] feature-2.webp (16:9): “Easy setup”. Plug into any USB outlet, such as a phone charger, and connect with the HESEOS app. Show the IR Blaster.
+- [x] feature-3.webp (16:9): “Control from anywhere”. Manage your devices from anywhere using your smartphone. Show the IR Blaster.
+- [x] detail.webp (4:5): macro close-up of the IR Blaster, materials and edges, soft raking light, shallow depth of field
+- [x] in-use.webp (4:3): a hand using the IR Blaster at home, natural light, candid lifestyle photo
 
 ### Three Phase Energy Meter
 Folder: public/media/products/pdp/three-phase-energy-meter/
-- [ ] hero.webp (21:9): Three Phase Energy Meter installed in a premium modern Indian home interior, warm evening light, photorealistic
-- [ ] feature-1.webp (16:9): “Real-time tracking”. Track and analyze electricity usage in real time across multiple locations within your space. Show the Three Phase Energy Meter.
-- [ ] feature-2.webp (16:9): “Threshold alerts”. Receive warnings when consumption goes above predetermined thresholds. Show the Three Phase Energy Meter.
-- [ ] feature-3.webp (16:9): “Two versions”. A three phase energy meter, and a three phase DIN rail version for distribution boards. Show the Three Phase Energy Meter.
-- [ ] detail.webp (4:5): macro close-up of the Three Phase Energy Meter, materials and edges, soft raking light, shallow depth of field
-- [ ] in-use.webp (4:3): a hand using the Three Phase Energy Meter at home, natural light, candid lifestyle photo
+- [x] hero.webp (21:9): Three Phase Energy Meter installed in a premium modern Indian home interior, warm evening light, photorealistic
+- [x] feature-1.webp (16:9): “Real-time tracking”. Track and analyze electricity usage in real time across multiple locations within your space. Show the Three Phase Energy Meter.
+- [x] feature-2.webp (16:9): “Threshold alerts”. Receive warnings when consumption goes above predetermined thresholds. Show the Three Phase Energy Meter.
+- [x] feature-3.webp (16:9): “Two versions”. A three phase energy meter, and a three phase DIN rail version for distribution boards. Show the Three Phase Energy Meter.
+- [x] detail.webp (4:5): macro close-up of the Three Phase Energy Meter, materials and edges, soft raking light, shallow depth of field
+- [x] in-use.webp (4:3): a hand using the Three Phase Energy Meter at home, natural light, candid lifestyle photo
 
 ### Curtain & Roller Blind Motor
 Folder: public/media/products/pdp/curtain-blind-motor/
-- [ ] hero.webp (21:9): Curtain & Roller Blind Motor installed in a premium modern Indian home interior, warm evening light, photorealistic
-- [ ] feature-1.webp (16:9): “Motorized operation”. Effortlessly open and close curtains with the touch of a button. Show the Curtain & Roller Blind Motor.
-- [ ] feature-2.webp (16:9): “Quiet and smooth”. Operates quietly to enhance comfort and convenience. Show the Curtain & Roller Blind Motor.
-- [ ] feature-3.webp (16:9): “Your schedule”. Set schedules or control manually with the remote or the app, and group several motors together. Show the Curtain & Roller Blind Motor.
-- [ ] detail.webp (4:5): macro close-up of the Curtain & Roller Blind Motor, materials and edges, soft raking light, shallow depth of field
-- [ ] in-use.webp (4:3): a hand using the Curtain & Roller Blind Motor at home, natural light, candid lifestyle photo
+- [x] hero.webp (21:9): Curtain & Roller Blind Motor installed in a premium modern Indian home interior, warm evening light, photorealistic
+- [x] feature-1.webp (16:9): “Motorized operation”. Effortlessly open and close curtains with the touch of a button. Show the Curtain & Roller Blind Motor.
+- [x] feature-2.webp (16:9): “Quiet and smooth”. Operates quietly to enhance comfort and convenience. Show the Curtain & Roller Blind Motor.
+- [x] feature-3.webp (16:9): “Your schedule”. Set schedules or control manually with the remote or the app, and group several motors together. Show the Curtain & Roller Blind Motor.
+- [x] detail.webp (4:5): macro close-up of the Curtain & Roller Blind Motor, materials and edges, soft raking light, shallow depth of field
+- [x] in-use.webp (4:3): a hand using the Curtain & Roller Blind Motor at home, natural light, candid lifestyle photo
 
 ### Smart Drawer Lock
 Folder: public/media/products/pdp/drawer-lock/
@@ -212,43 +212,43 @@ Folder: public/media/products/pdp/smart-doorbell/
 
 ### Microwave Motion Sensor
 Folder: public/media/products/pdp/microwave-motion-sensor/
-- [ ] hero.webp (21:9): Microwave Motion Sensor installed in a premium modern Indian home interior, warm evening light, photorealistic
-- [ ] feature-1.webp (16:9): “High sensitivity”. Doppler-effect detection picks up small movements. Show the Microwave Motion Sensor.
-- [ ] feature-2.webp (16:9): “Through barriers”. Detects movement through physical barriers like glass and thin walls. Show the Microwave Motion Sensor.
-- [ ] detail.webp (4:5): macro close-up of the Microwave Motion Sensor, materials and edges, soft raking light, shallow depth of field
-- [ ] in-use.webp (4:3): a hand using the Microwave Motion Sensor at home, natural light, candid lifestyle photo
+- [x] hero.webp (21:9): Microwave Motion Sensor installed in a premium modern Indian home interior, warm evening light, photorealistic
+- [x] feature-1.webp (16:9): “High sensitivity”. Doppler-effect detection picks up small movements. Show the Microwave Motion Sensor.
+- [x] feature-2.webp (16:9): “Through barriers”. Detects movement through physical barriers like glass and thin walls. Show the Microwave Motion Sensor.
+- [x] detail.webp (4:5): macro close-up of the Microwave Motion Sensor, materials and edges, soft raking light, shallow depth of field
+- [x] in-use.webp (4:3): a hand using the Microwave Motion Sensor at home, natural light, candid lifestyle photo
 
 ### PIR Motion Sensor
 Folder: public/media/products/pdp/pir-motion-sensor/
-- [ ] hero.webp (21:9): PIR Motion Sensor installed in a premium modern Indian home interior, warm evening light, photorealistic
-- [ ] feature-1.webp (16:9): “Passive infrared”. Detects the heat that people and animals give off. Show the PIR Motion Sensor.
-- [ ] feature-2.webp (16:9): “Automate on arrival”. Trigger lights and devices as someone enters the room. Show the PIR Motion Sensor.
-- [ ] detail.webp (4:5): macro close-up of the PIR Motion Sensor, materials and edges, soft raking light, shallow depth of field
-- [ ] in-use.webp (4:3): a hand using the PIR Motion Sensor at home, natural light, candid lifestyle photo
+- [x] hero.webp (21:9): PIR Motion Sensor installed in a premium modern Indian home interior, warm evening light, photorealistic
+- [x] feature-1.webp (16:9): “Passive infrared”. Detects the heat that people and animals give off. Show the PIR Motion Sensor.
+- [x] feature-2.webp (16:9): “Automate on arrival”. Trigger lights and devices as someone enters the room. Show the PIR Motion Sensor.
+- [x] detail.webp (4:5): macro close-up of the PIR Motion Sensor, materials and edges, soft raking light, shallow depth of field
+- [x] in-use.webp (4:3): a hand using the PIR Motion Sensor at home, natural light, candid lifestyle photo
 
 ### Smart Gas Leak Sensor
 Folder: public/media/products/pdp/gas-leak-sensor/
-- [ ] hero.webp (21:9): Smart Gas Leak Sensor installed in a premium modern Indian home interior, warm evening light, photorealistic
-- [ ] feature-1.webp (16:9): “Instant alerts”. Notifications pushed directly to your iOS or Android device if a gas leak is detected. Show the Smart Gas Leak Sensor.
-- [ ] feature-2.webp (16:9): “Inbuilt screen”. See readings and status on the sensor itself. Show the Smart Gas Leak Sensor.
-- [ ] detail.webp (4:5): macro close-up of the Smart Gas Leak Sensor, materials and edges, soft raking light, shallow depth of field
-- [ ] in-use.webp (4:3): a hand using the Smart Gas Leak Sensor at home, natural light, candid lifestyle photo
+- [x] hero.webp (21:9): Smart Gas Leak Sensor installed in a premium modern Indian home interior, warm evening light, photorealistic
+- [x] feature-1.webp (16:9): “Instant alerts”. Notifications pushed directly to your iOS or Android device if a gas leak is detected. Show the Smart Gas Leak Sensor.
+- [x] feature-2.webp (16:9): “Inbuilt screen”. See readings and status on the sensor itself. Show the Smart Gas Leak Sensor.
+- [x] detail.webp (4:5): macro close-up of the Smart Gas Leak Sensor, materials and edges, soft raking light, shallow depth of field
+- [x] in-use.webp (4:3): a hand using the Smart Gas Leak Sensor at home, natural light, candid lifestyle photo
 
 ### Smart Smoke Detector
 Folder: public/media/products/pdp/smoke-detector/
-- [ ] hero.webp (21:9): Smart Smoke Detector installed in a premium modern Indian home interior, warm evening light, photorealistic
-- [ ] feature-1.webp (16:9): “Wherever you are”. Alerts reach you through the HESEOS app on iOS and Android. Show the Smart Smoke Detector.
-- [ ] feature-2.webp (16:9): “Simple setup”. Install the HESEOS app and pair the detector. Show the Smart Smoke Detector.
-- [ ] detail.webp (4:5): macro close-up of the Smart Smoke Detector, materials and edges, soft raking light, shallow depth of field
-- [ ] in-use.webp (4:3): a hand using the Smart Smoke Detector at home, natural light, candid lifestyle photo
+- [x] hero.webp (21:9): Smart Smoke Detector installed in a premium modern Indian home interior, warm evening light, photorealistic
+- [x] feature-1.webp (16:9): “Wherever you are”. Alerts reach you through the HESEOS app on iOS and Android. Show the Smart Smoke Detector.
+- [x] feature-2.webp (16:9): “Simple setup”. Install the HESEOS app and pair the detector. Show the Smart Smoke Detector.
+- [x] detail.webp (4:5): macro close-up of the Smart Smoke Detector, materials and edges, soft raking light, shallow depth of field
+- [x] in-use.webp (4:3): a hand using the Smart Smoke Detector at home, natural light, candid lifestyle photo
 
 ### Human Presence Motion Sensor
 Folder: public/media/products/pdp/human-presence-sensor/
-- [ ] hero.webp (21:9): Human Presence Motion Sensor installed in a premium modern Indian home interior, warm evening light, photorealistic
-- [ ] feature-1.webp (16:9): “Presence, not just motion”. Automatically detects human presence in a space. Show the Human Presence Motion Sensor.
-- [ ] feature-2.webp (16:9): “Hands-free automation”. Activates or deactivates lights and devices as people come and go. Show the Human Presence Motion Sensor.
-- [ ] detail.webp (4:5): macro close-up of the Human Presence Motion Sensor, materials and edges, soft raking light, shallow depth of field
-- [ ] in-use.webp (4:3): a hand using the Human Presence Motion Sensor at home, natural light, candid lifestyle photo
+- [x] hero.webp (21:9): Human Presence Motion Sensor installed in a premium modern Indian home interior, warm evening light, photorealistic
+- [x] feature-1.webp (16:9): “Presence, not just motion”. Automatically detects human presence in a space. Show the Human Presence Motion Sensor.
+- [x] feature-2.webp (16:9): “Hands-free automation”. Activates or deactivates lights and devices as people come and go. Show the Human Presence Motion Sensor.
+- [x] detail.webp (4:5): macro close-up of the Human Presence Motion Sensor, materials and edges, soft raking light, shallow depth of field
+- [x] in-use.webp (4:3): a hand using the Human Presence Motion Sensor at home, natural light, candid lifestyle photo
 
 ### Chrome Smart COB Downlight
 Folder: public/media/products/pdp/chrome-cob-downlight/
@@ -288,54 +288,54 @@ Folder: public/media/products/pdp/motion-sensor-t8-tubelight/
 
 ### Elegance Base Model
 Folder: public/media/products/pdp/elegance-base/
-- [ ] hero.webp (21:9): Elegance Base Model installed in a premium modern Indian home interior, warm evening light, photorealistic
-- [ ] feature-1.webp (16:9): “Brushless DC motor”. Smooth, noiseless and reliable operation, with lower power consumption than traditional fans. Show the Elegance Base Model.
-- [ ] feature-2.webp (16:9): “Smart control”. Smart remote, Wi-Fi app control and voice through Google Home, Amazon Alexa and Apple Siri. Show the Elegance Base Model.
-- [ ] feature-3.webp (16:9): “3 year warranty”. ISO certified, with THD under 5%. Show the Elegance Base Model.
-- [ ] detail.webp (4:5): macro close-up of the Elegance Base Model, materials and edges, soft raking light, shallow depth of field
-- [ ] in-use.webp (4:3): a hand using the Elegance Base Model at home, natural light, candid lifestyle photo
+- [x] hero.webp (21:9): Elegance Base Model installed in a premium modern Indian home interior, warm evening light, photorealistic
+- [x] feature-1.webp (16:9): “Brushless DC motor”. Smooth, noiseless and reliable operation, with lower power consumption than traditional fans. Show the Elegance Base Model.
+- [x] feature-2.webp (16:9): “Smart control”. Smart remote, Wi-Fi app control and voice through Google Home, Amazon Alexa and Apple Siri. Show the Elegance Base Model.
+- [x] feature-3.webp (16:9): “3 year warranty”. ISO certified, with THD under 5%. Show the Elegance Base Model.
+- [x] detail.webp (4:5): macro close-up of the Elegance Base Model, materials and edges, soft raking light, shallow depth of field
+- [x] in-use.webp (4:3): a hand using the Elegance Base Model at home, natural light, candid lifestyle photo
 
 ### Elegance Gold Black Marble
 Folder: public/media/products/pdp/elegance-gold-black-marble/
-- [ ] hero.webp (21:9): Elegance Gold Black Marble installed in a premium modern Indian home interior, warm evening light, photorealistic
-- [ ] feature-1.webp (16:9): “Brushless DC motor”. Smooth, noiseless and reliable operation, with lower power consumption than traditional fans. Show the Elegance Gold Black Marble.
-- [ ] feature-2.webp (16:9): “Smart control”. Smart remote, Wi-Fi app control and voice through Google Home, Amazon Alexa and Apple Siri. Show the Elegance Gold Black Marble.
-- [ ] feature-3.webp (16:9): “3 year warranty”. ISO certified, with THD under 5%. Show the Elegance Gold Black Marble.
-- [ ] detail.webp (4:5): macro close-up of the Elegance Gold Black Marble, materials and edges, soft raking light, shallow depth of field
-- [ ] in-use.webp (4:3): a hand using the Elegance Gold Black Marble at home, natural light, candid lifestyle photo
+- [x] hero.webp (21:9): Elegance Gold Black Marble installed in a premium modern Indian home interior, warm evening light, photorealistic
+- [x] feature-1.webp (16:9): “Brushless DC motor”. Smooth, noiseless and reliable operation, with lower power consumption than traditional fans. Show the Elegance Gold Black Marble.
+- [x] feature-2.webp (16:9): “Smart control”. Smart remote, Wi-Fi app control and voice through Google Home, Amazon Alexa and Apple Siri. Show the Elegance Gold Black Marble.
+- [x] feature-3.webp (16:9): “3 year warranty”. ISO certified, with THD under 5%. Show the Elegance Gold Black Marble.
+- [x] detail.webp (4:5): macro close-up of the Elegance Gold Black Marble, materials and edges, soft raking light, shallow depth of field
+- [x] in-use.webp (4:3): a hand using the Elegance Gold Black Marble at home, natural light, candid lifestyle photo
 
 ### Elegance Gold Plywood
 Folder: public/media/products/pdp/elegance-gold-plywood/
-- [ ] hero.webp (21:9): Elegance Gold Plywood installed in a premium modern Indian home interior, warm evening light, photorealistic
-- [ ] feature-1.webp (16:9): “Brushless DC motor”. Smooth, noiseless and reliable operation, with lower power consumption than traditional fans. Show the Elegance Gold Plywood.
-- [ ] feature-2.webp (16:9): “Smart control”. Smart remote, Wi-Fi app control and voice through Google Home, Amazon Alexa and Apple Siri. Show the Elegance Gold Plywood.
-- [ ] feature-3.webp (16:9): “3 year warranty”. ISO certified, with THD under 5%. Show the Elegance Gold Plywood.
-- [ ] detail.webp (4:5): macro close-up of the Elegance Gold Plywood, materials and edges, soft raking light, shallow depth of field
-- [ ] in-use.webp (4:3): a hand using the Elegance Gold Plywood at home, natural light, candid lifestyle photo
+- [x] hero.webp (21:9): Elegance Gold Plywood installed in a premium modern Indian home interior, warm evening light, photorealistic
+- [x] feature-1.webp (16:9): “Brushless DC motor”. Smooth, noiseless and reliable operation, with lower power consumption than traditional fans. Show the Elegance Gold Plywood.
+- [x] feature-2.webp (16:9): “Smart control”. Smart remote, Wi-Fi app control and voice through Google Home, Amazon Alexa and Apple Siri. Show the Elegance Gold Plywood.
+- [x] feature-3.webp (16:9): “3 year warranty”. ISO certified, with THD under 5%. Show the Elegance Gold Plywood.
+- [x] detail.webp (4:5): macro close-up of the Elegance Gold Plywood, materials and edges, soft raking light, shallow depth of field
+- [x] in-use.webp (4:3): a hand using the Elegance Gold Plywood at home, natural light, candid lifestyle photo
 
 ### Elegance Golden Cap
 Folder: public/media/products/pdp/elegance-golden-cap/
-- [ ] hero.webp (21:9): Elegance Golden Cap installed in a premium modern Indian home interior, warm evening light, photorealistic
-- [ ] feature-1.webp (16:9): “Brushless DC motor”. Smooth, noiseless and reliable operation, with lower power consumption than traditional fans. Show the Elegance Golden Cap.
-- [ ] feature-2.webp (16:9): “Smart control”. Smart remote, Wi-Fi app control and voice through Google Home, Amazon Alexa and Apple Siri. Show the Elegance Golden Cap.
-- [ ] feature-3.webp (16:9): “3 year warranty”. ISO certified, with THD under 5%. Show the Elegance Golden Cap.
-- [ ] detail.webp (4:5): macro close-up of the Elegance Golden Cap, materials and edges, soft raking light, shallow depth of field
-- [ ] in-use.webp (4:3): a hand using the Elegance Golden Cap at home, natural light, candid lifestyle photo
+- [x] hero.webp (21:9): Elegance Golden Cap installed in a premium modern Indian home interior, warm evening light, photorealistic
+- [x] feature-1.webp (16:9): “Brushless DC motor”. Smooth, noiseless and reliable operation, with lower power consumption than traditional fans. Show the Elegance Golden Cap.
+- [x] feature-2.webp (16:9): “Smart control”. Smart remote, Wi-Fi app control and voice through Google Home, Amazon Alexa and Apple Siri. Show the Elegance Golden Cap.
+- [x] feature-3.webp (16:9): “3 year warranty”. ISO certified, with THD under 5%. Show the Elegance Golden Cap.
+- [x] detail.webp (4:5): macro close-up of the Elegance Golden Cap, materials and edges, soft raking light, shallow depth of field
+- [x] in-use.webp (4:3): a hand using the Elegance Golden Cap at home, natural light, candid lifestyle photo
 
 ### Elegance Silver Wood
 Folder: public/media/products/pdp/elegance-silver-wood/
-- [ ] hero.webp (21:9): Elegance Silver Wood installed in a premium modern Indian home interior, warm evening light, photorealistic
-- [ ] feature-1.webp (16:9): “Brushless DC motor”. Smooth, noiseless and reliable operation, with lower power consumption than traditional fans. Show the Elegance Silver Wood.
-- [ ] feature-2.webp (16:9): “Smart control”. Smart remote, Wi-Fi app control and voice through Google Home, Amazon Alexa and Apple Siri. Show the Elegance Silver Wood.
-- [ ] feature-3.webp (16:9): “3 year warranty”. ISO certified, with THD under 5%. Show the Elegance Silver Wood.
-- [ ] detail.webp (4:5): macro close-up of the Elegance Silver Wood, materials and edges, soft raking light, shallow depth of field
-- [ ] in-use.webp (4:3): a hand using the Elegance Silver Wood at home, natural light, candid lifestyle photo
+- [x] hero.webp (21:9): Elegance Silver Wood installed in a premium modern Indian home interior, warm evening light, photorealistic
+- [x] feature-1.webp (16:9): “Brushless DC motor”. Smooth, noiseless and reliable operation, with lower power consumption than traditional fans. Show the Elegance Silver Wood.
+- [x] feature-2.webp (16:9): “Smart control”. Smart remote, Wi-Fi app control and voice through Google Home, Amazon Alexa and Apple Siri. Show the Elegance Silver Wood.
+- [x] feature-3.webp (16:9): “3 year warranty”. ISO certified, with THD under 5%. Show the Elegance Silver Wood.
+- [x] detail.webp (4:5): macro close-up of the Elegance Silver Wood, materials and edges, soft raking light, shallow depth of field
+- [x] in-use.webp (4:3): a hand using the Elegance Silver Wood at home, natural light, candid lifestyle photo
 
 ### Elegance White Cap
 Folder: public/media/products/pdp/elegance-white-cap/
-- [ ] hero.webp (21:9): Elegance White Cap installed in a premium modern Indian home interior, warm evening light, photorealistic
-- [ ] feature-1.webp (16:9): “Brushless DC motor”. Smooth, noiseless and reliable operation, with lower power consumption than traditional fans. Show the Elegance White Cap.
-- [ ] feature-2.webp (16:9): “Smart control”. Smart remote, Wi-Fi app control and voice through Google Home, Amazon Alexa and Apple Siri. Show the Elegance White Cap.
-- [ ] feature-3.webp (16:9): “3 year warranty”. ISO certified, with THD under 5%. Show the Elegance White Cap.
-- [ ] detail.webp (4:5): macro close-up of the Elegance White Cap, materials and edges, soft raking light, shallow depth of field
-- [ ] in-use.webp (4:3): a hand using the Elegance White Cap at home, natural light, candid lifestyle photo
+- [x] hero.webp (21:9): Elegance White Cap installed in a premium modern Indian home interior, warm evening light, photorealistic
+- [x] feature-1.webp (16:9): “Brushless DC motor”. Smooth, noiseless and reliable operation, with lower power consumption than traditional fans. Show the Elegance White Cap.
+- [x] feature-2.webp (16:9): “Smart control”. Smart remote, Wi-Fi app control and voice through Google Home, Amazon Alexa and Apple Siri. Show the Elegance White Cap.
+- [x] feature-3.webp (16:9): “3 year warranty”. ISO certified, with THD under 5%. Show the Elegance White Cap.
+- [x] detail.webp (4:5): macro close-up of the Elegance White Cap, materials and edges, soft raking light, shallow depth of field
+- [x] in-use.webp (4:3): a hand using the Elegance White Cap at home, natural light, candid lifestyle photo

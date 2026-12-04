@@ -23,7 +23,7 @@ const css = (vars: Record<string, string | number>) => vars as CSSProperties;
 
 const STATS = [
   { value: '13+', label: 'Years of industry experience' },
-  { value: '9000+', label: 'Happy customers' },
+  { value: '9,000+', label: 'Happy customers' },
   { value: '100,000+', label: 'Devices installed' },
   { value: '6+', label: 'International projects' },
   { value: '10+', label: 'Dealers network in India' },
@@ -65,7 +65,7 @@ const studio = (slug: string) => `/media/products/studio/${slug}.webp`;
 const SERIES = [
   { name: 'Touch Series', image: '/media/catalog/touch-panel-series/touch-panel-series-range.webp', alt: 'Heseos Touch Series panels in four sizes on a dark stone ledge' },
   { name: 'Edge Series', image: '/media/catalog/edge-panel-angle.webp', alt: 'Heseos Edge Series panel with a rose-gold edge and four touch rings' },
-  { name: 'Bez Series', image: '/media/catalog/bezzel-panel-series/bezzel-panel-series-detail.webp', alt: 'Close-up of a Heseos Bez Series panel corner with a chrome bezel' },
+  { name: 'Bezel Series', image: '/media/catalog/bezzel-panel-series/bezzel-panel-series-detail.webp', alt: 'Close-up of a Heseos Bezel Series panel corner with a chrome bezel' },
   { name: 'K Series', image: '/media/catalog/k-panel-series/k-panel-series-range.webp', alt: 'Heseos K Series panels in four sizes on a dark stone ledge' },
 ];
 const ECO_LEFT = [
@@ -108,7 +108,7 @@ const CHAINS: { tone: 'or' | 'gr'; nodes: [string, number, number][] }[] = [
   { tone: 'or', nodes: [['Scenes', 1110, 480], ['Smart door lock control', 1390, 480]] },
   { tone: 'gr', nodes: [['Complaints management', 1030, 670], ['Admin control mechanism', 1290, 700]] },
   { tone: 'gr', nodes: [['Preference setting', 800, 735], ['User management', 620, 815], ['Power consumption analytics', 395, 795]] },
-  { tone: 'gr', nodes: [['Multi-layer data security', 560, 590], ['In-app advertisement', 300, 640]] },
+  { tone: 'gr', nodes: [['Multi-layer data security', 560, 590], ['In-app announcements', 300, 640]] },
   { tone: 'gr', nodes: [['Ticket raising', 400, 470], ['Device management', 150, 470]] },
 ];
 const MAP = CHAINS.map((c) => c.nodes.map(([name, x, y], k) => ({ name, tone: c.tone, k, x, y, a: Math.round((Math.atan2(y - 450, x - 800) * 180 / Math.PI + 450) % 360) })));
@@ -245,10 +245,10 @@ export default function AdvantagePage() {
           <p className="adv-text">All the products are on a single app, so there is no juggling of multiple apps.</p>
         </header>
         <div className="adv-series" data-reveal>
-          <div className="adv-series-head"><h3>Touch Panel</h3><p>4 series of products, each in Acro Glass &amp; Glass</p><SiteLink href="/products/browse/smart-switches-panels/touch-panels">Explore touch panels <ArrowRight size={15} aria-hidden="true" /></SiteLink></div>
+          <div className="adv-series-head"><h3>Touch Panel</h3><p>4 series of products, each made in a choice of Acro Glass or Glass</p><SiteLink href="/products/browse/smart-switches-panels/touch-panels">Explore touch panels <ArrowRight size={15} aria-hidden="true" /></SiteLink></div>
           <ul>{SERIES.map((s, i) => <li key={s.name} style={css({ '--i': i })}>
             <div className="adv-series-img"><Image src={s.image} alt={s.alt} fill sizes="(max-width: 734px) 45vw, 22vw" /></div>
-            <h4>{s.name}</h4><p><span>Acro Glass</span><span>Glass</span></p>
+            <h4>{s.name}</h4><p aria-label="Acro Glass or Glass"><span>Acro Glass</span><span aria-hidden="true" className="adv-series-or">or</span><span>Glass</span></p>
           </li>)}</ul>
         </div>
         <div className="adv-orbit">

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { pageMetadata } from '../../../lib/seo';
 import Image from 'next/image';
-import { ArrowRight, ArrowUpRight, CalendarCheck, FileText, Mail, MessageCircle, Smartphone } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, BellRing, Clock, FileText, ListChecks, Mail, MessageCircle, Smartphone } from 'lucide-react';
 import { APPS, CONTACT, LEGAL } from '../../../lib/site';
 import { SUPPORT_DOWNLOADS, SUPPORT_TOPICS, WHATSAPP_DISPLAY } from '../../../lib/support';
 import SiteLink from '../../components/site/SiteLink';
@@ -9,14 +9,12 @@ import Reveal from '../../components/home/Reveal';
 import HelpCenter, { AnswerBrowser, HelpSearch, TopicButton } from '../../components/support/HelpCenter';
 import { SUPPORT_ICONS } from '../../components/support/icons';
 import './support.css';
-import ContactForm from '../../components/site/ContactForm';
 
 export const metadata: Metadata = pageMetadata({title:'Heseos Support | Help with your smart home',absoluteTitle:true,description:'Answers on Heseos switches, locks, lighting, fans and the Heseos app, plus installation, warranty and ways to reach our support team.',path:'/support',keywords:['Contact Heseos','Heseos support','Heseos FAQ','Heseos customer care']});
 
 const channels = [
  { icon: MessageCircle, title: 'Chat on WhatsApp', detail: WHATSAPP_DISPLAY, href: CONTACT.whatsapp },
  { icon: Mail, title: 'Email support', detail: CONTACT.email, href: `mailto:${CONTACT.email}` },
- { icon: CalendarCheck, title: 'Book a free demo', detail: 'See it in your space', href: '/demo' },
  { icon: Smartphone, title: 'Heseos app', detail: 'iPhone & Android', href: '/app' },
 ];
 
@@ -25,6 +23,14 @@ const popular = [
  { label: 'Alexa & Google Home', topic: 'app' },
  { label: 'Door locks', topic: 'security' },
  { label: 'Warranty', topic: 'warranty' },
+];
+
+const ticketSteps = ['Open the Heseos app.', 'Go to Settings.', 'Select Support.', 'Tap the + (plus) icon.', 'Describe your issue and submit the ticket.'];
+
+const ticketWhy = [
+ { icon: ListChecks, title: 'Your device details travel with it', body: 'The ticket is raised from the account your devices are on, so our team sees the right home and products without back-and-forth.' },
+ { icon: Clock, title: 'A reply within 12–24 hours', body: 'Our support and service team contacts you within 12–24 hours of your ticket being submitted.' },
+ { icon: BellRing, title: 'Every update in one place', body: 'Follow your ticket in the app instead of searching through calls, chats and emails.' },
 ];
 
 const steps = [
@@ -48,6 +54,7 @@ export default function SupportPage() {
      <p>Answers for your switches, locks, lighting, fans and the Heseos app, and a team that&apos;s a message away.</p>
      <HelpSearch id="sp-hero-search" placeholder="Search, e.g. warranty, Alexa, retrofit" />
      <div className="sp-popular"><span>Popular</span>{popular.map(p => <TopicButton key={p.label} topic={p.topic} className="sp-chip">{p.label}</TopicButton>)}</div>
+     <SiteLink className="sp-btn sp-hero-demo" href="/demo">Book a free demo <ArrowRight size={16} aria-hidden="true" /></SiteLink>
     </div>
     <span className="sp-caption">Illustrative imagery</span>
    </section>
@@ -154,7 +161,23 @@ export default function SupportPage() {
     <span className="sp-caption">Illustrative imagery</span>
    </section>
 
-   <section className="section light sp-contact" id="contact" aria-labelledby="contact-title"><div className="section-head"><h2 className="title" id="contact-title">Send us a message.</h2><p className="lead">Tell us how we can help. Our team will get back to you.</p></div><ContactForm type="support" button="Send support request"/></section>
+   <section className="sp-ticket" id="contact" aria-labelledby="sp-ticket-title">
+    <div className="sp-wrap sp-ticket-grid">
+     <div data-reveal>
+      <p className="sp-eyebrow">Raise a support ticket</p>
+      <h2 id="sp-ticket-title">The fastest way to<br />get help is the app.</h2>
+      <ul className="sp-ticket-why">{ticketWhy.map(w => <li key={w.title}><w.icon size={20} strokeWidth={1.6} aria-hidden="true" /><span><strong>{w.title}</strong>{w.body}</span></li>)}</ul>
+     </div>
+     <div className="sp-ticket-card" data-reveal>
+      <h3>How to raise a ticket</h3>
+      <ol className="sp-steps">{ticketSteps.map((t, i) => <li key={t}><span>0{i + 1}</span><div><p>{t}</p></div></li>)}</ol>
+      <div className="sp-stores">
+       <a href={APPS.appStore} target="_blank" rel="noopener noreferrer" aria-label="Download Heseos on the App Store (opens in a new tab)"><img src="/media/app/app-store.svg" width={120} height={40} alt="Download on the App Store" /></a>
+       <a href={APPS.googlePlay} target="_blank" rel="noopener noreferrer" aria-label="Get Heseos on Google Play (opens in a new tab)"><img src="/media/app/google-play.png" width={646} height={250} alt="Get it on Google Play" /></a>
+      </div>
+     </div>
+    </div>
+   </section>
   </HelpCenter>
  </div>;
 }

@@ -80,7 +80,7 @@ export default function Home(){
     <Head id="listens-title" eyebrow="Connected living" title={LISTENS.title} body={LISTENS.body}/>
     <figure className="ls-media" data-reveal>
      <img src={LISTENS.image} alt="An open-plan living room with a ceiling fan, downlights, curtains, a touch panel, a smart door lock and a smart plug" loading="lazy"/>
-     {LISTENS.hotspots.map(h=><SiteLink key={h.label} href={h.href} className={'spot'+(h.x>60?' left':'')+(h.y<20?' below':'')} style={{left:`${h.x}%`,top:`${h.y}%`}}>
+     {LISTENS.hotspots.map(h=><SiteLink key={h.label} href={h.href} aria-label={`${h.label}: ${h.detail}`} className={'spot'+(h.x>60?' left':'')+(h.y<20?' below':'')} style={{left:`${h.x}%`,top:`${h.y}%`}}>
       <span className="spot-dot" aria-hidden="true"/><span className="spot-card"><b>{h.label}</b><span>{h.detail}</span></span>
      </SiteLink>)}
     </figure>

@@ -48,7 +48,7 @@
 .pb-stage:hover .pb-paddle,.pb-paddle:focus-visible{opacity:1}
 @media(hover:none){.pb-paddle{opacity:1}}
 .pb-dots{display:flex;justify-content:center;flex-wrap:wrap;margin-top:16px}
-.pb-dots button{display:grid;place-items:center;width:22px;height:22px}
+.pb-dots button{display:grid;place-items:center;width:32px;height:32px}
 .pb-dots span{width:8px;height:8px;border-radius:50%;background:var(--pd-3);opacity:.45;transition:opacity .2s,background .2s}
 .pb-dots button[aria-pressed=true] span{background:var(--pd-ink);opacity:1}
 
@@ -126,7 +126,7 @@
 .hl-item{scroll-snap-align:start;min-width:0}
 .hl-item .slot{border-radius:28px}
 .hl-copy{max-width:600px;padding:28px 4px 0}
-.hl-num{font-size:12px;letter-spacing:.04em;font-variant-numeric:tabular-nums;color:var(--pd-3)}
+.hl-num{font-size:13px;letter-spacing:.04em;font-variant-numeric:tabular-nums;color:var(--pd-2)}
 .hl-copy h3{margin:8px 0 8px;font-size:24px;line-height:1.17;font-weight:600;letter-spacing:.009em}
 .hl-copy p{font-size:17px;line-height:1.47;color:var(--pd-2)}
 .hl-controls{display:flex;justify-content:flex-end;gap:14px;max-width:var(--content);width:87.5%;margin:36px auto 0}
@@ -154,7 +154,7 @@
 .pd-specs dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px;padding:24px 0;border-bottom:1px solid var(--pd-line)}
 .pd-specs dt{font-size:17px;font-weight:600}
 .pd-specs dd{margin:0;font-size:17px;line-height:1.47}
-.pd-source{margin-top:20px;font-size:12px;color:var(--pd-3)}
+.pd-source{margin-top:20px;font-size:13px;color:var(--pd-2)}
 
 /* Why buy from HESEOS */
 .pd-reasons{padding:120px 0;background:var(--pd-fill)}

@@ -22,9 +22,9 @@ export const APPS: StoreLinks & { appStore: string; partner: StoreLinks; install
   installer: { googlePlay: play('com.heseos.installer') },
 };
 export const LEGAL:NavLink[]=[
- {label:'Privacy Policy',href:'https://www.heseos.com/privacy-policies'},
- {label:'Terms & Conditions',href:'https://www.heseos.com/terms-condition'},
- {label:'Refund Policy',href:'https://www.heseos.com/return-refund-cancellation-policies'},
+ {label:'Privacy Policy',href:'/privacy-policies'},
+ {label:'Terms & Conditions',href:'/terms-condition'},
+ {label:'Refund Policy',href:'/return-refund-cancellation-policies'},
 ];
 
 export const NAV:NavItem[]=[
