@@ -1,0 +1,90 @@
+/* Curtain Automation range page: a hero whose roller blind rolls up as the page loads, and a remote that drives two films. */
+.ct-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Hero: a pinned scroll scene. The section is tall and its stage sticks to the screen while scrolling raises the blind
+   (--p from ScrollScenes). overflow must not be hidden on the section, or the stage can't stick. */
+.rg-hero.ct-hero{display:block;height:230vh;min-height:0;overflow:visible}
+.ct-hero-stage{position:sticky;top:0;isolation:isolate;display:flex;align-items:center;height:100svh;min-height:560px;overflow:hidden}
+.ct-hero-still{display:none}
+/* As the room brightens, the shade over the words eases off a little. */
+.ct-hero .rg-hero-shade{opacity:calc(1 - var(--p,0) * .22)}
+/* The words rise in once on load, one line after another. */
+.ct-hero .rg-hero-content>*{animation:ct-rise .9s cubic-bezier(.2,.7,.2,1) both}
+.ct-hero .rg-hero-content>:nth-child(2){animation-delay:.08s}
+.ct-hero .rg-hero-content>:nth-child(3){animation-delay:.16s}
+.ct-hero .rg-hero-content>:nth-child(4){animation-delay:.26s}
+.ct-hero .rg-hero-content>:nth-child(5){animation-delay:.34s}
+.ct-hero .rg-hero-content>:nth-child(6){animation-delay:.42s}
+@keyframes ct-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+/* Bottom right: a live "% open" readout that climbs as you scroll, with a hint that fades once scrolling starts. */
+.ct-hero-meter{position:absolute;right:24px;bottom:40px;z-index:2;display:grid;justify-items:end;gap:10px;animation:ct-rise .8s .6s cubic-bezier(.2,.7,.2,1) both}
+.ct-hero-meter p{margin:0}
+.ct-hero-hint{display:inline-flex;align-items:center;gap:6px;color:#ffffffc7;font-size:12.5px;font-weight:500;opacity:clamp(0,1 - var(--p,0) * 9,1)}
+.ct-hero-hint svg{animation:ct-nudge 1.8s ease-in-out infinite}
+@keyframes ct-nudge{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
+.ct-hero-chip{display:inline-flex;align-items:center;gap:12px;min-height:40px;padding:0 6px 0 16px;border:1px solid #ffffff3d;border-radius:999px;background:#10110f80;color:#fff;font-size:13px;font-weight:600;backdrop-filter:blur(8px)}
+.ct-hero-chip b{min-width:92px;padding:6px 12px;border-radius:999px;background:#f05a28;color:#171311;font-weight:650;text-align:center;font-variant-numeric:tabular-nums}
+
+/* Try it: the film on the left, the remote on the right. */
+.ct-try{padding:96px 0 24px}
+.ct-stage{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:stretch}
+.ct-screen{position:relative;overflow:hidden;min-height:420px;border-radius:28px;background:#0b0c0b}
+.ct-film-wrap{position:absolute;inset:0;opacity:0;transition:opacity .5s}
+.ct-film-wrap[data-on]{opacity:1}
+.ct-film{width:100%;height:100%;object-fit:cover}
+.ct-screen-tag,.ct-screen-note{position:absolute;z-index:1;color:#fff}
+.ct-screen-tag{left:18px;top:18px;padding:7px 12px;border-radius:999px;background:#10110f99;font-size:12px;font-weight:600;backdrop-filter:blur(6px)}
+.ct-screen-note{right:16px;bottom:12px;color:#ffffffa6;font-size:9px;letter-spacing:.03em}
+
+.ct-remote{display:flex;flex-direction:column;gap:18px;padding:22px;border-radius:28px;background:#151515;color:#f5f3ef;box-shadow:0 30px 60px -30px #0006}
+.ct-tabs{display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:999px;background:#ffffff12}
+.ct-tabs button{min-height:38px;border:0;border-radius:999px;background:transparent;color:#e9e5dea6;font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:background .25s,color .25s}
+.ct-tabs button[aria-selected="true"]{background:#f5f3ef;color:#151515}
+.ct-readout{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.ct-status{margin:0 0 8px;color:#ff8a4d;font-size:13px;font-weight:600}
+.ct-pct{margin:0;font-size:56px;font-weight:600;line-height:.9;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.ct-pct small{margin-left:4px;color:#e9e5de8c;font-size:13px;font-weight:500;letter-spacing:0}
+/* Position meter: a fabric that gathers as it opens. */
+.ct-meter{position:relative;height:8px;overflow:hidden;border-radius:999px;background:repeating-linear-gradient(90deg,#ffffff1f 0 3px,#ffffff0d 3px 6px)}
+.ct-meter i{position:absolute;inset:0;transform-origin:left;transform:scaleX(var(--pos,0));background:linear-gradient(90deg,#f05a28,#ffb36b)}
+.ct-slider{width:100%;margin:-8px 0 0;accent-color:#f05a28;cursor:pointer}
+.ct-keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ct-key{position:relative;display:grid;justify-items:center;gap:6px;padding:14px 6px;border:1px solid #ffffff1f;border-radius:18px;background:#ffffff0a;color:#f5f3ef;font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:background .2s,border-color .2s,transform .15s}
+.ct-key:hover{border-color:#ffffff4d;background:#ffffff14}
+.ct-key:active{transform:scale(.96)}
+.ct-key-stop{color:#ff8a4d}
+/* Until the first tap, Open breathes gently to invite it. */
+.ct-key[data-hint]{border-color:#f05a28}
+.ct-key[data-hint]:after{content:"";position:absolute;inset:-1px;border-radius:inherit;box-shadow:0 0 0 0 #f05a2899;animation:ct-pulse 2.2s ease-out infinite}
+@keyframes ct-pulse{0%{box-shadow:0 0 0 0 #f05a2880}70%,100%{box-shadow:0 0 0 12px #f05a2800}}
+.ct-label{margin:0;color:#e9e5de8c;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.ct-label small{font-weight:500;letter-spacing:0;text-transform:none}
+.ct-scenes{display:grid;gap:6px;margin-top:-10px}
+.ct-scenes button{display:flex;align-items:baseline;gap:12px;padding:11px 14px;border:1px solid #ffffff14;border-radius:14px;background:transparent;color:#f5f3ef;font:inherit;font-size:14px;font-weight:600;text-align:left;cursor:pointer;transition:background .2s,border-color .2s}
+.ct-scenes button:hover{border-color:#ffffff40;background:#ffffff0d}
+.ct-scenes small{min-width:62px;color:#e9e5de8c;font-size:12px;font-weight:500;font-variant-numeric:tabular-nums}
+
+@media(max-width:960px){
+ .ct-stage{grid-template-columns:1fr}
+ .ct-screen{min-height:0;aspect-ratio:16/10}
+}
+@media(max-width:700px){
+ .rg-hero.ct-hero{height:210vh}
+ .ct-hero-stage{align-items:flex-end;min-height:600px}
+ .ct-hero-meter{top:72px;right:16px;bottom:auto}
+ .ct-hero-hint{display:none}
+}
+@media(max-width:640px){
+ .ct-try{padding-top:72px}
+ .ct-screen{aspect-ratio:4/3;border-radius:22px}
+ .ct-remote{border-radius:22px}
+}
+@media(prefers-reduced-motion:reduce){
+ /* No scrolling scene: a normal-height hero showing the blind already raised. */
+ .rg-hero.ct-hero{height:auto}
+ .ct-hero-stage{position:relative;height:auto;min-height:clamp(560px,46vw,680px)}
+ .ct-hero-film,.ct-hero-meter{display:none}
+ .ct-hero-still{display:block}
+ .ct-hero .rg-hero-content>*,.ct-hero-hint svg{animation:none}
+ .ct-key[data-hint]:after{animation:none}
+}

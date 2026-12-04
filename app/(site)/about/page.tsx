@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '../../../lib/seo';
 import Image from 'next/image';
 import { ArrowRight, ArrowUpRight, BellRing, Cable, Fan, Tv } from 'lucide-react';
 import { CONTACT } from '../../../lib/site';
@@ -9,15 +10,7 @@ import CountUp from '../../components/about/CountUp';
 import PitchVideo from '../../components/about/PitchVideo';
 import './about.css';
 
-export const metadata: Metadata = {
-  title: 'About Heseos | Intelligent Living & Smart Home Automation',
-  description: 'Discover Heseos, the Indian smart-home automation brand seen on Indian Angels, creating retrofit, wireless solutions for homes, hotels, offices and buildings.',
-  openGraph: {
-    title: 'About Heseos | Intelligent Living & Smart Home Automation',
-    description: 'Technology that feels like home. Discover the Heseos approach to connected spaces.',
-    type: 'website',
-  },
-};
+export const metadata: Metadata = pageMetadata({title:'About Heseos | Leading Home Automation Providers',absoluteTitle:true,description:'Discover Heseos, the Indian smart-home automation brand seen on Indian Angels, creating retrofit, wireless solutions for homes, hotels, offices and buildings.',ogDescription:'Technology that feels like home. Discover the Heseos approach to connected spaces.',path:'/about',keywords:['About Heseos','About automation','Heseos About','home automation company India','smart home brand India']});
 
 const spaces = [
   { name: 'Smart homes', detail: 'Comfort, security and control.', image: '/media/home/gen/villa.webp', alt: 'Contemporary home at dusk with warm interior lighting', href: '/experience' },
@@ -91,7 +84,7 @@ export default function AboutPage() {
           <p className="about-made-in-india">Made in India. Proudly serving the world.</p>
         </div>
         <figure className="about-frame about-intro-photo has-caption" data-reveal>
-          <Image src="/media/about/intro-v2.webp" alt="Illustrative image: a hand touching a Heseos Edge Panel, a horizontal black glass touch switch with a rose-gold frame, on a sunlit plaster wall" fill sizes="(max-width: 700px) 100vw, 55vw" />
+          <Image src="/media/about/intro-4m.webp" alt="Illustrative image: a hand touching a Heseos 4-module touch panel, a horizontal black glass touch switch with a rose-gold frame, on a sunlit plaster wall" fill sizes="(max-width: 700px) 100vw, 55vw" />
           <figcaption>Designed for the spaces we live in · Illustrative</figcaption>
         </figure>
       </div>

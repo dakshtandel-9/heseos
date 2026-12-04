@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '../../../lib/seo';
 import { ArrowUpRight, MessageCircle } from 'lucide-react';
 import ContactForm from '../../components/site/ContactForm';
 import { CONTACT } from '../../../lib/site';
 import './demo.css';
-export const metadata: Metadata = {title:'Book a free demo',description:'Plan your connected home with Heseos. Tell us about your space and request a free product demo and consultation.'};
+export const metadata: Metadata = pageMetadata({title:'Book a free demo',description:'Plan your connected home with Heseos. Tell us about your space and request a free product demo and consultation.',path:'/demo',keywords:['free home automation demo','smart home consultation','Get a free demo']});
 const steps=[
  {n:'01',title:'A quick call',text:'We learn about your rooms, wiring and what you want to automate.',img:'/media/demo/step-call.webp',alt:'Hands holding a phone over a printed floor plan and a cup of chai'},
  {n:'02',title:'See it working',text:'Touch the panels and try everyday scenes built around your home.',img:'/media/home/gen/touch-detail-v2.webp',alt:'A Heseos glass touch panel on a wall'},

@@ -1,0 +1,97 @@
+/* PanelJourney: one pinned stage, 1000svh of scroll. Layers, back to front: the glow, the headline and finish name the panel
+   passes in front of, the 3D canvas (no pointer events, so everything behind it stays clickable), then the captions.
+   Captions carry their scroll window in data-a/data-b and get .is-on inside it. */
+@property --gx{syntax:'<percentage>';inherits:true;initial-value:50%}
+@property --gy{syntax:'<percentage>';inherits:true;initial-value:80%}
+@property --tint{syntax:'<color>';inherits:true;initial-value:#e4ae98}
+.pj{position:relative;height:1000svh;background:#050506}
+.pj-stage{--p:0;position:sticky;top:0;height:100svh;overflow:hidden;transition:--gx .9s var(--ease),--gy .9s var(--ease),--tint 1s var(--ease)}
+.pj-glow,.pj-glow::after{position:absolute;inset:0;pointer-events:none}
+.pj-glow{background:radial-gradient(40% 48% at var(--gx) var(--gy),#ffffff12,#ffffff04 55%,#0000 80%)}
+/* While the frame is being repainted the glow takes on its colour. */
+.pj-glow::after{content:"";background:radial-gradient(36% 44% at var(--gx) var(--gy),color-mix(in srgb,var(--tint) 42%,#0000),#0000 75%);opacity:clamp(0,calc((var(--p) - .66) * 30),1)}
+.pj-glow{--lit:1}
+
+.pj-back{position:absolute;inset:0;z-index:1}
+.pj-hero{position:absolute;inset:clamp(96px,13svh,140px) 6vw auto;text-align:center;transform-origin:50% 30%;
+ opacity:clamp(0,calc(1 - (var(--p) - .03) * 13),1);transform:scale(calc(1 - var(--p) * .7))}
+.pj-hero:not(.is-on){visibility:hidden}
+.pj-hero h1{margin:14px auto 0;max-width:12em;font-size:clamp(44px,7vw,112px);line-height:.98}
+.pj-trail ol{display:flex;justify-content:center;gap:8px;margin-bottom:14px;font-size:13px;color:var(--dim)}
+.pj-trail li+li::before{content:"/";margin-right:8px;opacity:.5}
+.pj-trail a:hover{color:var(--ink)}
+.pj-shade{position:absolute;left:0;right:0;top:19%;transform:translateY(-50%);text-align:center;font-size:clamp(72px,17vw,280px);font-weight:700;letter-spacing:-.06em;line-height:1;white-space:nowrap;
+ color:var(--tint);opacity:0;transition:opacity .8s var(--ease),color 1s var(--ease)}
+.pj-shade.is-on{opacity:.16}
+.pj-shade span{display:inline-block;animation:pj-shade .9s var(--ease) both}
+@keyframes pj-shade{from{opacity:0;transform:translateY(.12em);filter:blur(8px)}}
+
+.pj-3d{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity 1.2s var(--ease)}
+.pj-3d.is-ready{opacity:1}
+.pj-3d .ps-canvas{position:absolute;inset:0}
+.pj-3d canvas{display:block}
+.pj-poster{position:absolute;left:0;top:0;z-index:2;width:30%;pointer-events:none;transition:opacity .6s var(--ease),transform .5s var(--ease),width .5s var(--ease)}
+.pj-poster img{display:block;width:100%;filter:drop-shadow(0 30px 40px #000a)}
+.pj-poster.is-hidden{opacity:0!important;visibility:hidden;transition:opacity .6s var(--ease),visibility 0s .6s}
+
+.pj-cap{position:absolute;z-index:3;max-width:min(440px,34vw);opacity:0;visibility:hidden;transform:translateY(26px);
+ transition:opacity .6s var(--ease),transform .8s var(--ease),visibility 0s .6s}
+.pj-cap.is-on{opacity:1;visibility:visible;transform:none;transition:opacity .7s var(--ease),transform .9s var(--ease),visibility 0s}
+.pj h2{margin-top:10px;font-size:clamp(32px,3.6vw,54px);line-height:1.05}
+.pj-lede{margin-top:14px;font-size:clamp(16px,1.3vw,19px);line-height:1.5;color:var(--dim)}
+.pj-cap--below{left:50%;bottom:clamp(28px,6svh,64px);max-width:640px;text-align:center;translate:-50% 0}
+.pj-cap--below h2{font-size:clamp(28px,2.8vw,40px)}
+.pj-cap--below .pj-lede{margin-top:8px}
+/* Over the zoomed-in glass: a soft shade behind the copy keeps it readable on the black face and its glowing keys. */
+.pj-cap--corner{left:6vw;bottom:clamp(32px,8svh,80px);padding:28px 30px;border-radius:24px;background:#050506b8;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.pj-cap--left{left:7vw;top:50%;translate:0 -50%}
+.pj-cap--right{right:7vw;top:50%;translate:0 -50%}
+.pj-cap--top{left:50%;top:clamp(96px,13svh,140px);max-width:900px;text-align:center;translate:-50% 0}
+.pj-statement{max-width:16em;margin-inline:auto;font-size:clamp(32px,3.6vw,54px)!important}
+.pj-ctas{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 24px;margin-top:24px}
+
+.pj-keys{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.pj-keys li{display:flex;align-items:center;gap:10px;padding:11px 14px;border:1px solid #ffffff1a;border-radius:14px;font-size:14px;color:var(--dim);transition:color .4s,border-color .4s,background .4s}
+.pj-keys i{flex:none;width:10px;height:10px;border-radius:50%;border:1.5px solid currentColor;transition:background .4s,box-shadow .4s,border-color .4s}
+.pj-keys span{margin-left:auto;font-size:12px;opacity:.7}
+.pj-keys li.is-on{color:var(--ink);border-color:#a4e6ff55;background:#a4e6ff0d}
+.pj-keys li.is-on i{background:#a4e6ff;border-color:#a4e6ff;box-shadow:0 0 12px #a4e6ff}
+
+.pj-parts{display:grid;gap:12px;margin-top:24px;counter-reset:part}
+.pj-parts li{display:flex;gap:14px;align-items:baseline;padding-bottom:12px;border-bottom:1px solid #ffffff14;font-size:15px;line-height:1.45;color:var(--dim)}
+.pj-parts li::before{counter-increment:part;content:"0" counter(part);flex:none;font-size:12px;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums}
+
+.pj-finish{display:flex;align-items:center;gap:18px;margin-top:26px}
+.pj-swatches{display:flex;gap:10px}
+.pj-swatches button{width:30px;height:30px;border-radius:50%;border:2px solid #050506;box-shadow:0 0 0 1px #ffffff40;transition:box-shadow .3s,transform .3s}
+.pj-swatches button:hover{transform:scale(1.08)}
+.pj-swatches button[aria-checked=true]{box-shadow:0 0 0 2px var(--ink)}
+.pj-finish p{font-size:15px;font-weight:500}
+
+.pj-rail{position:absolute;right:clamp(16px,2.4vw,36px);top:50%;transform:translateY(-50%);z-index:4}
+.pj-rail ol{display:flex;flex-direction:column;gap:12px}
+.pj-rail button{display:block;width:8px;height:8px;border-radius:50%;background:#ffffff38;transition:background .3s,transform .3s}
+.pj-rail button:hover{background:#ffffff80}
+.pj-rail button[aria-current]{background:var(--ink);transform:scale(1.35)}
+.pj-progress{position:absolute;left:0;right:0;bottom:0;z-index:4;height:2px;background:#ffffff0f}
+.pj-progress i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--accent),var(--tint));transform-origin:0 50%;transform:scaleX(var(--p))}
+
+/* Tall screens: the panel keeps to the upper part of the stage and the captions sit below it. */
+@media (max-aspect-ratio:1/1){
+ .pj{height:900svh}
+ .pj-hero{inset-inline:5vw}
+ .pj-cap,.pj-cap--left,.pj-cap--right,.pj-cap--corner{left:5vw;right:5vw;top:auto;bottom:clamp(24px,5svh,48px);max-width:none;translate:none}
+ .pj-cap--top{top:clamp(84px,11svh,120px);bottom:auto}
+ .pj-cap--corner{padding:20px}
+ .pj-keys{gap:8px;margin-top:16px}
+ .pj-parts{gap:8px;margin-top:16px}
+ .pj-parts li{padding-bottom:8px;font-size:14px}
+ .pj-shade{top:12%}
+ .pj-rail{display:none}
+}
+@media (max-aspect-ratio:1/1) and (max-height:760px){.pj-lede{font-size:15px}.pj-parts li:nth-child(n+3){display:none}}
+@media (prefers-reduced-motion:reduce){
+ .pj-stage,.pj-poster,.pj-cap,.pj-cap.is-on,.pj-shade{transition:none}
+ .pj-hero{transform:none}
+ .pj-shade span{animation:none}
+}

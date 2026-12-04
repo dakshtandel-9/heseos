@@ -9,13 +9,17 @@ import SiteLink from '../../../../../components/site/SiteLink';
 import { Footnotes } from '../../../../../components/site/Footer';
 import Reveal from '../../../../../components/home/Reveal';
 import { CtaBanner, ProductCard, ProductPhoto, plural } from '../../../../../components/catalog/RangeCards';
+import { BlindHero, CurtainRemote } from '../../../../../components/catalog/CurtainRange';
 import '../../range.css';
+import JsonLd from '../../../../../components/seo/JsonLd';
+import { breadcrumbLd, itemListLd, pageMetadata } from '../../../../../../lib/seo';
 
 type Props={params:Promise<{category:string;subcategory:string}>};
 export function generateStaticParams(){return PRODUCT_DIRECTORY.flatMap(c=>c.subcategories.map(s=>({category:c.slug,subcategory:s.slug})));}
 export async function generateMetadata({params}:Props):Promise<Metadata>{
  const {category,subcategory}=await params,s=directorySubcategory(category,subcategory);if(!s)return {};
- return {title:s.name,description:directoryCatalogSubcategories(s)[0]?.description??`Browse ${s.name} from Heseos.`};
+ const c=directoryCategory(category)!,first=s.products[0];
+ return pageMetadata({title:s.name,description:directoryCatalogSubcategories(s)[0]?.description??`Browse ${s.name} from Heseos.`,path:directorySubcategoryHref(c,s),...(first?{image:{url:directoryProductImage(first),alt:s.name}}:{}),keywords:[s.name,c.name,...s.products.map(p=>p.name)]});
 }
 
 // A value every family states and agrees on; nothing when one is silent or they differ.
@@ -49,6 +53,8 @@ export default async function DirectorySubcategoryPage({params}:Props){
  const families=directoryFamilies(s),catalog=directoryCatalogSubcategories(s),intro=catalog[0];
  const hero=SUBCATEGORY_HEROES[s.slug]??{image:directoryRangeImage(s),alt:''};
  const configurations=families.reduce((n,f)=>n+f.variants.length,0),single=s.products.length===1;
+ // Curtain Automation gets a moving hero (a roller blind that rolls up) and a remote to try the motor.
+ const curtains=s.slug==='curtain-automation';
  const faqs=[...catalog.flatMap(x=>x.faqs),...CATALOG_META.faqs].map(f=>({q:f.q.trim(),a:f.a.trim()}));
 
  // Facts every product in the range shares, from the catalogue; a fact the products disagree on is left out.
@@ -72,35 +78,42 @@ export default async function DirectorySubcategoryPage({params}:Props){
   ?{title:`More in ${c.name}`,cards:siblings.map(x=>({key:x.slug,href:directorySubcategoryHref(c,x),image:directoryRangeImage(x),name:x.name,detail:plural(x.products.length,'product')}))}
   :{title:'Explore other categories',cards:PRODUCT_DIRECTORY.filter(x=>x.slug!==c.slug).map(x=>({key:x.slug,href:directoryCategoryHref(x),image:CATEGORY_HEROES[x.slug]?.image??directoryRangeImage(x.subcategories[0]),name:x.name,detail:plural(directoryProducts(x).length,'product')}))};
 
- return <div className="range-page">
+ // The hero's shade, words and caption; Curtain Automation wraps them in its scroll scene, every other range in a still photo.
+ const heroInner=<>
+  <div className="rg-hero-shade"/>
+  <div className="rg-wrap rg-hero-content">
+   <nav className="rg-trail" aria-label="Breadcrumb"><ol>
+    <li><SiteLink href="/products">Products</SiteLink></li>
+    <li><SiteLink href={directoryCategoryHref(c)}>{c.name}</SiteLink></li>
+    <li><span aria-current="page">{s.name}</span></li>
+   </ol></nav>
+   <p className="rg-eyebrow"><span/>{c.name}</p>
+   <h1 id="rg-title">{s.name}</h1>
+   {intro&&<p className="rg-tagline">{intro.tagline}</p>}
+   {intro&&<p className="rg-desc">{intro.description}</p>}
+   <div className="rg-actions">
+    <a className="rg-btn" href="#range">{single?'See the product':`Explore ${plural(s.products.length,'product')}`} <ArrowDown size={16} aria-hidden="true"/></a>
+    <SiteLink className="rg-btn rg-btn-outline" href="/demo">Book a free demo</SiteLink>
+   </div>
+  </div>
+  <span className="rg-caption">Illustrative imagery</span>
+ </>;
+
+ return <div className="range-page"><JsonLd data={[breadcrumbLd([{name:'Products',path:'/products'},{name:c.name,path:directoryCategoryHref(c)},{name:s.name,path:directorySubcategoryHref(c,s)}]),itemListLd(s.name,s.products.map(p=>({name:p.name,path:directoryProductHref(p)})))]}/>
   <Reveal/>
 
-  <section className="rg-hero" aria-labelledby="rg-title">
+  {curtains?<BlindHero>{heroInner}</BlindHero>:<section className="rg-hero" aria-labelledby="rg-title">
    <Image className="rg-hero-image" src={hero.image} alt={hero.alt?`Illustrative image: ${hero.alt}`:''} fill sizes="100vw" priority/>
-   <div className="rg-hero-shade"/>
-   <div className="rg-wrap rg-hero-content">
-    <nav className="rg-trail" aria-label="Breadcrumb"><ol>
-     <li><SiteLink href="/products">Products</SiteLink></li>
-     <li><SiteLink href={directoryCategoryHref(c)}>{c.name}</SiteLink></li>
-     <li><span aria-current="page">{s.name}</span></li>
-    </ol></nav>
-    <p className="rg-eyebrow"><span/>{c.name}</p>
-    <h1 id="rg-title">{s.name}</h1>
-    {intro&&<p className="rg-tagline">{intro.tagline}</p>}
-    {intro&&<p className="rg-desc">{intro.description}</p>}
-    <div className="rg-actions">
-     <a className="rg-btn" href="#range">{single?'See the product':`Explore ${plural(s.products.length,'product')}`} <ArrowDown size={16} aria-hidden="true"/></a>
-     <SiteLink className="rg-btn rg-btn-outline" href="/demo">Book a free demo</SiteLink>
-    </div>
-   </div>
-   <span className="rg-caption">Illustrative imagery</span>
-  </section>
+   {heroInner}
+  </section>}
 
   <section className="rg-facts" aria-label={`${s.name} at a glance`}>
    <dl className="rg-wrap rg-facts-grid" data-count={facts.length}>
     {facts.map(f=><div key={f.label}><f.icon size={20} strokeWidth={1.6} aria-hidden="true"/><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
    </dl>
   </section>
+
+  {curtains&&<CurtainRemote/>}
 
   <section className="rg-range" id="range" aria-labelledby="rg-range-title">
    <div className="rg-wrap">

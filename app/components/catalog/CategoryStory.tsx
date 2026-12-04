@@ -6,14 +6,19 @@ import { plural } from './RangeCards';
 import type { CategoryStoryContent } from './stories';
 import ExplodeHero from './ExplodeHero';
 import ExplodeFilm from './ExplodeFilm';
+import PanelJourney from './PanelJourney';
+import SwitchGallery from './SwitchGallery';
+import './switch-gallery.css';
+import { family } from '../../../lib/products';
 import './category-story.css';
 
 // A category told the way Apple tells a product: two pinned moments (the hero, and a scene that changes from one state to another),
 // and everything else simply fading up as it arrives. Content comes from stories.ts; images live in public/media/browse/category/<slug>/.
 // The lineup: one column per range or product, resolved from the directory. Also used by custom stories (DoorLockStory).
-export function StoryLineup({category:c,lineup:spec,eyebrow='Explore the lineup'}:{category:DirectoryCategory;lineup:CategoryStoryContent['lineup'];eyebrow?:string}){
+// The lineup's items, resolved from the directory: name, link, studio image, tagline, finishes and count.
+function resolveLineup(c:DirectoryCategory,spec:CategoryStoryContent['lineup']){
  const subs=c.subcategories,products=directoryProducts(c);
- const lineup=spec.items.flatMap(item=>{
+ return spec.items.flatMap(item=>{
   if(spec.kind==='range'){
    const r=subs.find(x=>x.slug===item.slug);if(!r)return [];
    const f=directoryFamilies(r);
@@ -23,6 +28,23 @@ export function StoryLineup({category:c,lineup:spec,eyebrow='Explore the lineup'
   const f=directorySource(p);
   return [{...item,name:p.name,href:directoryProductHref(p),image:item.image??p.slug,tagline:f.tagline,finish:f.options.find(o=>o.values.every(v=>v.swatch)),count:plural(f.variants.length,'model')}];
  });
+}
+
+// The lineup hung as exhibits on a dark gallery wall (SwitchGallery). Each item's photo is gallery-<slug>.webp in the category folder.
+function GalleryLineup({category:c,lineup:spec,eyebrow}:{category:DirectoryCategory;lineup:CategoryStoryContent['lineup'];eyebrow:string}){
+ const exhibits=resolveLineup(c,spec).map(l=>({key:l.slug,name:l.name,image:`/media/browse/category/${c.slug}/gallery-${l.slug}.webp`,alt:`${l.name} on a dark wall under a gallery spotlight, illustrative`,placard:<>
+  <p className="sg-kicker">{l.kicker}</p>
+  <h3>{l.name}</h3>
+  {l.tagline&&<p className="sg-tagline">{l.tagline}</p>}
+  <ul className="sg-facts">{l.facts.map(f=><li key={f.text}><f.icon size={18} strokeWidth={1.5} aria-hidden="true"/>{f.text}</li>)}</ul>
+  <div className="sg-meta">{l.finish?<><ul aria-label={`${l.finish.values.length} finishes`}>{l.finish.values.map(v=><li key={v.id} title={v.label} style={{background:v.swatch}}/>)}</ul>{l.count}</>:l.count}</div>
+  <div className="sg-actions"><SiteLink className="sw-btn" href={l.href}>Explore {l.name}</SiteLink><SiteLink className="sw-link" href="/demo">Book a demo <ArrowRight size={14} aria-hidden="true"/></SiteLink></div>
+ </>}));
+ return <SwitchGallery eyebrow={eyebrow} title={spec.title} exhibits={exhibits}/>;
+}
+
+export function StoryLineup({category:c,lineup:spec,eyebrow='Explore the lineup'}:{category:DirectoryCategory;lineup:CategoryStoryContent['lineup'];eyebrow?:string}){
+ const lineup=resolveLineup(c,spec);
  return <section className="sw-ranges" id="sw-ranges" aria-labelledby="sw-ranges-title">
   <div className="sw-wrap">
    <div className="sw-head sw-head--center" data-reveal><p className="sw-eyebrow">{eyebrow}</p><h2 id="sw-ranges-title">{spec.title}</h2>{spec.kind==='range'&&<a className="sw-link" href="#products">Compare all products <ArrowRight size={14} aria-hidden="true"/></a>}</div>
@@ -52,7 +74,9 @@ export default function CategoryStory({category:c,story:s}:{category:DirectoryCa
  return <div className="sw">
   <ScrollScenes/>
 
-  {s.explode?<ExplodeHero category={c} story={s} cta={cta} ctaHref="#sw-ranges"/>:<section className="sw-hero" data-scroll="pin" aria-labelledby="rg-title">
+  {s.journey?<PanelJourney name={c.name} statement={s.statement} cta={cta}
+   finishes={(family(s.journey.finishesFrom)?.options.find(o=>o.key==='finish')?.values??[]).map(({id,label,swatch})=>({id,label,swatch}))}/>
+  :<>{s.explode?<ExplodeHero category={c} story={s} cta={cta} ctaHref="#sw-ranges"/>:<section className="sw-hero" data-scroll="pin" aria-labelledby="rg-title">
    <div className="sw-stage">
     <nav className="sw-trail" aria-label="Breadcrumb"><ol><li><SiteLink href="/products">Products</SiteLink></li><li><span aria-current="page">{c.name}</span></li></ol></nav>
     <div className="sw-hero-copy">
@@ -83,11 +107,11 @@ export default function CategoryStory({category:c,story:s}:{category:DirectoryCa
     <img className="sw-night" src={img(s.scene.night)} alt={s.scene.nightAlt} loading="lazy"/>
     <div className="sw-caps">{s.scene.caps.map(cap=><p key={cap.time} className="sw-cap"><small>{cap.time}</small>{cap.title}<span>{cap.body}</span></p>)}</div>
    </div>
-  </section>}
+  </section>}</>}
 
-  <StoryLineup category={c} lineup={s.lineup}/>
+  {s.journey?<GalleryLineup category={c} lineup={s.lineup} eyebrow={`${s.lineup.items.length} ways to switch`}/>:<StoryLineup category={c} lineup={s.lineup}/>}
 
-  <section className="sw-control" aria-labelledby="sw-control-title">
+  {!s.journey&&<section className="sw-control" aria-labelledby="sw-control-title">
    <div className="sw-wrap">
     <div className="sw-head" data-reveal><p className="sw-eyebrow">{s.control.eyebrow}</p><h2 id="sw-control-title">{s.control.title}</h2></div>
     <div className="sw-bento">
@@ -95,12 +119,8 @@ export default function CategoryStory({category:c,story:s}:{category:DirectoryCa
      {s.control.tiles.map(t=><div key={t.title} className="sw-tile" data-reveal><t.icon size={26} strokeWidth={1.5} aria-hidden="true"/><h3>{t.title}</h3><p>{t.body}</p></div>)}
     </div>
    </div>
-  </section>
+  </section>}
 
-  {s.sizes?<section className="sw-lineup" data-scroll="view" aria-labelledby="sw-lineup-title">
-   <div className="sw-head sw-head--center" data-reveal><p className="sw-eyebrow">Sizes</p><h2 id="sw-lineup-title">{s.sizes.title[0]}<br/>{s.sizes.title[1]}</h2></div>
-   <div className="sw-lineup-media"><img src={img(s.sizes.image)} alt={s.sizes.alt} loading="lazy"/></div>
-   {statList}
-  </section>:<section className="sw-lineup sw-lineup--stats" aria-label={`${c.name} in numbers`}>{statList}</section>}
+  <section className="sw-lineup sw-lineup--stats" aria-label={`${c.name} in numbers`}>{statList}</section>
  </div>;
 }

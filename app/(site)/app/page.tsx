@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '../../../lib/seo';
 import type { CSSProperties, ReactNode } from 'react';
 import { ArrowRight, BadgeIndianRupee, BellRing, Box, ChartNoAxesColumn, CheckCheck, FileText, Gauge, House, Image as ImageIcon, Landmark, LayoutGrid, Link2, LockKeyhole, MapPin, Mic2, Package, PlugZap, QrCode, RefreshCw, ShieldCheck, Sparkles, Timer, Wallet, Wrench } from 'lucide-react';
 import SiteLink from '../../components/site/SiteLink';
@@ -13,10 +14,7 @@ import PayoutEstimator from '../../components/app/PayoutEstimator';
 import { InstallerCoverage, InstallerEarnings, InstallerJob, InstallerJobs, InstallerTraining, PartnerHome, PartnerLead, PartnerLeads, PartnerRewards, PartnerSignup, PartnerSubmitted } from '../../components/app/AppScreens';
 import '../apps-suite.css';
 
-export const metadata: Metadata = {
- title: 'Heseos apps | For homeowners, partners and installers',
- description: 'Three Heseos apps: the Heseos app to control your home, Heseos Partner to refer homes and earn commission, and Heseos Installer to claim and complete installation jobs.',
-};
+export const metadata: Metadata = pageMetadata({title:'Heseos apps | For homeowners, partners and installers',absoluteTitle:true,description:'Three Heseos apps: the Heseos app to control your home, Heseos Partner to refer homes and earn commission, and Heseos Installer to claim and complete installation jobs.',path:'/app',keywords:['Heseos Mobile App','Heseos App','App automation','smart App solutions','Best Home Automation app','Home Automation']});
 const PHONE = '/media/products/app-phone.webp';
 
 // The flow that ties the three apps together, read left to right. `app` sets the colour and label of each stop.
@@ -137,7 +135,7 @@ export default function AppPage() {
     </div>
    </section>
    <AppExperience/>
-   <section className="app-living" aria-labelledby="app-living-title"><div className="app-living-photo"/><div className="app-living-inner"><div className="app-living-copy"><p className="app-kicker">Smart living, everyday</p><h2 id="app-living-title">A more comfortable, secure, and effortless home.</h2><p>From a cosy movie night to peace of mind when you&apos;re away, the Heseos app fits seamlessly into the way you live.</p><div className="app-living-benefits"><div><House size={22} aria-hidden="true"/><strong>More comfort</strong><small>Set the right atmosphere, instantly.</small></div><div><LockKeyhole size={22} aria-hidden="true"/><strong>Greater peace of mind</strong><small>Keep your home close, wherever you are.</small></div><div><ChartNoAxesColumn size={22} aria-hidden="true"/><strong>More efficient living</strong><small>Understand use and make smarter choices.</small></div></div></div><div className="app-living-notices" aria-label="Illustrative Heseos app notifications"><div><span className="app-mini-mark">⌂</span><span><strong>Heseos <em>Example</em></strong><small>Movie scene activated</small></span></div><div><span className="app-mini-mark">⌂</span><span><strong>Heseos <em>Example</em></strong><small>Front door locked</small></span></div></div></div></section>
+   <section className="app-living" aria-labelledby="app-living-title"><div className="app-living-photo"/><div className="app-living-inner"><div className="app-living-copy"><p className="app-kicker">Smart living, everyday</p><h2 id="app-living-title">A more comfortable, secure, and effortless home.</h2><p>From a cosy movie night to peace of mind when you&apos;re away, the Heseos app fits seamlessly into the way you live.</p><div className="app-living-benefits"><div><House size={22} aria-hidden="true"/><strong>More comfort</strong><small>Set the right atmosphere, instantly.</small></div><div><LockKeyhole size={22} aria-hidden="true"/><strong>Greater peace of mind</strong><small>Keep your home close, wherever you are.</small></div><div><ChartNoAxesColumn size={22} aria-hidden="true"/><strong>More efficient living</strong><small>Understand use and make smarter choices.</small></div></div></div></div></section>
   </div>
 
   {/* 02 — Heseos Partner. */}
@@ -147,7 +145,7 @@ export default function AppPage() {
      title={<span id="wa-partner-title">Bring a home. <em>Earn on every sale.</em></span>}
      lead="Know someone building or doing up a home? Punch them in as a lead in under a minute. Heseos takes it from there — the call, the plan, the demo — and you earn a slab-based commission when the sale converts."/>
     <div className="wa-photos" data-reveal>
-     <figure className="wa-photo-main"><img src="/media/app/partner-studio-v2.webp" width={1600} height={1063} loading="lazy" alt="A designer shows a phone to a homeowner couple over floor plans, material swatches and a glass touch panel sample"/>
+     <figure className="wa-photo-main"><img src="/media/app/partner-studio-4m.webp" width={1600} height={1063} loading="lazy" alt="A designer shows a phone to a homeowner couple over floor plans, material swatches and a glass touch panel sample"/>
       <div className="wa-float wa-float-lead" aria-hidden="true"><span className="wa-float-ico"><CheckCheck size={16}/></span><span><small>Lead L2048 3177</small><strong>Converted · ₹3,40,000 sale</strong></span><b>+₹51,000</b></div>
      </figure>
      <figure className="wa-photo-side"><img src="/media/app/partner-site.webp" width={1600} height={1063} loading="lazy" alt="An architect points homeowners to a glass touch panel mounted at a villa site"/><figcaption>Architects bring Heseos into the plan at the site visit.</figcaption></figure>

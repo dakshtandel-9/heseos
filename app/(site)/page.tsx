@@ -17,6 +17,9 @@ import PackageShowcase from '../components/home/PackageShowcase';
 import HowItWorks from '../components/home/HowItWorks';
 import TestimonialReel from '../components/testimonials/TestimonialReel';
 import { REEL } from '../../lib/testimonials';
+import type { Metadata } from 'next';
+import { HOME_DESCRIPTION, HOME_TITLE, pageMetadata } from '../../lib/seo';
+export const metadata: Metadata = pageMetadata({title:HOME_TITLE,absoluteTitle:true,description:HOME_DESCRIPTION,path:'/',ogDescription:'We are a team of best seasoned players in the IOT industry with Direct and Indirect experience ranging from 7 years to 45 years in the specific Smart Electrical Field.'});
 
 const popular=POPULAR.map(family).filter((p):p is Product=>!!p).map(p=>({slug:p.slug,href:familyHref(p),name:p.name,tagline:p.tagline,image:p.image,range:trail(p).subcategory.name}));
 const explorer=CATEGORIES.map(c=>({slug:c.slug,name:c.shortName,href:directoryHrefFor(familiesInCategory(c.slug).map(p=>p.slug),'category'),ranges:subcategoriesOf(c.slug).map(s=>({slug:s.slug,name:s.name,tagline:s.tagline,image:s.image,href:directoryHrefFor(familiesOf(s.slug).map(p=>p.slug),'subcategory'),families:familiesOf(s.slug).length}))}));

@@ -1,7 +1,7 @@
 // Lifestyle hero images for the product directory's subcategory pages, keyed by subcategory slug.
 // Generated and illustrative (see public/media/browse/SOURCES.md); product cards use generated studio shots.
 export const SUBCATEGORY_HEROES:Record<string,{image:string;alt:string}>={
- 'touch-panels':{image:'/media/browse/touch-panels-v2.webp',alt:'A horizontal HESEOS black glass touch panel with a rose-gold edge on a walnut wall, with a living room and city view beyond'},
+ 'touch-panels':{image:'/media/browse/touch-panels-4m.webp',alt:'A horizontal HESEOS black glass touch panel with a rose-gold edge on a walnut wall, with a living room and city view beyond'},
  'retrofit-modules':{image:'/media/browse/retrofit-modules-v3.webp',alt:'An electrician fitting a white HESEOS retrofit module into a clean wall box behind an existing four-switch board in a warm hallway'},
  'modular-switches':{image:'/media/browse/modular-switches-v2.webp',alt:'Two HESEOS black glass smart switch modules in a white wall plate beside a bed, lit by a bedside lamp'},
  'premium-glass-touch-switches':{image:'/media/browse/premium-glass-touch-switches-v2.webp',alt:'Four HESEOS square touch switches in brushed gold, textured black, white leather and black glass on a dark wall'},
@@ -46,4 +46,5 @@ export const CATEGORY_BANNERS:Record<string,{image:string;position?:string}>={..
  ['smart-switches-panels','smart-door-locks','video-door-phones-doorbells','smart-lighting','bldc-fans','security-sensors','smart-home-accessories','automation-controls']
   .map(slug=>[slug,{image:`/media/browse/banner/${slug}.webp`}])),
  // Its lock sits high in the frame, so the crop is biased upwards.
- 'smart-door-locks':{image:'/media/browse/banner/smart-door-locks-v3.webp',position:'right 20%'}};
+ 'smart-door-locks':{image:'/media/browse/banner/smart-door-locks-v3.webp',position:'right 20%'},
+ 'smart-switches-panels':{image:'/media/browse/banner/smart-switches-panels-4m.webp'}};

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '../../../lib/seo';
 import { ArrowRight, Check, Fan, Headphones, House, LayoutGrid, Lightbulb, LockKeyhole, PanelTop, Plug, ShieldCheck, Video } from 'lucide-react';
 import { CATALOG_META } from '../../../lib/products';
 import { PRODUCT_DIRECTORY, directoryCategoryHref, directoryCounts, directoryProductHref, directorySubcategoryHref, type DirectoryCategory, type DirectorySubcategory } from '../../../lib/product-directory';
@@ -7,7 +8,7 @@ import SiteLink from '../../components/site/SiteLink';
 import { Footnotes } from '../../components/site/Footer';
 import DirectorySearch from '../../components/catalog/DirectorySearch';
 
-export const metadata:Metadata={title:'Products',description:'Explore Heseos smart home products across eight categories and fourteen ranges.'};
+export const metadata: Metadata = pageMetadata({title:'Products',description:'Explore Heseos smart home products across eight categories and fourteen ranges.',path:'/products',keywords:['smart home products','smart switches','smart door locks','smart lighting','BLDC fans','IR blaster','smart plug']});
 
 const icons={panels:PanelTop,lock:LockKeyhole,video:Video,lighting:Lightbulb,fan:Fan,security:ShieldCheck,plug:Plug,home:House};
 
@@ -46,7 +47,7 @@ export default function ProductsPage(){
  return <div className="collection-page">
   <section className="pc-hero" aria-labelledby="pc-title"><div className="pc-hero-inner">
    <div className="pc-hero-copy"><span className="pc-eyebrow"><i/> Our products</span><h1 id="pc-title">Explore the<br/>Heseos collection.</h1><p>A complete range of {totals.products} product types across {totals.subcategories} ranges, for homes, hotels, offices and buildings.</p><DirectorySearch entries={PRODUCT_DIRECTORY.flatMap(c=>c.subcategories.flatMap(s=>s.products.map(p=>({name:p.name,href:directoryProductHref(p),category:c.name,subcategory:s.name}))))}/><div className="pc-hero-chips">{PRODUCT_DIRECTORY.map(c=><a key={c.slug} href={'#'+c.slug}>{c.name}</a>)}</div></div>
-   <span className="pc-hero-image" aria-hidden="true"><img src="/media/products-page/hero.webp" alt=""/></span>
+   <span className="pc-hero-image" aria-hidden="true"><img src="/media/products-page/hero-4m.webp" alt=""/></span>
   </div></section>
   <nav className="pc-category-nav" aria-label="Product categories">{PRODUCT_DIRECTORY.map(c=>{const Icon=icons[c.icon]??LayoutGrid;return <a key={c.slug} href={'#'+c.slug}><Icon size={20} strokeWidth={1.5}/><span>{c.name}</span></a>;})}</nav>
   {PRODUCT_DIRECTORY.map((c,i)=><CategorySection key={c.slug} category={c} index={i}/>)}

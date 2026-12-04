@@ -14,3 +14,7 @@
   - `explode-poster.webp` is the first frame (closed); `explode-open.webp` is the last frame (exploded), shown with reduced motion. Pin positions in `stories.ts` are measured on it.
 - `room-day.webp` and `room-night.webp` (no longer used; see the v2 files), `touch.webp`, `lineup.webp`: story scenes, generated (illustrative) with Higgsfield GPT Image 2.6 (high, 2K) from the Edge Panel Series studio shot (`/media/products/studio/edge-panel-series.webp`), so they show the real horizontal panel. Day: the previous room scene as the layout reference with the panel swapped in. Night: an edit of the new day image. Touch: a 16:9 close-up, square-cropped. Lineup: 21:9, four sizes (2, 4, 8 and 12 keys).
 - `hero.webp`: the previous hero still. No longer used on the page.
+
+## Switch gallery (gallery-*.webp)
+
+Five exhibit shots for the range gallery (SwitchGallery), generated on 2026-12-01 in the user's Higgsfield account with GPT Image 2.6 (high, 2k, 4:5). Each used its range's studio render from public/media/products/studio as the product reference (edge-panel-series, smart-retrofit-module, smart-modular-switch, premium-leather-touch-switches, smart-screen-control-panel), on one shared brief: the product on a dark charcoal plaster wall under a single overhead gallery spotlight. Resized to 1120 × 1400 WebP. Illustrative; confirm finishes and configurations with HESEOS.

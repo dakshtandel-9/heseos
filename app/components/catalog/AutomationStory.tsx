@@ -13,7 +13,7 @@ const MEDIA='/media/browse/category/automation-controls/';
 const PANEL='/media/catalog/screen-control-panel/screen-control-panel-';
 const MOTOR='/media/catalog/curtain-blind-motor/curtain-blind-motor-';
 // The panel's screen in the room photo, measured from its transparent cut-out (left, top, width, height in %).
-const SCREEN={left:'84%',top:'38.07%',width:'5.38%',height:'7.44%'};
+const SCREEN={left:'83.95%',top:'38.25%',width:'5.35%',height:'7.35%'};
 const SCENES=['Good morning','Away','Movie','Good night'];
 const SIZES:PanelSize[]=[
  {id:'4',label:'4 inch',model:'H4INPanelTY',img:PANEL+'4in-1.webp',alt:'The 4 inch Screen Control Panel'},
@@ -52,11 +52,11 @@ export default function AutomationStory({category:c}:{category:DirectoryCategory
   <section className="cue-hero" data-scroll="pin" data-steps="5" aria-labelledby="rg-title">
    <div className="cue-stage">
     <div className="cue-world">
+     <img src={MEDIA+'room-open.webp'} alt="A bedroom over Marine Drive at sunrise: the curtains open on their own, and the wall panel beside the window shows the morning scene" fetchPriority="high"/>
      <div className="cue-panel-screen" style={SCREEN}><div className="cue-ui">
       <p className="cue-time">6:30</p>
       <ul>{SCENES.map((s,i)=><li key={s} data-on={i===0||undefined}>{s}</li>)}</ul>
      </div></div>
-     <img src={MEDIA+'room-open.webp'} alt="A bedroom over Marine Drive at sunrise: the curtains open on their own, and the wall panel beside the window shows the morning scene" fetchPriority="high"/>
     </div>
     <div className="cue-curtain" aria-hidden="true">
      <div className="cue-half cue-half--l"><img src={MEDIA+'curtain-closed.webp'} alt=""/></div>

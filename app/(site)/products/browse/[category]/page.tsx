@@ -10,6 +10,8 @@ import { Footnotes } from '../../../../components/site/Footer';
 import Reveal from '../../../../components/home/Reveal';
 import { CtaBanner, ProductCard, plural } from '../../../../components/catalog/RangeCards';
 import CategoryStory from '../../../../components/catalog/CategoryStory';
+import JsonLd from '../../../../components/seo/JsonLd';
+import { breadcrumbLd, itemListLd, pageMetadata } from '../../../../../lib/seo';
 import { STORIES } from '../../../../components/catalog/stories';
 import DoorPhoneStory from '../../../../components/catalog/DoorPhoneStory';
 import LightingStory from '../../../../components/catalog/LightingStory';
@@ -27,7 +29,9 @@ type Props={params:Promise<{category:string}>};
 export function generateStaticParams(){return PRODUCT_DIRECTORY.map(c=>({category:c.slug}));}
 export async function generateMetadata({params}:Props):Promise<Metadata>{
  const c=directoryCategory((await params).category);
- return c?{title:c.name,description:CATEGORY_INTROS[c.slug]??`Explore ${c.name} from Heseos.`}:{};
+ if(!c)return {};
+ const first=directoryProducts(c)[0];
+ return pageMetadata({title:c.name,description:CATEGORY_INTROS[c.slug]??`Explore ${c.name} from Heseos.`,path:directoryCategoryHref(c),...(first?{image:{url:directoryProductImage(first),alt:c.name}}:{}),keywords:[c.name,`smart ${c.name}`,...c.subcategories.map(s=>s.name)]});
 }
 
 // A value every family states and agrees on; nothing when one is silent or they differ.
@@ -57,7 +61,7 @@ export default async function DirectoryCategoryPage({params}:Props){
  // Categories with a story (stories.ts) open with it in place of the hero, facts and range cards.
  const story=STORIES[c.slug],Custom=CUSTOM_STORIES[c.slug];
 
- return <div className="range-page">
+ return <div className="range-page"><JsonLd data={[breadcrumbLd([{name:'Products',path:'/products'},{name:c.name,path:directoryCategoryHref(c)}]),itemListLd(c.name,c.subcategories.map(s=>({name:s.name,path:directorySubcategoryHref(c,s)})))]}/>
   <Reveal/>
 
   {story?<CategoryStory category={c} story={story}/>:Custom?<Custom category={c}/>:<>

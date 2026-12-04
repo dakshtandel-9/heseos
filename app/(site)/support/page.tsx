@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '../../../lib/seo';
 import Image from 'next/image';
 import { ArrowRight, ArrowUpRight, CalendarCheck, FileText, Mail, MessageCircle, Smartphone } from 'lucide-react';
 import { APPS, CONTACT, LEGAL } from '../../../lib/site';
@@ -10,10 +11,7 @@ import { SUPPORT_ICONS } from '../../components/support/icons';
 import './support.css';
 import ContactForm from '../../components/site/ContactForm';
 
-export const metadata: Metadata = {
- title: 'Heseos Support | Help with your smart home',
- description: 'Answers on Heseos switches, locks, lighting, fans and the Heseos app, plus installation, warranty and ways to reach our support team.',
-};
+export const metadata: Metadata = pageMetadata({title:'Heseos Support | Help with your smart home',absoluteTitle:true,description:'Answers on Heseos switches, locks, lighting, fans and the Heseos app, plus installation, warranty and ways to reach our support team.',path:'/support',keywords:['Contact Heseos','Heseos support','Heseos FAQ','Heseos customer care']});
 
 const channels = [
  { icon: MessageCircle, title: 'Chat on WhatsApp', detail: WHATSAPP_DISPLAY, href: CONTACT.whatsapp },
@@ -42,7 +40,7 @@ export default function SupportPage() {
   <HelpCenter initialTopic={SUPPORT_TOPICS[0].id}>
 
    <section className="sp-hero" aria-labelledby="sp-hero-title">
-    <Image className="sp-hero-image" src="/media/support/hero.webp" alt="" fill sizes="100vw" priority />
+    <Image className="sp-hero-image" src="/media/support/hero-4m.webp" alt="" fill sizes="100vw" priority />
     <div className="sp-hero-shade" />
     <div className="sp-wrap sp-hero-content">
      <p className="sp-eyebrow"><span />Heseos Support</p>
@@ -94,7 +92,7 @@ export default function SupportPage() {
    <section className="sp-setup" aria-labelledby="sp-setup-title">
     <div className="sp-wrap sp-setup-grid">
      <figure className="sp-setup-photo" data-reveal>
-      <Image src="/media/support/install-edge-panel.webp" alt="Illustrative image: a technician's hands fitting a Heseos Edge Panel onto a wall switch box" fill sizes="(max-width: 800px) 100vw, 48vw" />
+      <Image src="/media/support/install-panel-4m.webp" alt="Illustrative image: a technician's hands fitting a Heseos 4-module touch panel onto a wall switch box" fill sizes="(max-width: 800px) 100vw, 48vw" />
       <figcaption>Fitted and connected by our team · Illustrative</figcaption>
      </figure>
      <div className="sp-setup-copy" data-reveal>

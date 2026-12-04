@@ -12,7 +12,10 @@ import './collection.css';
 import './forms.css';
 import './page-polish.css';
 import './app-page.css';
+import Analytics from '../components/seo/Analytics';
+import JsonLd from '../components/seo/JsonLd';
+import { organizationLd, websiteLd } from '../../lib/seo';
 export default function SiteLayout({children}:Readonly<{children:React.ReactNode}>){
  const nav=NAV.map(item=>item.label==='Products'?{...item,groups:PRODUCT_DIRECTORY.map(c=>({title:c.name,href:directoryCategoryHref(c),links:c.subcategories.map(s=>({label:s.name,href:directorySubcategoryHref(c,s)}))}))}:item);
- return <><a className="skip-link" href="#main">Skip to content</a><GlobalNav nav={nav}/><main id="main">{children}</main><Footer/></>;
+ return <><a className="skip-link" href="#main">Skip to content</a><GlobalNav nav={nav}/><main id="main">{children}</main><Footer/><JsonLd data={[organizationLd(),websiteLd()]}/><Analytics/></>;
 }

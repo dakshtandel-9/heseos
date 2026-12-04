@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '../../../lib/seo';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { CONTACT } from '../../../lib/site';
 import { REEL, TESTIMONIALS } from '../../../lib/testimonials';
@@ -9,11 +10,7 @@ import StoryChapter from '../../components/testimonials/StoryChapter';
 import FilmWall from '../../components/testimonials/FilmWall';
 import '../../components/testimonials/testimonials.css';
 
-export const metadata: Metadata = {
-  title: 'Customer Stories | Heseos Smart Home Automation',
-  description: 'Heseos customers in Pune, Noida and beyond, filmed in their own homes and workplaces, on touch panels, smart locks, voice control and installation.',
-  openGraph: { title: 'In their own words | Heseos customer stories', description: 'Watch seven Heseos customers talk about their smart homes.', type: 'website', images: [REEL.poster] },
-};
+export const metadata: Metadata = pageMetadata({title:'Customer Stories | Heseos Smart Home Automation',absoluteTitle:true,description:'Heseos customers in Pune, Noida and beyond, filmed in their own homes and workplaces, on touch panels, smart locks, voice control and installation.',ogTitle:'In their own words | Heseos customer stories',ogDescription:'Watch seven Heseos customers talk about their smart homes.',path:'/testimonials',image:REEL.poster,keywords:['Heseos reviews','Heseos customer reviews','smart home testimonials']});
 
 const films = TESTIMONIALS.flatMap((t) => t.films.map((f) => ({ ...f, name: t.name, slug: t.slug })));
 const minutes = Math.round(films.reduce((s, f) => s + f.duration, 0) / 60);

@@ -16,7 +16,7 @@ export type HeroCard={name:string;href:string;image:string};
 const browse=(slug:string)=>`/products/browse/${slug}`;
 export const HERO_CARDS:HeroCard[]=[
  {name:'Door Locks',href:browse('smart-door-locks'),image:'/media/home/day/01-lock.webp'},
- {name:'Switches & Panels',href:browse('smart-switches-panels'),image:'/media/home/day/02-panel.webp'},
+ {name:'Switches & Panels',href:browse('smart-switches-panels'),image:'/media/home/day/02-panel-4m.webp'},
  {name:'Curtain & Blinds',href:browse('automation-controls'),image:'/media/home/day/03-curtain.webp'},
  {name:'Video Door Phones',href:browse('video-door-phones-doorbells'),image:'/media/home/day/04-bell.webp'},
  {name:'BLDC Fans',href:browse('bldc-fans'),image:'/media/home/day/05-fan.webp'},
@@ -38,10 +38,10 @@ export const NUMBERS={
  ],
  // Candid 35mm-style photos, one per figure (Higgsfield, GPT Image 2.6; the panel shots use the Edge Panel studio photo as reference).
  photos:[
-  {src:'/media/home/numbers/years.webp',alt:'A senior engineer at a workshop bench lined with fifteen years of switches, from a bakelite toggle to a black glass Heseos Edge touch panel'},
-  {src:'/media/home/numbers/homes.webp',alt:'A family laughs in their living room as the mother taps a newly fitted Heseos Edge touch panel and the installer explains it'},
-  {src:'/media/home/numbers/devices.webp',alt:'An electrician’s hands fitting a black glass Heseos Edge touch panel into a freshly plastered wall'},
-  {src:'/media/home/numbers/abroad.webp',alt:'A Heseos Edge touch panel on a walnut wall beside a hotel bed, a coastal city skyline at night through the window'},
+  {src:'/media/home/numbers/years-4m.webp',alt:'A senior engineer at a workshop bench lined with fifteen years of switches, from a bakelite toggle to a black glass Heseos 4-module touch panel'},
+  {src:'/media/home/numbers/homes-4m.webp',alt:'A family laughs in their living room as the mother taps a newly fitted Heseos 4-module touch panel and the installer explains it'},
+  {src:'/media/home/numbers/devices-4m.webp',alt:'An electrician’s hands fitting a black glass Heseos 4-module touch panel into a freshly plastered wall'},
+  {src:'/media/home/numbers/abroad-4m.webp',alt:'A Heseos 4-module touch panel on a walnut wall beside a hotel bed, a coastal city skyline at night through the window'},
  ],
 };
 
@@ -75,7 +75,7 @@ export const DAY={
  title:'Eight categories. One ordinary, well-run day.',
  moments:[
   {time:'06:10',slug:'smart-door-locks',name:'Door Locks',line:'Out for a walk before the city wakes. One thumb on the lock, no keys to find.',image:'/media/home/day/01-lock.webp',alt:'A hand in a grey kurta sleeve pressing a thumb on a black Heseos smart lever lock on a teak door, a shoe rack and newspaper beside it'},
-  {time:'07:40',slug:'smart-switches-panels',name:'Switches & Panels',line:'Chai on the stove, tiffins half packed. One tap on the glass for the kitchen lights.',image:'/media/home/day/02-panel.webp',alt:'A fingertip tapping a black glass Heseos touch panel on a kitchen wall, chai on the stove and a tiffin on the counter'},
+  {time:'07:40',slug:'smart-switches-panels',name:'Switches & Panels',line:'Chai on the stove, tiffins half packed. One tap on the glass for the kitchen lights.',image:'/media/home/day/02-panel-4m.webp',alt:'A fingertip tapping a black glass Heseos touch panel on a kitchen wall, chai on the stove and a tiffin on the counter'},
   {time:'09:30',slug:'automation-controls',name:'Curtain & Blinds',line:'The curtains open on schedule, while the newspaper is still being read.',image:'/media/home/day/03-curtain.webp',alt:'Printed curtains opening on a motorised track in a sunlit living room as an older man reads the newspaper'},
   {time:'11:20',slug:'video-door-phones-doorbells',name:'Video Door Phones',line:'A parcel at the door. See who it is before anyone gets up.',image:'/media/home/day/04-bell.webp',alt:'A delivery person with a parcel pressing a black Heseos video doorbell beside a door with a marigold toran'},
   {time:'14:15',slug:'bldc-fans',name:'BLDC Fans',line:'The afternoon nap, under a fan that runs quietly on far less power.',image:'/media/home/day/05-fan.webp',alt:'A brown and gold Heseos BLDC ceiling fan turning over a child napping in a bedroom on a hot afternoon'},

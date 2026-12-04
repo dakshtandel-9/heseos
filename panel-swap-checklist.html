@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel swap: manual check</title>
+<style>
+ :root{--bg:#f6f4f1;--card:#fff;--ink:#1d1b19;--mute:#6f6a64;--line:#e4dfd8;--ok:#2f7d4f;--accent:#b8735a}
+ *{box-sizing:border-box}
+ body{margin:0;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+ main{max-width:1060px;margin:0 auto;padding:32px 20px 80px}
+ h1{font-size:26px;margin:0 0 4px}
+ .sub{color:var(--mute);margin:0 0 18px}
+ .bar{position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:2;border-bottom:1px solid var(--line);margin-bottom:18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+ .meter{flex:1;min-width:180px;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+ .meter i{display:block;height:100%;background:var(--ok);width:0;transition:width .2s}
+ .bar button{border:1px solid var(--line);background:#fff;border-radius:6px;padding:5px 10px;cursor:pointer;font:inherit;font-size:13px}
+ .note{background:#fff;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:12px 16px;margin:0 0 22px}
+ .note code{background:#f1ede8;padding:1px 5px;border-radius:4px}
+ h2{font-size:17px;margin:28px 0 10px}
+ .item{display:grid;grid-template-columns:28px 1fr 300px;gap:14px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:10px}
+ .item.done{opacity:.55}
+ .item input{width:20px;height:20px;margin-top:2px;accent-color:var(--ok);cursor:pointer}
+ .item h3{margin:0 0 2px;font-size:15px}
+ .item p{margin:2px 0;color:var(--mute);font-size:13.5px}
+ .item a{color:var(--accent);font-weight:600;word-break:break-all}
+ .look{color:var(--ink)!important}
+ .pair{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+ .pair figure{margin:0}
+ .pair img{width:100%;height:110px;object-fit:cover;border-radius:6px;border:1px solid var(--line);background:#ddd}
+ .pair figcaption{font-size:11px;color:var(--mute);text-align:center}
+ .decide .item{grid-template-columns:28px 1fr}
+ @media (max-width:760px){.item{grid-template-columns:28px 1fr}.pair{grid-column:2}}
+</style>
+</head>
+<body>
+<main>
+ <h1>Touch panel swap: manual check</h1>
+ <p class="sub">The old Edge Panel look (logo top-left) was replaced with the 4M touch panel from your photo (sensor dot and checker square by the top-left ring, HESEOS mark bottom-right). 13 images, 17 Higgsfield credits.</p>
+
+ <div class="note">
+  <strong>Before you start:</strong> run <code>npm run dev</code> in the project, then click the links below (they open <code>localhost:3000</code>).
+  Old and new thumbnails show here when this file is opened from the project folder.
+  <strong>On each image check:</strong> the panel sits in the same place and at the same size, the HESEOS mark is bottom-right and reads correctly, there's a sensor dot and checker square by the top-left ring, and you can't see a blend edge around the panel.
+ </div>
+
+ <div class="bar"><span id="count">0 / 0 checked</span><div class="meter"><i id="fill"></i></div><button id="reset" type="button">Clear ticks</button></div>
+
+ <div id="list">
+ <h2>Home page</h2>
+ <div class="item" data-id="home-day"><input type="checkbox" aria-label="Checked"><div><h3>Category cards: "Switches &amp; Panels" card</h3><p><a href="http://localhost:3000/" target="_blank">localhost:3000/</a></p><p class="look">Woman's finger on the panel above a kitchen counter.</p></div><div class="pair"><figure><img src="public/media/home/day/02-panel.webp" alt=""><figcaption>Before</figcaption></figure><figure><img src="public/media/home/day/02-panel-4m.webp" alt=""><figcaption>After</figcaption></figure></div></div>
+ <div class="item" data-id="home-years"><input type="checkbox" aria-label="Checked"><div><h3>Numbers section: "years" photo</h3><p><a href="http://localhost:3000/" target="_blank">localhost:3000/</a></p><p class="look">Engineer at a workbench, panel beside old switches.</p></div><div class="pair"><figure><img src="public/media/home/numbers/years.webp" alt=""><figcaption>Before</figcaption></figure><figure><img src="public/media/home/numbers/years-4m.webp" alt=""><figcaption>After</figcaption></figure></div></div>
+ <div class="item" data-id="home-homes"><input type="checkbox" aria-label="Checked"><div><h3>Numbers section: "homes" photo</h3><p><a href="http://localhost:3000/" target="_blank">localhost:3000/</a></p><p class="look">Family in a living room, mother tapping the panel (small panel, so zoom in).</p></div><div class="pair"><figure><img src="public/media/home/numbers/homes.webp" alt=""><figcaption>Before</figcaption></figure><figure><img src="public/media/home/numbers/homes-4m.webp" alt=""><figcaption>After</figcaption></figure></div></div>
+ <div class="item" data-id="home-devices"><input type="checkbox" aria-label="Checked"><div><h3>Numbers section: "devices" photo</h3><p><a href="http://localhost:3000/" target="_blank">localhost:3000/</a></p><p class="look">Electrician's hands holding the panel on a plaster wall.</p></div><div class="pair"><figure><img src="public/media/home/numbers/devices.webp" alt=""><figcaption>Before</figcaption></figure><figure><img src="public/media/home/numbers/devices-4m.webp" alt=""><figcaption>After</figcaption></figure></div></div>
+ <div class="item" data-id="home-abroad"><input type="checkbox" aria-label="Checked"><div><h3>Numbers section: "abroad" photo</h3><p><a href="http://localhost:3000/" target="_blank">localhost:3000/</a></p><p class="look">Panel on a walnut wall beside a hotel bed, city at night.</p></div><div class="pair"><figure><img src="public/media/home/numbers/abroad.webp" alt=""><figcaption>Before</figcaption></figure><figure><img src="public/media/home/numbers/abroad-4m.webp" alt=""><figcaption>After</figcaption></figure></div></div>
+
+ <h2>About</h2>
+ <div class="item" data-id="about-intro"><input type="checkbox" aria-label="Checked"><div><h3>Intro photo, next to "Made in India. Proudly serving the world."</h3><p><a href="http://localhost:3000/about" target="_blank">localhost:3000/about</a></p><p class="look">Hand pressing the panel on a sunlit wall.</p></div><div class="pair"><figure><img src="public/media/about/intro-v2.webp" alt=""><figcaption>Before</figcaption></figure><figure><img src="public/media/about/intro-4m.webp" alt=""><figcaption>After</figcaption></figure></div></div>
+
+ <h2>App</h2>
+ <div class="item" data-id="app-partner"><input type="checkbox" aria-label="Checked"><div><h3>Partner section: main photo (also behind one of the phone screens)</h3><p><a href="http://localhost:3000/app" target="_blank">localhost:3000/app</a></p><p class="look">Designer with a phone, panel lying on the desk by the plans.</p></div><div class="pair"><figure><img src="public/media/app/partner-studio-v2.webp" alt=""><figcaption>Before</figcaption></figure><figure><img src="public/media/app/partner-studio-4m.webp" alt=""><figcaption>After</figcaption></figure></div></div>
+
+ <h2>Products</h2>
+ <div class="item" data-id="products-hero"><input type="checkbox" aria-label="Checked"><div><h3>Hero (top of the page)</h3><p><a href="http://localhost:3000/products" target="_blank">localhost:3000/products</a></p><p class="look">Panel on a textured wall, living room at dusk.</p></div><div class="pair"><figure><img src="public/media/products-page/hero.webp" alt=""><figcaption>Before</figcaption></figure><figure><img src="public/media/products-page/hero-4m.webp" alt=""><figcaption>After</figcaption></figure></div></div>
+ <div class="item" data-id="cat-touch"><input type="checkbox" aria-label="Checked"><div><h3>Smart Switches &amp; Panels: "Touch, tap or talk / However you reach for it." section</h3><p><a href="http://localhost:3000/products/browse/smart-switches-panels" target="_blank">localhost:3000/products/browse/smart-switches-panels</a></p><p class="look">Close-up, finger on the glowing top-right ring.</p></div><div class="pair"><figure><img src="public/media/browse/category/smart-switches-panels/touch.webp" alt=""><figcaption>Before</figcaption></figure><figure><img src="public/media/browse/category/smart-switches-panels/touch-4m.webp" alt=""><figcaption>After</figcaption></figure></div></div>
+ <div class="item" data-id="cat-banner"><input type="checkbox" aria-label="Checked"><div><h3>Smart Switches &amp; Panels: closing banner (bottom of the page, also on its range pages)</h3><p><a href="http://localhost:3000/products/browse/smart-switches-panels" target="_blank">localhost:3000/products/browse/smart-switches-panels</a></p><p class="look">Night living room, hand pressing the panel on a walnut wall.</p></div><div class="pair"><figure><img src="public/media/browse/banner/smart-switches-panels.webp" alt=""><figcaption>Before</figcaption></figure><figure><img src="public/media/browse/banner/smart-switches-panels-4m.webp" alt=""><figcaption>After</figcaption></figure></div></div>
+ <div class="item" data-id="range-touch-panels"><input type="checkbox" aria-label="Checked"><div><h3>Touch Panels range: hero (the first photo you sent me)</h3><p><a href="http://localhost:3000/products/browse/smart-switches-panels/touch-panels" target="_blank">localhost:3000/products/browse/smart-switches-panels/touch-panels</a></p><p class="look">Walnut wall, city skyline at dusk. Also check the "Touch Panels" card on other range pages.</p></div><div class="pair"><figure><img src="public/media/browse/touch-panels-v2.webp" alt=""><figcaption>Before</figcaption></figure><figure><img src="public/media/browse/touch-panels-4m.webp" alt=""><figcaption>After</figcaption></figure></div></div>
+
+ <h2>Support</h2>
+ <div class="item" data-id="support-hero"><input type="checkbox" aria-label="Checked"><div><h3>Hero (top of the page)</h3><p><a href="http://localhost:3000/support" target="_blank">localhost:3000/support</a></p><p class="look">Woman touching a small panel on a walnut wall (small, so zoom in).</p></div><div class="pair"><figure><img src="public/media/support/hero.webp" alt=""><figcaption>Before</figcaption></figure><figure><img src="public/media/support/hero-4m.webp" alt=""><figcaption>After</figcaption></figure></div></div>
+ <div class="item" data-id="support-install"><input type="checkbox" aria-label="Checked"><div><h3>"Fitted and connected by our team" section</h3><p><a href="http://localhost:3000/support" target="_blank">localhost:3000/support</a></p><p class="look">Technician's hands fitting the panel over an open wall box.</p></div><div class="pair"><figure><img src="public/media/support/install-edge-panel.webp" alt=""><figcaption>Before</figcaption></figure><figure><img src="public/media/support/install-panel-4m.webp" alt=""><figcaption>After</figcaption></figure></div></div>
+ </div>
+
+ <div class="decide">
+ <h2>Not changed: your call</h2>
+ <div class="item" data-id="decide-lineup"><input type="checkbox" aria-label="Decided"><div><h3>Smart Switches &amp; Panels: "From 2 modules to 12" lineup</h3><p><a href="http://localhost:3000/products/browse/smart-switches-panels" target="_blank">localhost:3000/products/browse/smart-switches-panels</a></p><p class="look">Four Edge Panels in different sizes (2, 4, 8, 12 keys) on a stone wall. Swapping it needs all four sizes in the new design, so I left it.</p></div></div>
+ <div class="item" data-id="decide-products"><input type="checkbox" aria-label="Decided"><div><h3>Edge Panel Series product photos and studio shots</h3><p class="look">Left alone, since you said "except products". The Edge Panel's own product page still shows the Edge Panel.</p></div></div>
+ </div>
+</main>
+<script>
+ const KEY='panel-swap-checklist';
+ const state=JSON.parse(localStorage.getItem(KEY)||'{}');
+ const items=[...document.querySelectorAll('.item')];
+ function update(){
+  const main=items.filter(i=>i.closest('#list'));const done=main.filter(i=>i.querySelector('input').checked).length;
+  document.getElementById('count').textContent=done+' / '+main.length+' checked';
+  document.getElementById('fill').style.width=(100*done/main.length)+'%';
+ }
+ items.forEach(i=>{const c=i.querySelector('input');c.checked=!!state[i.dataset.id];i.classList.toggle('done',c.checked);
+  c.addEventListener('change',()=>{state[i.dataset.id]=c.checked;localStorage.setItem(KEY,JSON.stringify(state));i.classList.toggle('done',c.checked);update();});});
+ document.getElementById('reset').onclick=()=>{localStorage.removeItem(KEY);items.forEach(i=>{i.querySelector('input').checked=false;i.classList.remove('done')});update();};
+ update();
+</script>
+</body>
+</html>

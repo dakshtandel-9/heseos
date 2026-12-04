@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '../../../lib/seo';
 import type { CSSProperties } from 'react';
 import { ArrowDown, ArrowUpRight, MessageCircle } from 'lucide-react';
 import { CONTACT } from '../../../lib/site';
@@ -11,11 +12,7 @@ import AisleNav from '../../components/shop/AisleNav';
 import ShopBag, { OpenBagButton } from '../../components/shop/ShopBag';
 import './shop.css';
 
-export const metadata: Metadata = {
-  title: 'Shop | Heseos Smart Home',
-  description: `Walk eight aisles of ${SHOP_COUNT} Heseos smart home products, fill your bag and send it for one personal quote.`,
-  openGraph: { title: 'Shop Heseos', description: 'Build your smart home, aisle by aisle. One bag, one quote.', type: 'website' },
-};
+export const metadata: Metadata = pageMetadata({title:'Shop | Heseos Smart Home',absoluteTitle:true,description:`Walk eight aisles of ${SHOP_COUNT} Heseos smart home products, fill your bag and send it for one personal quote.`,ogTitle:'Shop Heseos',ogDescription:'Build your smart home, aisle by aisle. One bag, one quote.',path:'/shop',keywords:['buy smart home products','smart home shop India','Heseos shop','DIY smart home']});
 
 const pad = (n: number) => String(n).padStart(2, '0');
 // Aisles with this many products pin on wide screens and their shelf slides sideways as the page scrolls.

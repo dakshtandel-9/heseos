@@ -13,6 +13,8 @@ import ScrollScenes from '../../../../../components/catalog/ScrollScenes';
 import Reveal from '../../../../../components/home/Reveal';
 import { Faqs, FamilyTile } from '../../../../../components/catalog/Tiles';
 import './detail.css';
+import JsonLd from '../../../../../components/seo/JsonLd';
+import { ORG_ID, SITE_NAME, abs, breadcrumbLd, faqLd, pageMetadata } from '../../../../../../lib/seo';
 type Params={params:Promise<{slug:string;sub:string;product:string}>};
 // A family is only served at its own category and subcategory.
 async function resolve(params:Params['params']){
@@ -20,7 +22,11 @@ async function resolve(params:Params['params']){
  const t=trail(p);return t.category.slug===slug&&t.subcategory.slug===sub?{p,...t}:null;
 }
 export function generateStaticParams(){return FAMILIES.map(p=>{const {category:c,subcategory:s}=trail(p);return {slug:c.slug,sub:s.slug,product:p.slug};});}
-export async function generateMetadata({params}:Params):Promise<Metadata>{const r=await resolve(params);return r?{title:r.p.name,description:r.p.summary}:{};}
+export async function generateMetadata({params}:Params):Promise<Metadata>{
+ const r=await resolve(params);if(!r)return {};
+ const {p,category:c,subcategory:s}=r,d=directoryTrail(p.slug);
+ return pageMetadata({title:p.name,description:p.summary,path:familyHref(p),image:{url:p.image,alt:p.name},keywords:[p.name,...(p.code?[p.code]:[]),s.name,c.name,...(d?[d.subcategory.name,d.category.name]:[]),`${p.name} price`,`buy ${p.name} India`]});
+}
 export default async function FamilyPage({params}:Params){
  const r=await resolve(params);if(!r)notFound();
  const {p,subcategory:s}=r,{contact}=CATALOG_META,path=familyHref(p);
@@ -50,7 +56,12 @@ export default async function FamilyPage({params}:Params){
  ];
  const specs=[...p.specs,...(p.highlights?.length?[{label:'Features',value:p.highlights.join(', ')}]:[]),...(p.worksWith?[{label:'Works with',value:p.worksWith.join(', ')}]:[]),...(install?[{label:'Installation',value:install}]:[]),...(p.warranty?[{label:'Warranty',value:p.warranty}]:[])];
 
- return <div className="product-detail">
+ const ld=[
+  {'@context':'https://schema.org','@type':'Product','@id':abs(path)+'#product',name:p.name,description:p.summary,url:abs(path),image:[p.image,...gallery].filter(Boolean).slice(0,10).map(abs),sku:p.code??p.slug,...(models.length?{mpn:models[0].model}:{}),category:rangeName,brand:{'@type':'Brand',name:SITE_NAME},manufacturer:{'@id':ORG_ID}},
+  breadcrumbLd([{name:'Products',path:'/products'},...(d?[{name:d.category.name,path:directoryCategoryHref(d.category)},{name:d.subcategory.name,path:rangeHref}]:[]),{name:p.name,path}]),
+  faqLd([...s.faqs,...CATALOG_META.faqs]),
+ ];
+ return <div className="product-detail"><JsonLd data={ld}/>
   <ScrollScenes/><Reveal/>
 
   {/* Buy: title row, then the gallery beside one step per option */}

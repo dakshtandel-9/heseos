@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '../../../lib/seo';
 import type { CSSProperties } from 'react';
 import Image from 'next/image';
 import { ArrowRight, ArrowUpRight, BadgeIndianRupee, Box, CheckCheck, FileText, Image as ImageIcon, Landmark, Link2, MessageCircle, Package, Plus, QrCode } from 'lucide-react';
@@ -14,15 +15,7 @@ import PayoutEstimator from '../../components/app/PayoutEstimator';
 import { InstallerCoverage, InstallerEarnings, InstallerJob, InstallerJobs, InstallerTraining, PartnerHome, PartnerLead, PartnerLeads, PartnerRewards, PartnerSignup, PartnerSubmitted, Phone } from '../../components/app/AppScreens';
 import './partners.css';
 
-export const metadata: Metadata = {
-  title: 'Partner with Heseos | The Heseos Partner and Installer apps',
-  description: 'Bring homes with the Heseos Partner app and earn commission on every converted sale, or install them with the Heseos Installer app and earn a fee for every job. Dealers, designers, builders and electricians welcome.',
-  openGraph: {
-    title: 'Partner with Heseos',
-    description: 'Two apps. One network. Bring a home with Heseos Partner, install it with Heseos Installer, and earn on both.',
-    type: 'website',
-  },
-};
+export const metadata: Metadata = pageMetadata({title:'Partner with Heseos | The Heseos Partner and Installer apps',absoluteTitle:true,description:'Bring homes with the Heseos Partner app and earn commission on every converted sale, or install them with the Heseos Installer app and earn a fee for every job. Dealers, designers, builders and electricians welcome.',ogTitle:'Partner with Heseos',ogDescription:'Two apps. One network. Bring a home with Heseos Partner, install it with Heseos Installer, and earn on both.',path:'/partners',keywords:['Become Channel Partner','Heseos channel partner','home automation dealership','smart home installer']});
 
 // The page tells one home's story through the two apps that make it: a partner brings the lead (chapter 01), the
 // converted lead becomes an installation job (the handoff), and an installer claims and finishes it (chapter 02).

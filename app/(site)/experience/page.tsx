@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '../../../lib/seo';
 import { Suspense } from 'react';
 import Experience from '../../components/experience/Experience';
 import './experience.css';
 import { Footnotes } from '../../components/site/Footer';
-export const metadata: Metadata = {title:'The Simulation',description:'Step inside a connected apartment. Switch the lights room by room, run the fan, TV, air conditioner and curtains, and try every fitted HESEOS device.'};
+export const metadata: Metadata = pageMetadata({title:'The Simulation',description:'Step inside a connected apartment. Switch the lights room by room, run the fan, TV, air conditioner and curtains, and try every fitted HESEOS device.',path:'/experience',keywords:['smart home simulation','smart home demo']});
 export default function ExperiencePage(){
  return <><Suspense fallback={<div className="xp"/>}><Experience/></Suspense>
   <Footnotes notes={[

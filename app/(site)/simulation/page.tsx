@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '../../../lib/seo';
 import { Suspense } from 'react';
 import Simulation from '../../components/simulation/Simulation';
 import './simulation.css';
 import { Footnotes } from '../../components/site/Footer';
-export const metadata: Metadata = {title:'3D Simulation',description:'Walk through Apartment 2 in 3D. Switch each room’s lights, run the fans, TV, air conditioner and curtains, and try every fitted HESEOS device.'};
+export const metadata: Metadata = pageMetadata({title:'3D Simulation',description:'Walk through Apartment 2 in 3D. Switch each room’s lights, run the fans, TV, air conditioner and curtains, and try every fitted HESEOS device.',path:'/simulation',keywords:['3D smart home simulation']});
 export default function SimulationPage(){
  return <><Suspense fallback={<div className="sim-story"/>}><Simulation/></Suspense>
   <Footnotes notes={[

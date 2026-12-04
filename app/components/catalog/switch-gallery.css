@@ -1,0 +1,65 @@
+/* SwitchGallery: one pinned dark wall, the exhibits sliding past. Each bay reads --on (0 dark → 1 lit) from the script;
+   the photo, its beam and its placard all follow it, so the spotlight seems to come on as an exhibit arrives. */
+.sg{--warm:#ffe9c9;position:relative;height:calc(var(--n,5) * 85svh + 100svh);background:#050506;color:var(--ink)}
+.sg-stage{position:sticky;top:0;height:100svh;overflow:hidden}
+.sg-stage::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(70% 55% at 50% 42%,#ffffff07,#0000 70%)}
+.sg-head{position:absolute;z-index:3;left:6vw;top:clamp(28px,6svh,64px)}
+.sg-head h2{margin-top:10px;font-size:clamp(28px,2.8vw,42px);line-height:1.06;max-width:14em}
+
+.sg-wall{position:absolute;inset:0}
+.sg-track{display:flex;height:100%;will-change:transform}
+.sg-bay{--on:0;flex:none;width:min(1120px,80vw);height:100%;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:clamp(24px,4vw,64px);padding:clamp(150px,20svh,190px) 3vw clamp(96px,12svh,120px)}
+
+.sg-art{position:relative;height:min(58svh,720px);aspect-ratio:4/5;margin:0}
+.sg-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+ filter:brightness(calc(.1 + var(--on) * .9)) saturate(calc(.35 + var(--on) * .65));
+ -webkit-mask-image:radial-gradient(72% 76% at 50% 46%,#000 58%,#0000 100%);mask-image:radial-gradient(72% 76% at 50% 46%,#000 58%,#0000 100%)}
+/* The glow: a soft oval of warm light on the wall around the exhibit, no fixture and no hard edges, only while it is lit. */
+.sg-beam{position:absolute;left:-14%;right:-14%;top:2%;bottom:6%;pointer-events:none;mix-blend-mode:screen;
+ background:radial-gradient(50% 50% at 50% 50%,#ffe9c91f,#ffe9c90b 45%,#0000 75%);filter:blur(12px);opacity:var(--on)}
+
+.sg-placard{position:relative;max-width:440px;opacity:clamp(0,calc((var(--on) - .35) * 2.2),1);transform:translateX(calc((1 - var(--on)) * 28px))}
+.sg-no{display:block;margin-bottom:-8px;font-size:clamp(64px,7vw,112px);font-weight:700;letter-spacing:-.06em;line-height:1;color:transparent;-webkit-text-stroke:1px #ffffff2e}
+.sg-kicker{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.sg-placard h3{margin-top:10px;font-size:clamp(30px,3vw,46px);line-height:1.04}
+.sg-tagline{margin-top:12px;font-size:clamp(15px,1.15vw,17px);line-height:1.5;color:var(--dim)}
+.sg-facts{display:grid;gap:10px;margin-top:22px;padding-top:18px;border-top:1px solid #ffffff17}
+.sg-facts li{display:flex;align-items:center;gap:12px;font-size:14px;color:#d9d6cf}
+.sg-facts svg{flex:none;color:var(--dim)}
+.sg-meta{display:flex;align-items:center;gap:8px;margin-top:18px;font-size:13px;color:var(--dim)}
+.sg-meta ul{display:flex;gap:6px}
+.sg-meta li{width:14px;height:14px;border-radius:50%;box-shadow:0 0 0 1px #ffffff30}
+.sg-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:24px}
+
+/* The wall switches: one per exhibit, switched on while it is lit. */
+.sg-switches{position:absolute;z-index:3;left:0;right:0;bottom:clamp(18px,4svh,40px)}
+.sg-switches ol{display:flex;justify-content:center;gap:clamp(8px,1.6vw,28px);padding:0 4vw}
+.sg-switches button{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:12px;color:var(--dim);font-size:13px;transition:color .4s}
+.sg-switches button:hover{color:var(--ink)}
+.sg-switches button[aria-checked=true]{color:var(--ink)}
+.sg-toggle{position:relative;flex:none;width:34px;height:20px;border-radius:999px;background:#1c1c1f;box-shadow:inset 0 0 0 1px #ffffff1f;transition:background .4s,box-shadow .4s}
+.sg-toggle i{position:absolute;left:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#77777c;transition:transform .45s var(--ease),background .4s,box-shadow .4s}
+[aria-checked=true] .sg-toggle{background:#3a2f22;box-shadow:inset 0 0 0 1px #ffe9c966}
+[aria-checked=true] .sg-toggle i{transform:translateX(14px);background:var(--warm);box-shadow:0 0 10px var(--warm)}
+.sg-switch-label{white-space:nowrap}
+.sg-switch-label b{margin-right:6px;font-weight:600;font-variant-numeric:tabular-nums}
+
+@media (max-width:1100px){.sg-switch-label{font-size:12px}}
+@media (max-width:900px),(max-aspect-ratio:1/1){
+ .sg-head{left:6vw;right:6vw;top:clamp(20px,4svh,40px)}
+ .sg-head h2{font-size:clamp(24px,6.4vw,34px)}
+ .sg-bay{width:86vw;grid-template-columns:1fr;grid-template-rows:auto 1fr;align-items:start;justify-items:center;gap:8px;padding:clamp(104px,15svh,140px) 3vw clamp(70px,10svh,90px)}
+ .sg-art{height:min(40svh,64vw * 1.25)}
+ .sg-placard{max-width:none;width:100%;transform:translateY(calc((1 - var(--on)) * 18px))}
+ .sg-no{position:absolute;right:0;top:-6px;margin:0;font-size:56px}
+ .sg-placard h3{padding-right:64px}
+ .sg-placard h3{font-size:clamp(26px,7vw,34px)}
+ .sg-tagline{font-size:14px;margin-top:8px}
+ .sg-facts{gap:7px;margin-top:14px;padding-top:12px}
+ .sg-facts li{font-size:13px}
+ .sg-facts li:nth-child(n+3),.sg-meta{display:none}
+ .sg-actions{margin-top:16px}
+ .sg-switch-label{display:none}
+ .sg-switches ol{gap:10px}
+}
+@media (prefers-reduced-motion:reduce){.sg-toggle,.sg-toggle i{transition:none}}
