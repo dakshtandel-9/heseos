@@ -1,7 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { ArrowDown } from 'lucide-react';
-import { CustomerScreen, InstallerJobs, Phone, PartnerHome } from './AppScreens';
 import useReducedMotion from './useReducedMotion';
 
 const APPS = [
@@ -11,7 +10,7 @@ const APPS = [
 ] as const;
 const ORDER = [1, 0, 2];
 
-// Hero: three phones, one per app. A rotating word names who each app is for and lifts the matching phone.
+// Hero: one render of all three apps. A rotating word names who each app is for and highlights its card.
 export default function AppsHero() {
  const [at, setAt] = useState(1);
  const still = useReducedMotion();
@@ -37,10 +36,8 @@ export default function AppsHero() {
      <img src={a.icon} alt="" width={44} height={44}/><span><strong>{a.name}</strong><small>{a.line}</small></span>
     </a>)}</div>
    </div>
-   <div className="wa-hero-phones" data-at={app.id}>
-    <Phone className="wa-hp wa-hp-partner" label="Heseos Partner app, illustrative home screen"><PartnerHome/></Phone>
-    <Phone className="wa-hp wa-hp-customer" tone="light" label="Heseos app, illustrative living-room controls"><CustomerScreen/></Phone>
-    <Phone className="wa-hp wa-hp-installer" label="Heseos Installer app, illustrative job list"><InstallerJobs/></Phone>
+   <div className="wa-hero-shot" data-at={app.id}>
+    <img src="/media/app/apps-hero-trio.webp" width={1991} height={1360} fetchPriority="high" alt="Three phones side by side: the Heseos Partner lead dashboard, the Heseos app living-room controls and the Heseos Installer job list"/>
    </div>
   </div>
   <a className="wa-scroll" href="#how"><ArrowDown size={16} aria-hidden="true"/>See how they connect</a>

@@ -37,9 +37,11 @@ const LINEUP:Record<string,{notices:string;more:string}>={
  'gas-leak-sensor':{notices:'Gas leaks',more:'Alerts your phone, and shows readings on its own screen.'},
  'smoke-detector':{notices:'Smoke',more:'Alerts your phone, wherever you are.'},
 };
+// Lock-screen alerts from the customer app, worded like the alerts in the home simulation (Experience.tsx).
+const APP_ICON='/media/app/icons/customer.png';
 const NOTES=[
- {title:'Gas leak detected',body:'Kitchen · Smart Gas Leak Sensor',when:'now'},
- {title:'Smoke detected',body:'Bedroom · Smart Smoke Detector',when:'now'},
+ {title:'Gas detected in the kitchen',body:'Smart Gas Leak Sensor',when:'now'},
+ {title:'Smoke detected in the bedroom',body:'Smart Smoke Detector',when:'now'},
 ];
 
 export default function SecurityStory({category:c}:{category:DirectoryCategory}){
@@ -84,7 +86,7 @@ export default function SecurityStory({category:c}:{category:DirectoryCategory})
      <div className="sns-screen" style={PHONE_SCREEN}>
       <img className="sns-wall" src={CALM} alt=""/>
       <p className="sns-clock"><small>Saturday 7 November</small>2:16</p>
-      <ul className="sns-notes">{NOTES.map((n,i)=><li key={n.title} style={{'--a':i} as CSSProperties}><span className="sns-app">H</span><p><b>{n.title}</b><span>{n.body}</span></p><time>{n.when}</time></li>)}</ul>
+      <ul className="sns-notes">{NOTES.map((n,i)=><li key={n.title} style={{'--a':i} as CSSProperties}><img className="sns-app" src={APP_ICON} alt=""/><p><b>{n.title}</b><span>{n.body}</span></p><time>{n.when}</time></li>)}</ul>
      </div>
      <img className="sns-frame" src={PHONE} alt=""/>
     </div>

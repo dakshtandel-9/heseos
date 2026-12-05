@@ -36,3 +36,6 @@ Generated with Higgsfield GPT Image 2.6 (high, 2K, 2 credits each, 8 total), usi
 - `partner-studio-v2.webp`: panel replaced with the Edge Panel (GPT Image 2.6 high/2K, job 2d3a3b74-4b28-47a0-8d47-0f050f4bbdbb, 2 credits; reference `products/studio/edge-panel-series.webp`), only that area blended into the original; official mark added locally.
 - `partner-site.webp`: an architect showing homeowners a mounted panel at a villa site visit (Partner detail).
 - `icons/{customer,partner,installer}.png`: the three real app icons, cropped from a device home-screen screenshot.
+
+- apps-hero-trio.webp — /app hero. Higgsfield GPT Image 2.6 (high, 2K, 1:1), referenced on screenshots of the three in-site app screens (Partner, Heseos, Installer); edges faded to black so it blends with mix-blend-mode:lighten. 2026-12-05.
+- apps-hero-trio.webp (replaced 2026-12-05): the earlier generated version was too fancy (tilted, glowing, half-empty centre screen). Now a plain straight-on composite of the real in-site app screens (Partner, Heseos, Installer) in matte rounded frames, no AI generation, 0 credits. Canvas 1991x1360.

@@ -29,7 +29,8 @@ export type StudioMode='rotate'|'touch'|'finish';
 export type Target={cx:number;cy:number;pw:number;yaw:number;pitch:number;paint?:number};
 // `follow`, when given, is read every frame in place of `target`: a scroll-driven page moves the panel without re-rendering.
 // `back` adds the back housing, for pages that turn the panel right around.
-type Props={face:string;target:Target;follow?:{readonly current:Target};back?:boolean;mode:StudioMode;lights:readonly boolean[];finish:string;revealed:boolean;reduced:boolean;hint:boolean;resetKey:number;label:string;
+// `tapRings` lets a tap on a ring switch it in rotate mode too, so one view can be dragged and touched.
+type Props={face:string;target:Target;follow?:{readonly current:Target};back?:boolean;tapRings?:boolean;mode:StudioMode;lights:readonly boolean[];finish:string;revealed:boolean;reduced:boolean;hint:boolean;resetKey:number;label:string;
  onToggle:(ring:number)=>void;onReady:()=>void;onFail:()=>void};
 
 function roundedRect(w:number,h:number,r:number){
@@ -242,13 +243,13 @@ export default function PanelScene(props:Props){
    rings.forEach((g,i)=>{
     if(p.lights[i]!==lastLights[i])g.age=0;
     const pulse=p.hint&&i===0&&p.mode==='touch'&&!reduced?.3*(.5+.5*Math.sin(now/420)):0;
-    const want=(p.lights[i]?1:0)+(hover===i&&p.mode==='touch'?.22:0)+pulse;
+    const want=(p.lights[i]?1:0)+(hover===i&&(p.mode==='touch'||p.tapRings)?.22:0)+pulse;
     g.level=reduced?want:damp(g.level,want,9,dt);g.led.opacity=Math.min(1,g.level);g.halo.opacity=Math.min(1,g.level)*.5;
     g.age+=dt;const w=Math.min(1,g.age/.75);g.waveMesh.visible=!reduced&&g.age<.75;g.waveMesh.scale.setScalar(1+w*1.8);g.wave.opacity=.7*(1-w);
     if(pulse||Math.abs(g.level-want)>.003||g.waveMesh.visible)ringsBusy=true;
    });
    lastLights=[...p.lights];
-   const cursor=p.mode==='touch'?(hover>=0?'pointer':'default'):dragging?'grabbing':'grab';if(canvas.style.cursor!==cursor)canvas.style.cursor=cursor;
+   const cursor=p.mode==='touch'?(hover>=0?'pointer':'default'):dragging?'grabbing':p.tapRings&&hover>=0?'pointer':'grab';if(canvas.style.cursor!==cursor)canvas.style.cursor=cursor;
    return !settled||r<1||sweepT<1||dragging||returnAt!==Infinity||!metalSettled||ringsBusy||Math.abs(tiltX-(follow?pointerX:0))+Math.abs(tiltY-(follow?pointerY:0))>.001;
   };
   const frameLoop=(now:number)=>{
@@ -280,13 +281,13 @@ export default function PanelScene(props:Props){
    }
    if(e.pointerType!=='mouse')return;
    const b=canvas.getBoundingClientRect();pointerX=(e.clientX-b.left)/b.width*2-1;pointerY=(e.clientY-b.top)/b.height*2-1;
-   if(p.mode==='touch')hover=ringAt(e);
+   if(p.mode==='touch'||p.tapRings)hover=ringAt(e);
    kick();
   };
   const release=()=>{down=null;if(!dragging)return;dragging=false;if(!live.current.reduced)returnAt=performance.now()+RETURN_MS;kick();};
   const onUp=(e:PointerEvent)=>{
    const tap=down&&!down.moved&&Math.hypot(e.clientX-down.x,e.clientY-down.y)<8,p=live.current;release();
-   if(tap&&p.mode==='touch'){const i=ringAt(e);if(i>=0)p.onToggle(i);}
+   if(tap&&(p.mode==='touch'||p.tapRings)){const i=ringAt(e);if(i>=0)p.onToggle(i);}
   };
   const onLeave=()=>{pointerX=pointerY=0;hover=-1;kick();};
   const onKey=(e:KeyboardEvent)=>{

@@ -32,7 +32,7 @@ const PLUG_FRAMES=[
  {img:PLUG+'geyser.webp',alt:'The Smart Plug 16A powering a geyser in a bathroom',title:'Built for heavy appliances.',body:'Turn 16 A appliances like geysers and ACs on or off from your phone.'},
  {img:PLUG+'kitchen.webp',alt:'The Smart Plug 16A in a kitchen socket, powering a coffee machine',title:'No wiring.',body:'It plugs into a standard socket. Plug your appliance into it, and you’re done.'},
  {img:PLUG+'app.webp',alt:'The HESEOS app showing the energy an appliance has used',title:'Know what it uses.',body:'Monitor the energy each appliance uses, in the HESEOS app.'},
- {img:PLUG+'detail.webp',alt:'Close-up of the Smart Plug 16A',title:'On a schedule.',body:'Set it to switch on and off by itself, or ask Google Home, Amazon Alexa or Apple Siri.'},
+ {img:PLUG+'schedule.webp',alt:'The Smart Plug 16A in a bedroom socket, powering a bedside lamp',title:'On a schedule.',body:'Set it to switch on and off by itself, or ask Google Home, Amazon Alexa or Apple Siri.'},
 ];
 // The lineup, row by row, in brochure words.
 const ROWS:{label:string;values:Record<string,string>}[]=[
@@ -82,7 +82,7 @@ export default function AccessoriesStory({category:c}:{category:DirectoryCategor
     <h2 id="acc-usb-title">All it takes is a USB outlet.</h2>
     <p>Plug the IR Blaster into any USB outlet, like a phone charger, and add your remotes in the HESEOS app. Then set scenes and schedules, from anywhere.</p>
    </div>
-   <figure className="acc-usb-media"><img src="/media/catalog/ir-blaster/ir-blaster-charger.webp" alt="The IR Blaster plugged into a phone charger in a wall socket" loading="lazy"/></figure>
+   <figure className="acc-usb-media"><img src="/media/catalog/ir-blaster/ir-blaster-charger-wide.webp" alt="The IR Blaster hanging from a phone charger in a living-room wall socket" loading="lazy"/></figure>
   </section>}
 
   {/* The Smart Plug, on a filmstrip: the page holds still while the frames slide past. */}

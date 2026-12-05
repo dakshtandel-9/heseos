@@ -13,6 +13,7 @@ import Reveal from '../../components/home/Reveal';
 import ScrollScenes from '../../components/catalog/ScrollScenes';
 import CountUp from '../../components/about/CountUp';
 import DashboardDeck from '../../components/advantage/DashboardDeck';
+import HardwarePanel from '../../components/advantage/HardwarePanel';
 import { MARK, Phone, SecurityScreen } from '../../components/advantage/Screens';
 import './advantage.css';
 
@@ -114,7 +115,6 @@ const CHAINS: { tone: 'or' | 'gr'; nodes: [string, number, number][] }[] = [
 const MAP = CHAINS.map((c) => c.nodes.map(([name, x, y], k) => ({ name, tone: c.tone, k, x, y, a: Math.round((Math.atan2(y - 450, x - 800) * 180 / Math.PI + 450) % 360) })));
 
 // The four touch rings on the 4M panel photo (touch-4m.webp), as % of the image: centre x, centre y.
-const RINGS = [[39.97, 35.66], [61.5, 39.32], [38.53, 53.75], [60.03, 57.41]];
 
 const DECK = [
   {
@@ -217,11 +217,8 @@ export default function AdvantagePage() {
     {/* Hardware advantage: the real 4-module panel pulls back from its touch rings as the ten specs tick past. */}
     <section className="adv-hw" id="hardware" data-scroll="pin" data-steps="10" aria-labelledby="adv-hw-title">
       <div className="adv-hw-stage">
-        <div className="adv-hw-view" role="img" aria-label="The Heseos 4-module glass touch panel">
-          <div className="adv-hw-prod">
-            <Image src="/media/products/touch-4m.webp" alt="" width={1600} height={1133} sizes="(max-width: 833px) 92vw, 100vw" />
-            {RINGS.map(([x, y], i) => <i key={i} style={css({ '--x': `${x}%`, '--y': `${y}%`, '--i': i })} />)}
-          </div>
+        <div className="adv-hw-view">
+          <HardwarePanel />
         </div>
         <div className="adv-hw-shade" aria-hidden="true" />
         <div className="adv-hw-head">

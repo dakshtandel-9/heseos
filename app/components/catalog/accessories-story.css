@@ -74,7 +74,7 @@
 .acc-usb-head h2{font-size:clamp(36px,4.4vw,60px);line-height:1.05}
 .acc-usb-head p{max-width:34em;margin:20px auto 0;font-size:clamp(18px,1.5vw,21px);line-height:1.45;color:var(--mute)}
 .acc-usb-media{--s:clamp(0,calc((var(--p,1) - .1) / .55),1);width:88%;max-width:1200px;height:min(78svh,720px);margin:0 auto;overflow:hidden;border-radius:30px}
-.acc-usb-media img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 55%;transform:scale(calc(1.16 - var(--s) * .16))}
+.acc-usb-media img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 45%;transform:scale(calc(1.16 - var(--s) * .16))}
 
 /* 3 · The Smart Plug on a filmstrip: the stage holds while the strip slides left by exactly its overflow (--travel). */
 .acc-plug{--cw:34vw;--gap:2.4vw;--pad:6vw;--travel:calc(var(--n) * var(--cw) + (var(--n) - 1) * var(--gap) + 2 * var(--pad) - 100vw);height:calc(100vh + var(--travel) * 1.4);background:#f5f5f7}
