@@ -1,0 +1,107 @@
+/* ---------- The house: layers the remote switches ---------- */
+/* The night photo and its lights-off layers fade as one group, so a dark house never flashes lit on the way to day. */
+.hx-stage{--fade:1.3s cubic-bezier(.4,0,.3,1)}
+.hs-night{position:absolute;inset:0;opacity:0;transition:opacity var(--fade)}
+.hx-night .hs-night{opacity:1}
+.hs-night img{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.hs-out-off,.hs-in-off,.hx-stage>.hs-in-on{opacity:0;transition:opacity var(--fade)}
+.hx:not(.n-out) .hs-out-off,.hx:not(.n-in) .hs-in-off{opacity:1}
+.n-in .hs-in-off{opacity:calc((1 - var(--level)) * .92)}
+.d-in .hx-stage>.hs-in-on{opacity:calc(var(--level) * .88)}
+/* Daytime outside lights: sconces, soffit and porch downlights */
+.hs-glow{position:absolute;inset:0;opacity:0;mix-blend-mode:screen;transition:opacity var(--fade);background:
+ radial-gradient(3.2% 9% at 58.4% 59%,#ffb55cb0,#ffb55c00),radial-gradient(3.2% 9% at 90.3% 60%,#ffb55cb0,#ffb55c00),
+ radial-gradient(14% 7% at 29% 33.5%,#ffb45a8c,#ffb45a00),radial-gradient(5% 8% at 51.8% 57%,#ffb45a80,#ffb45a00),
+ radial-gradient(13% 6% at 76% 56.5%,#ffb45a8c,#ffb45a00),radial-gradient(9% 5% at 76.5% 36%,#ffb45a80,#ffb45a00)}
+.d-out .hs-glow{opacity:1}
+
+/* Everything behind the glass or the shutter: the matte keeps frames, railings and plants in front */
+.hs-behind{position:absolute;inset:0;-webkit-mask:url(/media/home/control/matte.webp) 0 0/100% 100% no-repeat;mask:url(/media/home/control/matte.webp) 0 0/100% 100% no-repeat}
+.hs-behind>div{position:absolute;overflow:hidden}
+.hs-aired{position:absolute;inset:0;width:100%;height:100%;max-width:none;opacity:0;clip-path:polygon(25.1% 35%,34.2% 35%,34.2% 52%,25.1% 52%,25.1% 56%,34.3% 56%,34.3% 74%,24.5% 74%,24.5% 35%,70.7% 35%,76.8% 35%,76.8% 52%,70.7% 52%,70.7% 35%);transition:opacity 1.1s ease}
+.hx-day.is-windows .hs-aired{opacity:.5}
+
+.hs-tv{background:#07090d;transition:box-shadow .5s}
+.hs-tv i{position:absolute;inset:3%;opacity:0;background:url(/media/home/control/tv.webp) center/112% auto;filter:brightness(1.25);transition:opacity .45s ease;animation:hs-tv 14s ease-in-out infinite alternate paused}
+.is-tv .hs-tv i{opacity:1;animation-play-state:running}
+.hs-tvglow{opacity:0;mix-blend-mode:screen;background:radial-gradient(46% 62% at 55% 52%,#a9c4e8b0,#7f9cc84d 50%,#7f9cc800);transition:opacity 1.1s ease}
+.is-tv .hs-tvglow{opacity:.2}
+.is-tv:not(.is-inside) .hs-tvglow{opacity:.5}
+
+.hs-curtain i{position:absolute;top:0;bottom:0;left:0;width:50.5%;transform:scaleX(0);transform-origin:0 0;background:#d9d0c1 url(/media/home/control/curtain.webp) 0 0/auto 100%;background-blend-mode:multiply;transition:transform 1.8s cubic-bezier(.5,.05,.2,1),background-color var(--fade)}
+.hs-curtain i+i{left:auto;right:0;transform-origin:100% 0}
+.hx:not(.is-curtains) .hs-curtain i{transform:none}
+.hx-day.is-inside .hs-curtain i{background-color:#f3dbb0}
+.hx-night .hs-curtain i{background-color:#333e58}
+.hx-night.is-inside .hs-curtain i{background-color:color-mix(in srgb,#f2b566 calc(var(--level) * 100%),#333e58)}
+.is-windows:not(.is-curtains) .hs-curtain i{animation:hs-breeze 4.5s ease-in-out 1.8s infinite alternate}
+
+.hs-sash{border:solid #14171b;border-width:3px 5px;background:linear-gradient(115deg,#ffffff00 20%,#ffffff2e 36%,#ffffff0d 48%,#ffffff00 60%);opacity:0;transition:transform 1.5s cubic-bezier(.5,.05,.2,1),opacity .25s ease 1.3s}
+.is-windows .hs-sash{opacity:1;transform:translateX(-58%);transition-delay:0s,0s}
+
+.hs-garage{visibility:hidden;transition:visibility 0s 2.2s}
+.is-garage .hs-garage{visibility:visible;transition-delay:0s}
+.hs-garage img{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.hs-garage>.n{transition:opacity var(--fade)}
+.hx-day .hs-garage>.n{opacity:0}
+.hs-door{position:absolute;inset:0;box-shadow:0 5px 10px #000a;transition:transform 2.2s cubic-bezier(.45,.05,.3,1)}
+.is-garage .hs-door{transform:translateY(-97%)}
+.hs-door img{transition:opacity var(--fade)}
+.hx-day .hs-door .n,.hx-day .hs-door .o,.is-outside .hs-door .o{opacity:0}
+.hs-spill{position:absolute;opacity:0;mix-blend-mode:screen;background:radial-gradient(50% 78% at 50% 0,#ffbf6f80,#ffb35a2e 55%,#ffb35a00);transition:opacity 1.8s ease}
+.hx-night.is-garage .hs-spill{opacity:.25}
+.hx-night.is-garage:not(.is-outside) .hs-spill{opacity:.8}
+
+@keyframes hs-tv{from{background-position:0 40%}to{background-position:100% 60%}}
+@keyframes hs-breeze{from{transform:none}to{transform:skewX(1.6deg) scaleX(.965)}}
+
+/* ---------- The remote ---------- */
+.hr{--hr-line:#ffffff24;position:absolute;left:clamp(18px,1.5vw,44px);bottom:28px;z-index:3;width:214px;padding:14px 10px 10px;border:1px solid #ffffff1f;border-radius:24px;background:#12161ceb;box-shadow:0 18px 40px -14px #000000a6;color:#fff;text-align:left}
+.hr-head{display:flex;align-items:center;gap:7px;padding:0 5px 11px;font-size:13px}
+.hr-head svg{color:#ffffffb3}
+.hr-head b{font-weight:600}
+.hr-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.hr-tile{display:grid;grid-template-columns:1fr auto;align-items:center;row-gap:9px;min-width:0;padding:10px 9px 9px;border-radius:14px;background:#ffffff12;color:#ffffffd1;text-align:left;transition:background .25s ease,color .25s ease,transform .15s ease}
+.hr-tile:hover{background:#ffffff24}
+.hr-tile:active{transform:scale(.96)}
+.hr-tile svg{grid-area:1/1}
+.hr-state{grid-area:1/2;font-size:10.5px;font-weight:600;color:#ffffffb8}
+.hr-name{grid-area:2/1/auto/span 2;font-size:11.5px;line-height:1.2;font-weight:500;letter-spacing:-.01em;white-space:nowrap}
+.hr-short{display:none}
+.hr-tile[aria-pressed=true]{background:#f3f1ed;color:#16191e}
+.hr-tile[aria-pressed=true] svg{color:#c9501d}
+.hr-tile[aria-pressed=true] .hr-state{color:#5d6168}
+.hr button:focus-visible,.hr input:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.hr-dim{display:block;padding:11px 5px 10px;font-size:11.5px;font-weight:500;color:#ffffffd1}
+.hr-dim span{display:flex;justify-content:space-between}
+.hr-dim b{font-weight:600;font-variant-numeric:tabular-nums}
+.hr-dim input{display:block;width:100%;height:18px;margin:4px 0 0;background:none;appearance:none;-webkit-appearance:none;cursor:pointer}
+.hr-dim input::-webkit-slider-runnable-track{height:5px;border-radius:9px;background:linear-gradient(90deg,#f3f1ed var(--v),#ffffff33 var(--v))}
+.hr-dim input::-moz-range-track{height:5px;border-radius:9px;background:linear-gradient(90deg,#f3f1ed var(--v),#ffffff33 var(--v))}
+.hr-dim input::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-5.5px;border-radius:50%;background:#fff;box-shadow:0 2px 6px #0008}
+.hr-dim input::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:#fff}
+.hr-dim input:disabled{opacity:.4;cursor:default}
+.hr-scenes{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.hr-scenes button{display:flex;align-items:center;justify-content:center;gap:5px;padding:9px 2px;border:1px solid var(--hr-line);border-radius:999px;color:#fff;font-size:11.5px;font-weight:600;white-space:nowrap;transition:background .3s ease}
+.hr-scenes button:hover{background:#ffffff24}
+
+/* Narrow windows, tablets and phones: one row of keys above the day/night switch */
+@media (max-width:1180px){
+ .hr{left:50%;bottom:134px;width:min(520px,calc(100% - 24px));padding:7px;border-radius:22px;transform:translateX(-50%)}
+ .hr-head,.hr-dim,.hr-scenes,.hr-state,.hr-long{display:none}
+ .hr-short{display:inline}
+ .hr-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+ .hr-tile{display:flex;flex-direction:column;justify-content:center;gap:6px;min-height:54px;padding:8px 0;border-radius:15px}
+ .hr-name{font-size:10.5px}
+}
+/* Phones only see a slice of the house, so the view glides to whatever was switched */
+@media (max-width:734px){
+ .hr{bottom:116px}
+ .hx-stage{--x:50%;--y:0px;transform:translate(calc(var(--x) * -1),calc(-50% - var(--y)));transition:transform 1.1s cubic-bezier(.4,0,.2,1)}
+ .hx[data-focus] .hx-stage{--x:30%;--y:225px}
+ .hx[data-focus=outside] .hx-stage{--x:54%;--y:130px}
+ .hx[data-focus=garage] .hx-stage{--x:76%}
+}
+@media (prefers-reduced-motion:reduce){
+ .hx-stage,.hx-stage *{transition-duration:.01s!important;transition-delay:0s!important;animation:none!important}
+}
