@@ -15,3 +15,9 @@ Replaced on this page: `/media/home/cta-dusk.webp` (hero), the former catalogue 
 - `indian-angels.webp` — YouTube thumbnail of the Heseos channel video "Heseos on Indian Angels!! Full Video on Jio Cinema!!" (https://www.youtube.com/watch?v=xC4w-jMrZTo), uploaded 2024-01-31.
 - `craft-panel-v2.webp` — Higgsfield GPT Image 2.6 (high, 2K, 3:2) re-render of `/media/products/touch-4m.webp` with background removed, generated 2026-11-26. Craft section panel.
 - `retrofit-range.webp` — Higgsfield GPT Image 2.6 (high, 2K, 5:4), generated 2026-11-27 from reference grids of the studio renders and `/media/products/touch-4m.webp`, then edited once to add the video doorbell. Product range in the why-retrofit section; replaces `retrofit.webp`.
+
+
+2026-12-17, Higgsfield GPT Image 2.6 (high, 2K). The 4M touch panel is replaced by a Premium Glass Touch Switch. Illustrative.
+- `intro-premium.webp`: edit of `intro-4m.webp`, reference `products/studio/premium-brushed-touch-switches.webp`.
+
+2026-12-17: `craft-panel-icons.webp`, `retrofit-range-icons.webp` are the earlier images with the touch rings replaced by icons from the client's panel icon chart (composited locally, no AI).

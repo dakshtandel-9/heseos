@@ -57,7 +57,7 @@ export function AnswerBrowser({topics,contactHref}:{topics:SupportTopic[];contac
   const n=nav.getBoundingClientRect(),p=pill.getBoundingClientRect();
   nav.scrollTo({left:nav.scrollLeft+p.left-n.left-(n.width-p.width)/2});
  },[active.id]);
- const results=searching?topics.flatMap(t=>t.answers.filter(a=>{const hay=normalise(`${a.q} ${a.a} ${a.list?.join(' ')??''} ${a.note??''} ${a.about??''} ${t.title}`);return terms.every(w=>hay.includes(w));}).map(a=>({...a,topic:t.title}))):active.answers.map(a=>({...a,topic:active.title}));
+ const results=searching?topics.flatMap(t=>t.answers.filter(a=>{const hay=normalise(`${a.q} ${a.a} ${a.list?.join(' ')??''} ${a.table?.flat().join(' ')??''} ${a.note??''} ${a.about??''} ${t.title}`);return terms.every(w=>hay.includes(w));}).map(a=>({...a,topic:t.title}))):active.answers.map(a=>({...a,topic:active.title}));
 
  return <div className="sp-browser">
   <nav className="sp-topics" aria-label="Help topics" ref={row}>
@@ -75,6 +75,10 @@ export function AnswerBrowser({topics,contactHref}:{topics:SupportTopic[];contac
      <div className="sp-faq-body">
       <p>{r.a}</p>
       {r.list&&(r.ordered?<ol className="sp-faq-list">{r.list.map(i=><li key={i}>{i}</li>)}</ol>:<ul className="sp-faq-list">{r.list.map(i=><li key={i}>{i}</li>)}</ul>)}
+      {r.table&&<table className="sp-faq-table">
+       <thead><tr>{r.table[0].map(c=><th key={c} scope="col">{c}</th>)}</tr></thead>
+       <tbody>{r.table.slice(1).map(([first,...rest])=><tr key={first}><th scope="row">{first}</th>{rest.map((c,i)=><td key={i}>{c}</td>)}</tr>)}</tbody>
+      </table>}
       {r.note&&<p>{r.note}</p>}
       {r.link&&<SiteLink className="sp-inline-link" href={r.link.href}>{r.link.label} <ArrowRight size={14} aria-hidden="true"/></SiteLink>}
       {searching&&<span className="sp-faq-topic">{r.topic}</span>}

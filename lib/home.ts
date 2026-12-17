@@ -16,7 +16,7 @@ export type HeroCard={name:string;href:string;image:string};
 const browse=(slug:string)=>`/products/browse/${slug}`;
 export const HERO_CARDS:HeroCard[]=[
  {name:'Door Locks',href:browse('smart-door-locks'),image:'/media/home/day/01-lock.webp'},
- {name:'Switches & Panels',href:browse('smart-switches-panels'),image:'/media/home/day/02-panel-4m.webp'},
+ {name:'Switches & Panels',href:browse('smart-switches-panels'),image:'/media/home/day/02-panel-premium.webp'},
  {name:'Curtain & Blinds',href:browse('automation-controls'),image:'/media/home/day/03-curtain.webp'},
  {name:'Video Door Phones',href:browse('video-door-phones-doorbells'),image:'/media/home/day/04-bell.webp'},
  {name:'BLDC Fans',href:browse('bldc-fans'),image:'/media/home/day/05-fan.webp'},
@@ -38,10 +38,10 @@ export const NUMBERS={
  ],
  // Candid 35mm-style photos, one per figure (Higgsfield, GPT Image 2.6; the panel shots use the Edge Panel studio photo as reference).
  photos:[
-  {src:'/media/home/numbers/years-4m.webp',alt:'A senior engineer at a workshop bench lined with fifteen years of switches, from a bakelite toggle to a black glass Heseos 4-module touch panel'},
-  {src:'/media/home/numbers/homes-4m.webp',alt:'A family laughs in their living room as the mother taps a newly fitted Heseos 4-module touch panel and the installer explains it'},
-  {src:'/media/home/numbers/devices-4m.webp',alt:'An electrician’s hands fitting a black glass Heseos 4-module touch panel into a freshly plastered wall'},
-  {src:'/media/home/numbers/abroad-4m.webp',alt:'A Heseos 4-module touch panel on a walnut wall beside a hotel bed, a coastal city skyline at night through the window'},
+  {src:'/media/home/numbers/years-icons.webp',alt:'A senior engineer at a workshop bench lined with fifteen years of switches, from a bakelite toggle to a black glass Heseos 4-module touch panel'},
+  {src:'/media/home/numbers/homes-icons.webp',alt:'A family laughs in their living room as the mother taps a newly fitted Heseos 4-module touch panel and the installer explains it'},
+  {src:'/media/home/numbers/devices-icons.webp',alt:'An electrician’s hands fitting a black glass Heseos 4-module touch panel into a freshly plastered wall'},
+  {src:'/media/home/numbers/abroad-premium.webp',alt:'A square black and chrome Heseos touch switch on a walnut wall beside a hotel bed, a coastal city skyline at night through the window'},
  ],
 };
 
@@ -75,7 +75,7 @@ export const DAY={
  title:'Eight categories. One ordinary, well-run day.',
  moments:[
   {time:'06:10',slug:'smart-door-locks',name:'Door Locks',line:'Out for a walk before the city wakes. One thumb on the lock, no keys to find.',image:'/media/home/day/01-lock.webp',alt:'A hand in a grey kurta sleeve pressing a thumb on a black Heseos smart lever lock on a teak door, a shoe rack and newspaper beside it'},
-  {time:'07:40',slug:'smart-switches-panels',name:'Switches & Panels',line:'Chai on the stove, tiffins half packed. One tap on the glass for the kitchen lights.',image:'/media/home/day/02-panel-4m.webp',alt:'A fingertip tapping a black glass Heseos touch panel on a kitchen wall, chai on the stove and a tiffin on the counter'},
+  {time:'07:40',slug:'smart-switches-panels',name:'Switches & Panels',line:'Chai on the stove, tiffins half packed. One tap on the glass for the kitchen lights.',image:'/media/home/day/02-panel-premium.webp',alt:'A fingertip tapping a square black glass Heseos touch switch on a kitchen wall, chai on the stove and a tiffin on the counter'},
   {time:'09:30',slug:'automation-controls',name:'Curtain & Blinds',line:'The curtains open on schedule, while the newspaper is still being read.',image:'/media/home/day/03-curtain.webp',alt:'Printed curtains opening on a motorised track in a sunlit living room as an older man reads the newspaper'},
   {time:'11:20',slug:'video-door-phones-doorbells',name:'Video Door Phones',line:'A parcel at the door. See who it is before anyone gets up.',image:'/media/home/day/04-bell.webp',alt:'A delivery person with a parcel pressing a black Heseos video doorbell beside a door with a marigold toran'},
   {time:'14:15',slug:'bldc-fans',name:'BLDC Fans',line:'The afternoon nap, under a fan that runs quietly on far less power.',image:'/media/home/day/05-fan.webp',alt:'A brown and gold Heseos BLDC ceiling fan turning over a child napping in a bedroom on a hot afternoon'},
@@ -91,7 +91,7 @@ export const STORY={
  title:'Fifteen years of making electricity work harder.',
  body:'Every number below is a home, a building or a project that now uses less, and worries less.',
  chapters:[
-  {title:'It started with a switch.',body:'For over fifteen years we have designed switches, controls and lighting that do more with less electricity.',image:'/media/home/story/years.webp'},
+  {title:'It started with a switch.',body:'For over fifteen years we have designed switches, controls and lighting that do more with less electricity.',image:'/media/home/story/years-icons.webp'},
   {title:'9,000 homes said yes.',body:'Families, offices and hotels that now see what they use, and use only what they need.',image:'/media/home/story/customers.webp'},
   {title:'A lakh devices, on duty.',body:'Panels, locks, sensors, fans and lights working every day, quietly cutting waste and keeping watch.',image:'/media/home/story/devices.webp'},
   {title:'Made in India. Trusted abroad.',body:'Heseos systems now light, secure and automate projects beyond India, from private residences to hotels.',image:'/media/home/story/global.webp'},
@@ -120,18 +120,18 @@ export const SOLUTIONS_SECTION={
  ],
 } as const;
 
-// `face` is a sharp 3200px drawing of the touch-4m glass (rings, sensor and logo where the photo has them); the 3D panel wears it.
+// `face` is a sharp 3200px drawing of the touch-4m glass (touch icons from the client's panel icon chart, sensor and logo where the photo has them); the 3D panel wears it.
 export const FEATURED={
  eyebrow:'Featured product · Heseos Touch Panel',name:'Heseos Touch Panel',model:'4 Module',title:'Control beautifully.',
  body:'Meet the Heseos Touch Panel. A seamless blend of intelligent control, precision engineering and timeless design.',
- image:'/media/products/touch-4m.webp',face:'/media/products/touch-4m-face.webp',backdrop:'/media/home/gen/spotlight.webp',detail:'/media/home/gen/touch-detail-v2.webp',
+ image:'/media/products/touch-4m-icons.webp',face:'/media/products/touch-4m-face-icons.webp',backdrop:'/media/home/gen/spotlight.webp',detail:'/media/home/gen/touch-detail-v3.webp',
  href:'/products/browse/smart-switches-panels/touch-panels',cta:'Explore Touch Panels',
  features:[
   {icon:'design',title:'Premium glass finish',body:'Black glass set in a slim metal frame.'},
   {icon:'touch',title:'Intuitive touch control',body:'One touch for every light, plus the Heseos app and your voice.'},
   {icon:'variants',title:'Flexible configurations',body:'Five series in 2 to 12 modules. Edge and Bezel frames come in five finishes.'},
  ],
- // The touch demo: a crop of gen/hero.webp. Each ring switches one circuit, the part of the photo that circuit lights
+ // The touch demo: a crop of gen/hero.webp. Each touch icon switches one circuit, the part of the photo that circuit lights
  // (ellipse centre and radii, % of the image). The city outside the windows stays lit whatever the room does.
  demo:{
   image:'/media/home/gen/touch-demo-room.webp',ratio:1200/1177,
@@ -183,18 +183,18 @@ export const APP_SECTION={
 export const POPULAR=['edge-panel-series','wooden-door-lock','smart-plug-16a','screen-control-panel','ir-blaster','elegance-golden-cap','chrome-cob-downlight','premium-glass-touch-switch'];
 
 // How it works. Copy keeps to what Heseos offers today: a free demo, packages by rooms and wiring, installation, touch, app and voice.
-// Images in /media/home/journey are AI-generated (Higgsfield, GPT Image 2.5) from the real Touch Panel and app photos (products/touch-4m.webp, products/app-phone.webp) as references.
+// Images in /media/home/journey are AI-generated (Higgsfield, GPT Image 2.5) from the real Touch Panel and app photos (products/touch-4m.webp, products/app-phone.webp) as references. plan-premium and enjoy-premium show the Premium Touch Switches instead (GPT Image 2.6, products/studio references).
 export const HOW={
  eyebrow:'How it works',title:['From first conversation','to effortless living.'],body:['Four thoughtful steps.','One beautifully connected home.'],
  steps:[
   {name:'Consult',phrase:'Your space, your routines',title:'It starts with your vision.',body:'Tell us about your space, your routines and how you want your home to work.',caption:'Consultation',
-   image:'/media/home/journey/consult.webp',width:1120,height:896,alt:'A Heseos consultant showing a couple the Heseos app, a Touch Panel sample on the coffee table'},
+   image:'/media/home/journey/consult-icons.webp',width:1120,height:896,alt:'A Heseos consultant showing a couple the Heseos app, a Touch Panel sample on the coffee table'},
   {name:'Plan',phrase:'Free demo, right package',title:'Thoughtfully designed for your space.',body:'A free demo shows Heseos working in your home. Then we help you choose a package that fits your rooms, wiring and budget.',caption:'Planning',
-   image:'/media/home/journey/plan.webp',width:1120,height:896,alt:'A floor plan marked with switch positions room by room, beside a Heseos Touch Panel and the Heseos app'},
+   image:'/media/home/journey/plan-premium.webp',width:1120,height:896,alt:'A floor plan marked with switch positions room by room, beside a brushed gold Heseos touch switch and the Heseos app'},
   {name:'Install',phrase:'Fitted and connected',title:'Technology, seamlessly integrated.',body:'Your devices are installed, then set up and connected in the Heseos app.',caption:'Installation',
-   image:'/media/home/journey/install.webp',width:1120,height:896,alt:'A technician fitting a Heseos Touch Panel flush to a living room wall'},
+   image:'/media/home/journey/install-icons.webp',width:1120,height:896,alt:'A technician fitting a Heseos Touch Panel flush to a living room wall'},
   {name:'Enjoy',phrase:'Touch, app and voice',title:'Welcome to effortless living.',body:'Lights, fans, curtains and AC, controlled by touch, from the Heseos app or with your voice.',caption:'Everyday living',
-   image:'/media/home/journey/enjoy.webp',width:1120,height:896,alt:'A woman touching a Heseos Touch Panel in a warmly lit living room at night, the city beyond the windows'},
+   image:'/media/home/journey/enjoy-premium.webp',width:1120,height:896,alt:'A woman touching a white leather Heseos touch switch in a warmly lit living room at night, the city beyond the windows'},
  ],
 } as const;
 

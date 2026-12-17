@@ -46,7 +46,7 @@ export default function Home(){
    <div className="hw">
     <Head id="why-title" eyebrow={WHY.eyebrow} title={<>{WHY.title[0]}<br/><span className="mute">{WHY.title[1]}</span></>} body={WHY.body}/>
     <div className="why" data-reveal>
-     <figure className="why-photo"><img src={FEATURED.detail} alt="A fingertip on a Heseos glass touch panel set in a walnut wall" loading="lazy"/><figcaption><b>Designed to be touched.</b>Glass, metal and light, made to last.</figcaption></figure>
+     <figure className="why-photo"><img src={FEATURED.detail} alt="A fingertip on a square Heseos Premium Brushed Touch Switch in champagne gold, set on a walnut wall" loading="lazy"/><figcaption><b>Designed to be touched.</b>Glass, metal and light, made to last.</figcaption></figure>
      {WHY.cards.map((c,i)=><article key={c.title} className="why-tile"><span className="why-n">0{i+1}</span><span className="why-ico"><HomeIcon name={c.icon} size={24}/></span><h3>{c.title}</h3><p>{c.body}</p></article>)}
     </div>
    </div>

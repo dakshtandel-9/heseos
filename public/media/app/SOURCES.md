@@ -39,3 +39,10 @@ Generated with Higgsfield GPT Image 2.6 (high, 2K, 2 credits each, 8 total), usi
 
 - apps-hero-trio.webp — /app hero. Higgsfield GPT Image 2.6 (high, 2K, 1:1), referenced on screenshots of the three in-site app screens (Partner, Heseos, Installer); edges faded to black so it blends with mix-blend-mode:lighten. 2026-12-05.
 - apps-hero-trio.webp (replaced 2026-12-05): the earlier generated version was too fancy (tilted, glowing, half-empty centre screen). Now a plain straight-on composite of the real in-site app screens (Partner, Heseos, Installer) in matte rounded frames, no AI generation, 0 credits. Canvas 1991x1360.
+
+
+2026-12-17, Higgsfield GPT Image 2.6 (high, 2K). The 4M touch panel is replaced by a Premium Glass Touch Switch. Illustrative.
+- `partner-studio-premium.webp`: edit of `partner-studio-4m.webp`, reference `products/studio/premium-textured-touch-switches.webp`.
+- `installer-hands-premium.webp`: edit of `installer-hands-v3.webp`, reference `products/studio/premium-leather-touch-switches.webp`.
+
+2026-12-17: `installer-hands-icons.webp`, `installer-site-icons.webp` are the earlier images with the touch rings replaced by icons from the client's panel icon chart (composited locally, no AI).

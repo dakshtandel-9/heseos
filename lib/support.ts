@@ -1,11 +1,12 @@
 // Help centre content for /support. Product answers come from the catalogue FAQs (data/products.json); the rest keeps to
 // what the site already states: the free demo, installation, the app pages, the contact details and the published policies.
+// Visit charges, payment terms, delivery checks and packaging rules summarise lib/service-policy.ts; change both together.
 import { CATALOG_META, SUBCATEGORIES } from './products';
 import { CONTACT, LEGAL } from './site';
 import type { Link } from './products';
 
-export type SupportIcon='start'|'app'|'switches'|'security'|'lighting'|'automation'|'warranty';
-export type SupportAnswer={q:string;a:string;about?:string;link?:Link;list?:string[];ordered?:boolean;note?:string};
+export type SupportIcon='start'|'app'|'switches'|'security'|'lighting'|'automation'|'warranty'|'visit';
+export type SupportAnswer={q:string;a:string;about?:string;link?:Link;list?:string[];ordered?:boolean;table?:string[][];note?:string};
 export type SupportTopic={id:string;icon:SupportIcon;title:string;blurb:string;answers:SupportAnswer[]};
 
 // Catalogue FAQs for the given categories, each labelled with the subcategory it answers for.
@@ -19,11 +20,12 @@ const visible=(answers:SupportAnswer[])=>answers.filter(a=>!HIDDEN_CATALOG_QUEST
 
 const [,picturesFaq,voiceFaq]=CATALOG_META.faqs;
 const refund=LEGAL.find(l=>l.label==='Refund Policy')!;
+const servicePolicy:Link={label:'Read the Service Policy',href:LEGAL.find(l=>l.label==='Service Policy')!.href};
 
 export const WHATSAPP_DISPLAY=CATALOG_META.contact.whatsapp.replace(/^\+91(\d{5})(\d{5})$/,'+91 $1 $2');
 
 export const SUPPORT_TOPICS:SupportTopic[]=[
- {id:'getting-started',icon:'start',title:'Orders & installation',blurb:'Installation time, delivery, provisions and wiring.',answers:[
+ {id:'getting-started',icon:'start',title:'Orders & installation',blurb:'Payment, delivery, installation and wiring.',answers:[
   {q:'Will I need to rewire my home?',a:'Often not. Retrofit modules fit inside your existing switchboard, modular switches keep your existing plates, and the Smart Plug needs no wiring at all. Touch panels replace the switchboard plate and switches. We recommend the right option at your demo.'},
   picturesFaq,
   {q:'How long does it take to install Heseos home automation?',a:'A single switchboard takes approximately 15–20 minutes to install. A standard home installation can typically be completed within 2–4 hours.'},
@@ -33,7 +35,21 @@ export const SUPPORT_TOPICS:SupportTopic[]=[
    'Curtain automation: a four-core cable provision and a minimum 6 × 6-inch pelmet.',
    'Smart door locks: door thickness between 35 mm and 65 mm.',
   ]},
-  {q:'Can a regular electrician install Heseos products?',a:'Yes. Heseos products can be installed by a regular electrician; no specialised automation engineer is required. We provide easy-to-follow installation videos, each about 2 minutes long, to guide your electrician through the installation.'},
+  {q:'Can a regular electrician install Heseos products?',a:'Only with written authorisation from Heseos. Opening, installing and setting up Heseos products is done by Heseos personnel or people Heseos has authorised in writing. Damage caused by unauthorised opening or installation may not be covered by the warranty.',link:servicePolicy},
+  {q:'What are the payment terms for an order?',a:'Payment follows three milestones:',table:[
+   ['Milestone','Share of order value'],
+   ['At order booking','50%'],
+   ['Against delivery','40%'],
+   ['Against installation and commissioning','10%'],
+  ],note:'We start processing your order once the advance is received and the order is accepted. Any change to these terms needs written approval from Heseos.',link:servicePolicy},
+  {q:'What if my site isn’t ready for installation when the products arrive?',a:'The 40% delivery payment is still due when the products are delivered, even if civil, electrical or interior work is pending. The last 10% stays linked to installation. Until then, please store the sealed boxes somewhere safe and dry.'},
+  {q:'What should I check when my order is delivered?',a:'Check the outside of the cartons without opening the product boxes:',list:[
+   'The number of packages.',
+   'Visible damage to the cartons.',
+   'Signs of tampering or opening.',
+   'Anything that appears to be missing.',
+  ],note:'Report any problem at delivery or within 48 hours of receiving the products. Online store orders follow the Refund Policy, which asks for claims within 24 hours.'},
+  {q:'Can I open the product boxes myself?',a:'Please keep every box sealed until an authorised Heseos electrician, technician or engineer visits. This also applies to replacement products and spare parts.'},
  ]},
  {id:'app',icon:'app',title:'App & voice',blurb:'The Heseos app, scenes, alerts and voice assistants.',answers:[
   voiceFaq,
@@ -68,7 +84,30 @@ export const SUPPORT_TOPICS:SupportTopic[]=[
   ]},
   {q:'How soon will I hear back after raising a support ticket?',a:'Our support and service team will contact you within 12–24 hours of your ticket being submitted.'},
   {q:'How do I check the warranty on another product?',a:`Write to ${CONTACT.email} with the product and your invoice, and our team will confirm the cover that applies.`,link:{label:'Email support',href:`mailto:${CONTACT.email}?subject=Warranty%20question`}},
+  {q:'Can opening or tampering with a product affect my warranty?',a:'Yes. If unauthorised opening, tampering or installation damages the product, or means we can’t reliably verify its original condition, Heseos may decline the warranty claim to the extent the law permits. A genuine manufacturing defect unrelated to the opening, and your statutory rights, are not affected.',link:servicePolicy},
+  {q:'My dealer promised extra warranty or free service. Does Heseos honour it?',a:'Only if Heseos has approved it in writing. Otherwise the published warranty and standard service charges apply, and the promise stays the responsibility of the person who made it, to the extent the law permits.'},
   {q:'How do returns, refunds and cancellations work?',a:'They follow the Heseos return, refund and cancellation policy.',link:{label:'Read the Refund Policy',href:refund.href}},
+ ]},
+ {id:'visit',icon:'visit',title:'Visit',blurb:'Service visit charges, timing and booking.',answers:[
+  {q:'How much does a service visit cost?',a:'These charges apply to visits you request after your installation has been handed over:',table:[
+   ['Who visits','Within city limits','Outside city limits'],
+   ['Electrician / Technician','₹1,199 per visit','₹2,500 per visit'],
+   ['Heseos Service Engineer','₹2,499 per visit','₹8,000 per engineer-day'],
+  ],note:'GST is extra where applicable. Outside city limits, travel, stay and food are also extra.',link:servicePolicy},
+  {q:'How do I book a service visit?',a:'Raise a support ticket in the Heseos app or message us on WhatsApp with your address and the issue. Your visit is confirmed once the advance payment is received.',link:{label:'Chat on WhatsApp',href:CONTACT.whatsapp}},
+  {q:'How soon will someone visit?',a:'Within city limits, we aim to send an electrician or technician within 48–72 hours of confirming your request and receiving the advance payment. Engineer visits are scheduled separately. This is the time to reach you, not a guaranteed time to fix the issue, and holidays, weather or site access can extend it.'},
+  {q:'When do I pay for a visit?',a:'The full visit charge is paid in advance. For visits outside city limits, the estimated travel, stay and food costs are also paid before our team sets out.'},
+  {q:'What does the visit charge include?',a:'It covers the visit and the work on the issue you registered for that flat or premises. Replacement hardware, consumables, extra materials and third-party services are charged separately. Problems caused by outside wiring, other brands’ equipment or physical damage may need a separate assessment.'},
+  {q:'What is extra for a visit outside city limits?',a:'On top of the visit charge, you pay the actual cost of:',list:[
+   'Travel: two-wheeler, road, rail or air, chosen by Heseos based on distance and urgency.',
+   'Accommodation, if an overnight stay is needed.',
+   'Food and local transport.',
+  ],note:'We share the travel mode and estimated cost before the visit wherever possible. An engineer-day is up to eight working hours on site, not counting reasonable travel time; extra days are charged at the same daily rate.'},
+  {q:'How do I know if my home is within city limits?',a:'We go by the officially notified municipal limits for your address, not a fixed distance. We tell you which charge applies before the visit wherever possible.'},
+  {q:'I have several issues, or several flats. Is that one visit?',a:'Several issues in the same flat count as one visit. Each flat is registered and charged separately, even in the same building on the same day. For example, five flats are five visit charges.'},
+  {q:'Are service visits free under warranty?',a:'Not automatically. The product warranty covers eligible manufacturing defects; it is not a promise of unlimited free on-site visits. Visit charges follow the service policy and the warranty terms for your product. Your statutory rights are not affected.'},
+  {q:'Can I cancel or reschedule a visit?',a:'Yes. Please tell us in advance. If our team has already set out, or travel and stay are booked, documented non-refundable costs may be deducted. Any refund depends on the work already done and the actual costs.'},
+  {q:'Will I pay again if the first visit didn’t finish the job?',a:'If a revisit is needed only because our work was incomplete or incorrect, we review it under our service and warranty commitments instead of automatically charging you again.'},
  ]},
 ];
 

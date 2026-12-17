@@ -1,8 +1,10 @@
-// The policy pages, word for word as published on the old heseos.com (fetched 2026-12-04).
+import { SERVICE_POLICY } from './service-policy';
+// The policy pages, word for word as published on the old heseos.com (fetched 2026-12-04). The service policy has its own file.
 // Paragraphs that were wholly bold, and the numbered clause titles in the terms, are shown as headings.
 export type Inline = string | { b: string } | { a: string; href: string };
-export type Block = { h: string } | { p: Inline[] } | { ul: Inline[][] };
-export type LegalDoc = { title: string; path: string; blocks: Block[] };
+// A table's first row is its header.
+export type Block = { h: string } | { h3: string } | { p: Inline[] } | { ul: Inline[][] } | { table: string[][] };
+export type LegalDoc = { title: string; path: string; meta?: string; blocks: Block[] };
 
 export const PRIVACY: LegalDoc = {
   title: "Privacy Policies",
@@ -179,4 +181,4 @@ export const REFUND: LegalDoc = {
   ],
 };
 
-export const LEGAL_DOCS = [PRIVACY, TERMS, REFUND];
+export const LEGAL_DOCS = [PRIVACY, TERMS, REFUND, SERVICE_POLICY];

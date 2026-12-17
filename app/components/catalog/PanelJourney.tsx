@@ -12,7 +12,7 @@ import './panel-journey.css';
 // moves left while a band of light repaints its frame in each brochure finish, and it settles in the centre to close.
 // The scroll position (p, 0–1) drives everything; the panel eases after it so the motion floats. Facts are from the 2026–27 brochure.
 const PanelScene=dynamic(()=>import('../home/PanelScene'),{ssr:false});
-const FACE='/media/products/touch-4m-face.webp',PHOTO='/media/products/touch-4m.webp';
+const FACE='/media/products/touch-4m-face-icons.webp',PHOTO='/media/products/touch-4m-icons.webp';
 // The photo stands in while the model loads and where WebGL is missing: its aspect and the share of its width the panel fills.
 const PHOTO_RATIO=1600/1133,PHOTO_FILL=.91;
 const PI=Math.PI,TAU=2*PI;

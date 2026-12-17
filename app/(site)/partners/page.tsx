@@ -21,19 +21,19 @@ export const metadata: Metadata = pageMetadata({title:'Partner with Heseos | The
 // converted lead becomes an installation job (the handoff), and an installer claims and finishes it (chapter 02).
 // Screens are the coded app mock-ups from /app; photos are generated and illustrative (public/media/partners/SOURCES.md).
 const PARTNER_BEATS: StoryBeat[] = [
-  { time: 'Day 1 · 10:00', title: 'Sign up in a minute', body: 'Name, mobile number and pincode. Dealers, architects, interior designers, builders and electricians are all welcome.', screen: <PartnerSignup/>, scene: '/media/partners/partner-desk.webp' },
-  { time: 'Day 1 · 10:02', title: 'Your sales kit opens', body: 'This month’s payout, your lead counts, the catalogue, your QR code, posters and the brochure, all on one home screen.', screen: <PartnerHome/>, scene: '/media/partners/partner-desk.webp' },
-  { time: 'Day 4 · 12:40', title: 'A customer asks about smart switches', body: 'At the showroom counter or on a site visit, punch them in: customer details, what they need, then review and submit.', screen: <PartnerLead/>, scene: '/media/partners/partner-showroom.webp' },
-  { time: 'Day 4 · 12:42', title: 'A Lead ID, instantly', body: 'Heseos verifies the lead, calls the customer, plans the home and shares a quote. You get an update every time it moves.', screen: <PartnerSubmitted/>, scene: '/media/partners/partner-showroom.webp' },
+  { time: 'Day 1 · 10:00', title: 'Sign up in a minute', body: 'Name, mobile number and pincode. Dealers, architects, interior designers, builders and electricians are all welcome.', screen: <PartnerSignup/>, scene: '/media/partners/partner-desk-icons.webp' },
+  { time: 'Day 1 · 10:02', title: 'Your sales kit opens', body: 'This month’s payout, your lead counts, the catalogue, your QR code, posters and the brochure, all on one home screen.', screen: <PartnerHome/>, scene: '/media/partners/partner-desk-icons.webp' },
+  { time: 'Day 4 · 12:40', title: 'A customer asks about smart switches', body: 'At the showroom counter or on a site visit, punch them in: customer details, what they need, then review and submit.', screen: <PartnerLead/>, scene: '/media/partners/partner-showroom-premium.webp' },
+  { time: 'Day 4 · 12:42', title: 'A Lead ID, instantly', body: 'Heseos verifies the lead, calls the customer, plans the home and shares a quote. You get an update every time it moves.', screen: <PartnerSubmitted/>, scene: '/media/partners/partner-showroom-premium.webp' },
   { time: 'Week 2', title: 'Track it to Converted', body: 'Every lead sits in New, In Progress or Converted, so you always know where it stands, without a single follow-up call.', screen: <PartnerLeads/>, scene: '/media/partners/partner-evening.webp' },
   { time: 'Month end', title: 'Paid on the sale', body: 'Commission on the converted sale value, worked out by slab and paid to your bank.', screen: <PartnerRewards/>, scene: '/media/partners/partner-evening.webp' },
 ];
 const INSTALLER_BEATS: StoryBeat[] = [
-  { time: 'Once', title: 'Set your coverage', body: 'Tell us the area you work in. Installation jobs there come to you, and only there.', screen: <InstallerCoverage/>, scene: '/media/partners/installer-ride-v2.webp' },
-  { time: '08:15', title: 'A job drops in', body: 'New installations appear in Available the moment Heseos schedules them. See the devices, the time and the fee. First to claim gets it.', screen: <InstallerJobs/>, scene: '/media/partners/installer-ride-v2.webp' },
-  { time: '08:40', title: 'Learn before you go', body: 'Short videos for every device: touch panels, smart plugs, IR blasters and door locks. Arrive ready.', screen: <InstallerTraining/>, scene: '/media/app/installer-hands-v2.webp' },
-  { time: '11:30', title: 'Install and hand over', body: 'Fit the devices, pair them with the homeowner’s Heseos app and mark the job complete.', screen: <InstallerJob/>, scene: '/media/partners/installer-handover.webp' },
-  { time: '18:00', title: 'Paid per job', body: 'Your installation fee waits in Earnings until payout, with every job logged.', screen: <InstallerEarnings/>, scene: '/media/partners/installer-handover.webp' },
+  { time: 'Once', title: 'Set your coverage', body: 'Tell us the area you work in. Installation jobs there come to you, and only there.', screen: <InstallerCoverage/>, scene: '/media/partners/installer-ride-v3.webp' },
+  { time: '08:15', title: 'A job drops in', body: 'New installations appear in Available the moment Heseos schedules them. See the devices, the time and the fee. First to claim gets it.', screen: <InstallerJobs/>, scene: '/media/partners/installer-ride-v3.webp' },
+  { time: '08:40', title: 'Learn before you go', body: 'Short videos for every device: touch panels, smart plugs, IR blasters and door locks. Arrive ready.', screen: <InstallerTraining/>, scene: '/media/app/installer-hands-icons.webp' },
+  { time: '11:30', title: 'Install and hand over', body: 'Fit the devices, pair them with the homeowner’s Heseos app and mark the job complete.', screen: <InstallerJob/>, scene: '/media/partners/installer-handover-premium.webp' },
+  { time: '18:00', title: 'Paid per job', body: 'Your installation fee waits in Earnings until payout, with every job logged.', screen: <InstallerEarnings/>, scene: '/media/partners/installer-handover-premium.webp' },
 ];
 const SALES_KIT = [
   { icon: Package, title: 'Browse Catalogue', body: 'Products, photos and pricing to show a customer from your phone.' },
@@ -71,7 +71,7 @@ export default function PartnersPage() {
 
     {/* Hero: the unfinished apartment both apps work toward, with the two apps rising in beside the headline. */}
     <section className="ph-hero" data-scroll="view" aria-labelledby="ph-title">
-      <Image className="ph-hero-bg" src="/media/partners/hero.webp" alt="" fill priority sizes="100vw"/>
+      <Image className="ph-hero-bg" src="/media/partners/hero-icons.webp" alt="" fill priority sizes="100vw"/>
       <div className="pt-wrap ph-hero-grid">
         <div className="ph-hero-copy">
           <p className="pt-eyebrow"><span/>Heseos partner programme</p>
@@ -116,7 +116,7 @@ export default function PartnersPage() {
             </span>
           </a>
           <a className="ph-path ph-path-in" href="#installer-app" data-reveal>
-            <Image src="/media/app/installer-site-v3.webp" alt="" fill sizes="(max-width: 900px) 100vw, 50vw"/>
+            <Image src="/media/app/installer-site-icons.webp" alt="" fill sizes="(max-width: 900px) 100vw, 50vw"/>
             <span className="ph-path-body">
               <img src="/media/app/icons/installer.png" alt="" width={56} height={56}/>
               <small>Heseos Installer</small>

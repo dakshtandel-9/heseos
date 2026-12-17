@@ -145,9 +145,8 @@
 .ps-canvas canvas{display:block}
 .ps-poster{position:absolute;left:27%;top:10%;width:46%;transition:opacity .6s var(--ease),left .8s var(--ease-card),top .8s var(--ease-card),width .8s var(--ease-card),height .8s var(--ease-card)}
 .ps-poster img{display:block;width:100%;filter:drop-shadow(0 30px 40px #000a)}
-.ps-poster.is-hidden{opacity:0;visibility:hidden;transition:opacity .6s var(--ease),visibility 0s .6s}
 .ps-ring{position:absolute;width:9%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%)}
-.ps-ring:after{content:'';position:absolute;inset:26%;border-radius:50%;box-shadow:0 0 0 2px #a4e6ff,0 0 16px 4px #a4e6ff99;opacity:0;transition:opacity .4s var(--ease)}
+.ps-ring:after{content:'';position:absolute;inset:0;border-radius:50%;background:radial-gradient(closest-side,#a4e6ff99,#a4e6ff00);mix-blend-mode:screen;opacity:0;transition:opacity .4s var(--ease)}
 .ps-ring.is-lit:after{opacity:1}
 .ps-room{position:absolute;right:5%;top:8%;width:40%;aspect-ratio:1200/1177;border-radius:22px;overflow:hidden;isolation:isolate;background:#050505;border:1px solid #ffffff1f;box-shadow:0 30px 60px -24px #000;opacity:0;transform:translateY(18px) scale(.97);transition:opacity .7s var(--ease),transform .9s var(--ease-card);pointer-events:none}
 .ps-room.is-on{opacity:1;transform:none}

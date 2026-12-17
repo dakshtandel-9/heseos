@@ -104,7 +104,9 @@ export function directoryHrefFor(familySlugs:string[],level:'category'|'subcateg
 // Products open their family's page; a collection opens it with that collection chosen.
 export const directoryProductHref=(product:DirectoryProduct)=>familyHref(directorySource(product))+(product.collection?'?collection='+product.collection:'');
 // Every directory product has a clean studio shot (public/media/products/studio/<slug>.webp), generated from its brochure photo.
-export const directoryProductImage=(product:DirectoryProduct)=>`/media/products/studio/${product.slug}.webp`;
+// Studio shots re-saved under a new name, so image caches serve the new version.
+const STUDIO_FILE:Record<string,string>={'edge-panel-series':'edge-panel-series-icons'};
+export const directoryProductImage=(product:DirectoryProduct)=>`/media/products/studio/${STUDIO_FILE[product.slug]??product.slug}.webp`;
 export const directoryCounts=()=>({
  categories:PRODUCT_DIRECTORY.length,
  subcategories:PRODUCT_DIRECTORY.reduce((n,c)=>n+c.subcategories.length,0),

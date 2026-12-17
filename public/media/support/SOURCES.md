@@ -7,3 +7,9 @@ Generated 2026-11-04 with Higgsfield (`gpt_image_2_5`) for `/support`; all are i
 - `help.webp`: person relaxing on a sofa with a phone at dusk; phone screen not visible. Upscaled to 2K, resized to 2400px.
 
 None of these show a real Heseos app screen. `hero.webp` and `install-edge-panel.webp` depict the Edge Panel.
+
+
+2026-12-17, Higgsfield GPT Image 2.6 (high, 2K). The 4M touch panel is replaced by a Premium Glass Touch Switch. Illustrative.
+- `install-panel-premium.webp`: edit of `install-panel-4m.webp`, reference `products/studio/glass-touch-switches.webp`.
+
+2026-12-17: `hero-icons.webp` are the earlier images with the touch rings replaced by icons from the client's panel icon chart (composited locally, no AI).

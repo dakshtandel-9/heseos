@@ -1,7 +1,7 @@
 // Lifestyle hero images for the product directory's subcategory pages, keyed by subcategory slug.
 // Generated and illustrative (see public/media/browse/SOURCES.md); product cards use generated studio shots.
 export const SUBCATEGORY_HEROES:Record<string,{image:string;alt:string}>={
- 'touch-panels':{image:'/media/browse/touch-panels-4m.webp',alt:'A horizontal HESEOS black glass touch panel with a rose-gold edge on a walnut wall, with a living room and city view beyond'},
+ 'touch-panels':{image:'/media/browse/touch-panels-icons.webp',alt:'A horizontal HESEOS black glass touch panel with a rose-gold edge on a walnut wall, with a living room and city view beyond'},
  'retrofit-modules':{image:'/media/browse/retrofit-modules-v3.webp',alt:'An electrician fitting a white HESEOS retrofit module into a clean wall box behind an existing four-switch board in a warm hallway'},
  'modular-switches':{image:'/media/browse/modular-switches-v2.webp',alt:'Two HESEOS black glass smart switch modules in a white wall plate beside a bed, lit by a bedside lamp'},
  'premium-glass-touch-switches':{image:'/media/browse/premium-glass-touch-switches-v2.webp',alt:'Four HESEOS square touch switches in brushed gold, textured black, white leather and black glass on a dark wall'},
@@ -19,7 +19,7 @@ export const SUBCATEGORY_HEROES:Record<string,{image:string;alt:string}>={
 
 // Wide hero images for the directory's category pages, keyed by category slug (same source and caveats as above).
 export const CATEGORY_HEROES:Record<string,{image:string;alt:string}>={
- 'smart-switches-panels':{image:'/media/browse/category/smart-switches-panels.webp',alt:'A fingertip tapping a horizontal HESEOS black glass touch panel on a walnut wall, an open-plan living and dining room at night beyond'},
+ 'smart-switches-panels':{image:'/media/browse/category/smart-switches-panels-icons.webp',alt:'A fingertip tapping a horizontal HESEOS black glass touch panel on a walnut wall, an open-plan living and dining room at night beyond'},
  'smart-door-locks':{image:'/media/browse/category/smart-door-locks.webp',alt:'Two teak front doors with black digital locks in a warmly lit lift lobby'},
  'video-door-phones-doorbells':{image:'/media/browse/category/video-door-phones-doorbells.webp',alt:'A villa entrance at blue hour with a video doorbell beside the front door'},
  'smart-lighting':{image:'/media/browse/category/smart-lighting.webp',alt:'An open-plan living room at night lit by downlights, cove lights and a lit niche'},
@@ -47,4 +47,4 @@ export const CATEGORY_BANNERS:Record<string,{image:string;position?:string}>={..
   .map(slug=>[slug,{image:`/media/browse/banner/${slug}.webp`}])),
  // Its lock sits high in the frame, so the crop is biased upwards.
  'smart-door-locks':{image:'/media/browse/banner/smart-door-locks-v3.webp',position:'right 20%'},
- 'smart-switches-panels':{image:'/media/browse/banner/smart-switches-panels-4m.webp'}};
+ 'smart-switches-panels':{image:'/media/browse/banner/smart-switches-panels-premium.webp'}};

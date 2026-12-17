@@ -22,3 +22,11 @@ The Installer story's training beat reuses `/media/app/installer-hands.webp`. Th
 
 - `lit.webp`: the finished villa at dusk. Generated for the previous version of this page and still used behind the application form.
 - `sketch.webp`, `shell.webp`, `dark.webp`: from the previous villa story. No longer used on the page.
+
+
+2026-12-17, Higgsfield GPT Image 2.6 (high, 2K). The 4M touch panel is replaced by a Premium Glass Touch Switch. Illustrative.
+- `partner-showroom-premium.webp`: edit of `partner-showroom.webp`, reference `products/studio/premium-brushed-touch-switches.webp`.
+- `installer-handover-premium.webp`: edit of `installer-handover.webp`, reference `products/studio/premium-leather-touch-switches.webp`.
+- `installer-ride-v3.webp`: edit of `installer-ride-v2.webp`. Installer story, beats 1–2: an Indian electrician with a tool backpack beside an unbranded scooter. Shows an AI-generated face, not a real person.
+
+2026-12-17: `hero-icons.webp`, `partner-desk-icons.webp` are the earlier images with the touch rings replaced by icons from the client's panel icon chart (composited locally, no AI).

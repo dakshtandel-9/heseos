@@ -7,7 +7,7 @@ import type { Target } from '../home/PanelScene';
 
 // The same three.js Touch Panel as the home page's featured section, loaded only near the screen and never on the server.
 const PanelScene=dynamic(()=>import('../home/PanelScene'),{ssr:false});
-const FACE='/media/products/touch-4m-face.webp',POSTER='/media/advantage/hardware-panel.webp';
+const FACE='/media/products/touch-4m-face-icons.webp',POSTER='/media/advantage/hardware-panel-icons.webp';
 const PI=Math.PI,TAU=PI*2;
 // PanelScene reads `follow` every frame; `target` is only its required fallback.
 const START:Target={cx:0,cy:0,pw:1,yaw:0,pitch:0};
@@ -38,7 +38,7 @@ function poseAt(p:number,tall:boolean,reduced:boolean):Pose{
  return {x:a.x+(b.x-a.x)*e,y:a.y+(b.y-a.y)*e,s:a.s+(b.s-a.s)*e,yaw:a.yaw+(b.yaw-a.yaw)*e,pitch:a.pitch+(b.pitch-a.pitch)*e};
 }
 
-// Hardware Advantage: the 4M Touch Panel in 3D. Scrolling turns it; drag to turn it yourself; tap a ring to light it.
+// Hardware Advantage: the 4M Touch Panel in 3D. Scrolling turns it; drag to turn it yourself; tap an icon to light it.
 export default function HardwarePanel(){
  const host=useRef<HTMLDivElement>(null),follow=useRef<Target>({cx:0,cy:0,pw:1,yaw:0,pitch:0,paint:0});
  const reduced=useReducedMotion(),webgl=useWebGLSupport();
@@ -63,11 +63,11 @@ export default function HardwarePanel(){
  return <div ref={host} className="adv-hw-3d">
   {live3d&&near&&<div className={'adv-hw-canvas'+(ready?' is-ready':'')}>
    <PanelScene face={FACE} target={START} follow={follow} back tapRings mode="rotate" lights={lights} finish="rose-gold" revealed reduced={reduced} hint={false} resetKey={0}
-    label="Heseos 4 module Touch Panel in black glass with a rose gold frame. Drag or use the arrow keys to turn it; tap a ring to switch it on."
+    label="Heseos 4 module Touch Panel in black glass with a rose gold frame. Drag or use the arrow keys to turn it; tap an icon to switch it on."
     onToggle={toggle} onReady={()=>setReady(true)} onFail={()=>setFailed(true)}/>
   </div>}
   {/* eslint-disable-next-line @next/next/no-img-element -- poster shown only until the 3D model is ready */}
   <div className={'adv-hw-prod'+(live3d&&ready?' is-hidden':'')}><img src={POSTER} alt="" width={1470} height={1095}/></div>
-  {live3d&&<p className={'adv-hw-hint'+(touched?' is-done':'')}><Move3d size={15} aria-hidden="true"/>Drag to turn<span aria-hidden="true">·</span><Pointer size={15} aria-hidden="true"/>Tap a ring</p>}
+  {live3d&&<p className={'adv-hw-hint'+(touched?' is-done':'')}><Move3d size={15} aria-hidden="true"/>Drag to turn<span aria-hidden="true">·</span><Pointer size={15} aria-hidden="true"/>Tap an icon</p>}
  </div>;
 }

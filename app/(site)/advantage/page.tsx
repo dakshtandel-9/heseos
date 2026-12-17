@@ -65,7 +65,7 @@ const HARDWARE = [
 const studio = (slug: string) => `/media/products/studio/${slug}.webp`;
 const SERIES = [
   { name: 'Touch Series', image: '/media/catalog/touch-panel-series/touch-panel-series-range.webp', alt: 'Heseos Touch Series panels in four sizes on a dark stone ledge' },
-  { name: 'Edge Series', image: '/media/catalog/edge-panel-angle.webp', alt: 'Heseos Edge Series panel with a rose-gold edge and four touch rings' },
+  { name: 'Edge Series', image: '/media/catalog/edge-panel-angle-icons.webp', alt: 'Heseos Edge Series panel with a rose-gold edge and four touch icons' },
   { name: 'Bezel Series', image: '/media/catalog/bezzel-panel-series/bezzel-panel-series-detail.webp', alt: 'Close-up of a Heseos Bezel Series panel corner with a chrome bezel' },
   { name: 'K Series', image: '/media/catalog/k-panel-series/k-panel-series-range.webp', alt: 'Heseos K Series panels in four sizes on a dark stone ledge' },
 ];

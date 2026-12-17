@@ -7,8 +7,8 @@ import './demo.css';
 export const metadata: Metadata = pageMetadata({title:'Book a free demo',description:'Plan your connected home with Heseos. Tell us about your space and request a free product demo and consultation.',path:'/demo',keywords:['free home automation demo','smart home consultation','Get a free demo']});
 const steps=[
  {n:'01',title:'A quick call',text:'We learn about your rooms, wiring and what you want to automate.',img:'/media/demo/step-call.webp',alt:'Hands holding a phone over a printed floor plan and a cup of chai'},
- {n:'02',title:'See it working',text:'Touch the panels and try everyday scenes built around your home.',img:'/media/home/gen/touch-detail-v2.webp',alt:'A Heseos glass touch panel on a wall'},
- {n:'03',title:'Your plan and quote',text:'A room-by-room configuration with clear pricing and install needs.',img:'/media/demo/step-plan.webp',alt:'A consultant and homeowner reviewing a room plan on a tablet beside a Heseos panel'},
+ {n:'02',title:'See it working',text:'Touch the panels and try everyday scenes built around your home.',img:'/media/home/gen/touch-detail-v3.webp',alt:'A fingertip on a brushed gold Heseos touch switch on a walnut wall'},
+ {n:'03',title:'Your plan and quote',text:'A room-by-room configuration with clear pricing and install needs.',img:'/media/demo/step-plan-icons.webp',alt:'A consultant and homeowner reviewing a room plan on a tablet beside a Heseos panel'},
 ];
 export default async function DemoPage({searchParams}:{searchParams:Promise<{product?:string;package?:string;space?:string}>}){
  const query=await searchParams;
@@ -16,7 +16,7 @@ export default async function DemoPage({searchParams}:{searchParams:Promise<{pro
  return <div className="demo-page">
   <section className="demo-hero" aria-labelledby="demo-title">
    <div className="demo-visual">
-    <img src="/media/demo/hero.webp" alt="A Heseos consultant showing a homeowner the glass touch panel in their living room" fetchPriority="high"/>
+    <img src="/media/demo/hero-premium.webp" alt="A Heseos consultant showing a homeowner a square black and chrome Heseos touch switch in their living room" fetchPriority="high"/>
     <div className="demo-toast" aria-hidden="true"><span className="demo-toast-dot"/><div><strong>Evening scene</strong><small>Lights 40% · Curtains closed</small></div></div>
     <div className="demo-visual-copy">
      <span className="demo-eyebrow">Free home demo</span>

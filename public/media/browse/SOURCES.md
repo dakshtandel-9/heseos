@@ -28,3 +28,10 @@ category page and its range pages (`CATEGORY_BANNERS` in `lib/directory-media.ts
 
 - `smart-plugs.webp`: regenerated 2026-11-28, Higgsfield gpt_image_2_6 job b7006587-ae37-4335-872e-706b34a8cd77 (ref: products/studio/wi-fi-smart-plug.webp), 2 credits. Illustrative.
 - `energy-meters.webp`: regenerated 2026-11-28, Higgsfield gpt_image_2_6 job 843914d8-bcbe-4734-8628-e0d9413b37ec (ref: products/studio/three-phase-energy-meter.webp), 2 credits. Illustrative.
+
+
+2026-12-17, Higgsfield GPT Image 2.6 (high, 2K). The 4M touch panel is replaced by a Premium Glass Touch Switch. Illustrative.
+- `banner/smart-switches-panels-premium.webp`: edit of `banner/smart-switches-panels-4m.webp`, reference `products/studio/premium-textured-touch-switches.webp`.
+- `category/smart-switches-panels/touch-premium.webp`: edit of `category/smart-switches-panels/touch-4m.webp`, reference `products/studio/glass-touch-switches.webp`.
+
+2026-12-17: `category/smart-switches-panels-icons.webp`, `touch-panels-icons.webp` are the earlier images with the touch rings replaced by icons from the client's panel icon chart (composited locally, no AI).

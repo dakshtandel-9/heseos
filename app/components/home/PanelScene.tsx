@@ -4,12 +4,12 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 // The 4 module Heseos Touch Panel at real-world scale (metres): a metal frame around a glass face.
-// The face wears a 3200px drawing of the real glass (rings, sensor and logo at the photo's positions), so it stays sharp up close.
+// The face wears a 3200px drawing of the real glass (touch icons, sensor and logo at the photo's positions), so it stays sharp up close.
 // Built from primitives until an approved product GLB exists; only the face texture and these measurements would change.
 const FRAME={w:.146,h:.086,d:.009,r:.0032},GLASS={w:.1432,h:.0832,d:.0018,r:.0022},LIFT=.0003;
 // Ring centres on the face (0–1 from its top left) and their radius, measured on the flattened photo.
 const RINGS=[[.3991,.3726],[.6594,.3866],[.3978,.6032],[.6572,.6194]] as const,RING_R=.0267*GLASS.w;
-// The ring LEDs glow ice blue, as in the brochure renders.
+// The touch icons, cut from the face texture, glow ice blue, as in the brochure renders.
 const LED=new THREE.Color('#a4e6ff');
 // Physically based stand-ins for the five frame finishes in the catalogue (Edge and Bezel series).
 const METALS:Record<string,{color:string;metalness:number;roughness:number}>={
@@ -182,12 +182,14 @@ export default function PanelScene(props:Props){
     const v=new THREE.Mesh(ventGeo,ventMat);v.position.set((i-4)*BODY.w*.085,sy*(BODY.h/2-.0005),plateBack-BODY.d*.55);panel.add(v);
    }
   }
-  // Each ring: the lit LED, its halo, and a ripple that spreads when it is switched.
-  const ringGeo=keep(new THREE.RingGeometry(RING_R*.82,RING_R*1.1,64)),haloGeo=keep(new THREE.PlaneGeometry(RING_R*7,RING_R*7));
+  // Each key: its icon lit up (the icon's patch of the face texture, added over itself), its halo, and a ripple that spreads when it is switched.
+  const ICON=RING_R*1.36,ringGeo=keep(new THREE.RingGeometry(RING_R*1.38,RING_R*1.5,64)),haloGeo=keep(new THREE.PlaneGeometry(RING_R*7,RING_R*7));
   const glow=(map?:THREE.Texture)=>keep(new THREE.MeshBasicMaterial({color:LED,map:map??null,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,toneMapped:false}));
   const rings=RINGS.map(([u,v])=>{
-   const led=glow(),halo=glow(spot),wave=glow(),group=new THREE.Group(),waveMesh=new THREE.Mesh(ringGeo,wave);
-   group.position.set((u-.5)*GLASS.w,(.5-v)*GLASS.h,LIFT+.0002);group.add(new THREE.Mesh(haloGeo,halo),new THREE.Mesh(ringGeo,led),waveMesh);panel.add(group);
+   const led=glow(faceTex),iconGeo=keep(new THREE.PlaneGeometry(ICON*2,ICON*2)),uv=iconGeo.attributes.uv,du=ICON/GLASS.w,dv=ICON/GLASS.h;
+   for(let i=0;i<uv.count;i++)uv.setXY(i,u+(uv.getX(i)*2-1)*du,1-v+(uv.getY(i)*2-1)*dv);
+   const halo=glow(spot),wave=glow(),group=new THREE.Group(),waveMesh=new THREE.Mesh(ringGeo,wave);
+   group.position.set((u-.5)*GLASS.w,(.5-v)*GLASS.h,LIFT+.0002);group.add(new THREE.Mesh(haloGeo,halo),new THREE.Mesh(iconGeo,led),waveMesh);panel.add(group);
    return {led,halo,wave,waveMesh,level:0,age:Infinity};
   });
 

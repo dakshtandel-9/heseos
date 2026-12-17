@@ -13,8 +13,9 @@ const PanelScene=dynamic(()=>import('./PanelScene'),{ssr:false});
 type Finish={id:string;label:string;swatch?:string};
 type Box={x:number;y:number;w:number;h:number};
 const PANEL_RATIO=146/86;
-// The product photo stands in for the 3D panel while it loads and where WebGL is missing: its aspect, the share of its width
-// the panel fills, and its four rings (% of the image), measured on public/media/products/touch-4m.webp.
+// The product photo stands in for the 3D panel only where WebGL is missing or fails. It is never shown while the model loads:
+// its matte finish and angle differ, so swapping it for the model reads as a flash of an older design. Its aspect, the share of its width
+// the panel fills, and its four touch icons (% of the image), measured on public/media/products/touch-4m-icons.webp.
 const PHOTO={ratio:1600/1133,fill:.91,rings:[[39.97,36.28],[61.5,39.32],[38.52,53.72],[60.03,57.39]]};
 const MODES=[{id:'rotate',label:'Rotate',short:'Rotate',Icon:Rotate3d},{id:'touch',label:'Touch demo',short:'Touch',Icon:Pointer},{id:'finish',label:'Finishes',short:'Finish',Icon:Palette}] as const;
 
@@ -48,7 +49,7 @@ export default function PanelStudio({data,finishes}:{data:typeof FEATURED;finish
   const el=stage.current,bar=dock.current;if(!el||!bar)return;
   const measure=()=>setSize({W:el.clientWidth,H:el.clientHeight,dock:bar.offsetHeight+28});
   const resize=new ResizeObserver(measure);resize.observe(el);resize.observe(bar);
-  const soon=new IntersectionObserver(([e])=>{if(e.isIntersecting){setNear(true);soon.disconnect();}},{rootMargin:'900px 0px'});soon.observe(el);
+  const soon=new IntersectionObserver(([e])=>{if(e.isIntersecting){setNear(true);soon.disconnect();}},{rootMargin:'1800px 0px'});soon.observe(el);
   const seen=new IntersectionObserver(([e])=>{if(e.isIntersecting){setRevealed(true);seen.disconnect();}},{threshold:.3});seen.observe(el);
   return()=>{resize.disconnect();soon.disconnect();seen.disconnect();};
  },[]);
@@ -60,7 +61,7 @@ export default function PanelStudio({data,finishes}:{data:typeof FEATURED;finish
   setTimeout(()=>firstLight.current?.focus({preventScroll:true}),reduced?0:500);
  };
  const finishName=finishes.find(f=>f.id===finish)?.label??'';
- const label=mode==='touch'?{title:'Touch demo',line:'Tap a ring on the panel to switch a light.'}
+ const label=mode==='touch'?{title:'Touch demo',line:'Tap an icon on the panel to switch a light.'}
   :mode==='finish'?{title:'Frame finish',line:`${finishName} · Edge and Bezel series`}:{title:data.name,line:`${data.model}${finishName?` · ${finishName} frame`:''}`};
  const [wx,wt,wb]=demo.windows;
  return <section className="ps" aria-labelledby="featured-title">
@@ -84,12 +85,12 @@ export default function PanelStudio({data,finishes}:{data:typeof FEATURED;finish
      <span className="ps-room-tag">Living room · illustrative</span>
     </div>
     {live3d&&near&&<div className={'ps-3d'+(ready?' is-ready':'')}><PanelScene face={data.face} target={at?.panel??{cx:0,cy:0,pw:1,yaw:0,pitch:0}} mode={mode} lights={lights} finish={finish} revealed={revealed} reduced={reduced}
-     hint={mode==='touch'&&!touched} resetKey={resetKey} label={`${data.name}, ${data.model}, ${finishName} frame. ${mode==='touch'?'Tap a ring to switch a light.':'Drag or use the arrow keys to turn it.'}`}
+     hint={mode==='touch'&&!touched} resetKey={resetKey} label={`${data.name}, ${data.model}, ${finishName} frame. ${mode==='touch'?'Tap an icon to switch a light.':'Drag or use the arrow keys to turn it.'}`}
      onToggle={toggle} onReady={()=>setReady(true)} onFail={()=>setFailed(true)}/></div>}
-    <div className={'ps-poster'+(live3d&&ready?' is-hidden':'')} style={poster?px(poster):undefined}>
+    {!live3d&&<div className="ps-poster" style={poster?px(poster):undefined}>
      <img src={data.image} alt="Heseos 4 module touch panel in black glass with a champagne frame" loading="lazy"/>
-     {!live3d&&mode==='touch'&&PHOTO.rings.map(([x,y],i)=><button key={i} type="button" tabIndex={-1} aria-hidden="true" className={'ps-ring'+(lights[i]?' is-lit':'')} style={{left:`${x}%`,top:`${y}%`}} onClick={()=>toggle(i)}/>)}
-    </div>
+     {mode==='touch'&&PHOTO.rings.map(([x,y],i)=><button key={i} type="button" tabIndex={-1} aria-hidden="true" className={'ps-ring'+(lights[i]?' is-lit':'')} style={{left:`${x}%`,top:`${y}%`}} onClick={()=>toggle(i)}/>)}
+    </div>}
     <p className="ps-label"><b>{label.title}</b><span>{label.line}</span></p>
 
     <div ref={dock} className="ps-dock">

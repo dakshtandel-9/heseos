@@ -25,6 +25,7 @@ export const LEGAL:NavLink[]=[
  {label:'Privacy Policy',href:'/privacy-policies'},
  {label:'Terms & Conditions',href:'/terms-condition'},
  {label:'Refund Policy',href:'/return-refund-cancellation-policies'},
+ {label:'Service Policy',href:'/service-policy'},
 ];
 
 export const NAV:NavItem[]=[

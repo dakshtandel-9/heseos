@@ -145,7 +145,7 @@ export default function AppPage() {
      title={<span id="wa-partner-title">Bring a home. <em>Earn on every sale.</em></span>}
      lead="Know someone building or doing up a home? Punch them in as a lead in under a minute. Heseos takes it from there — the call, the plan, the demo — and you earn a slab-based commission when the sale converts."/>
     <div className="wa-photos" data-reveal>
-     <figure className="wa-photo-main"><img src="/media/app/partner-studio-4m.webp" width={1600} height={1063} loading="lazy" alt="A designer shows a phone to a homeowner couple over floor plans, material swatches and a glass touch panel sample"/>
+     <figure className="wa-photo-main"><img src="/media/app/partner-studio-premium.webp" width={1600} height={1063} loading="lazy" alt="A designer shows a phone to a homeowner couple over floor plans, material swatches and a square Heseos touch switch sample"/>
       <div className="wa-float wa-float-lead" aria-hidden="true"><span className="wa-float-ico"><CheckCheck size={16}/></span><span><small>Lead L2048 3177</small><strong>Converted · ₹3,40,000 sale</strong></span><b>+₹51,000</b></div>
      </figure>
      <figure className="wa-photo-side"><img src="/media/app/partner-site.webp" width={1600} height={1063} loading="lazy" alt="An architect points homeowners to a glass touch panel mounted at a villa site"/><figcaption>Architects bring Heseos into the plan at the site visit.</figcaption></figure>
@@ -167,10 +167,10 @@ export default function AppPage() {
      title={<span id="wa-installer-title">Jobs come to you. <em>Install, earn, repeat.</em></span>}
      lead="Think of a delivery-partner app, built for smart homes. Set your coverage area and installation jobs near you show up as Heseos schedules them. Claim one first, install it, hand it over — and earn a fee for every job."/>
     <div className="wa-photos wa-photos-rev" data-reveal>
-     <figure className="wa-photo-main"><img src="/media/app/installer-site-v3.webp" width={1600} height={1063} loading="lazy" alt="An installer kneels to fit a Heseos touch panel onto the wall of a finished home"/>
+     <figure className="wa-photo-main"><img src="/media/app/installer-site-icons.webp" width={1600} height={1063} loading="lazy" alt="An installer kneels to fit a Heseos touch panel onto the wall of a finished home"/>
       <div className="wa-float wa-float-job" aria-hidden="true"><span className="wa-float-ico"><Box size={16}/></span><span><small>New job · 4.2 km</small><strong>3 BHK · Baner · ₹2,400</strong></span><b>Claim</b></div>
      </figure>
-     <figure className="wa-photo-side"><img src="/media/app/installer-hands-v3.webp" width={1600} height={1600} loading="lazy" alt="An installer’s hands fitting a Heseos 6-module touch panel onto a wall"/><figcaption>Every device has a training video, so you arrive ready.</figcaption></figure>
+     <figure className="wa-photo-side"><img src="/media/app/installer-hands-premium.webp" width={1600} height={1600} loading="lazy" alt="An installer’s hands fitting a white leather Heseos touch switch onto a wall"/><figcaption>Every device has a training video, so you arrive ready.</figcaption></figure>
     </div>
     <ul className="wa-pillars" data-reveal>
      <li><MapPin size={20} aria-hidden="true"/><strong>Jobs near you</strong><span>Only in the coverage area you set</span></li>

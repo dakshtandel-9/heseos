@@ -74,7 +74,7 @@
       "shortName": "Switches & Control",
       "tagline": "Every switch, reimagined.",
       "description": "Touch panels, retrofit modules, modular switches, premium glass switches and screen control panels. Control lights, fans and appliances by touch, from the HESEOS app or with your voice.",
-      "image": "/media/browse/category/smart-switches-panels.webp"
+      "image": "/media/browse/category/smart-switches-panels-icons.webp"
     },
     {
       "slug": "home-automation",
@@ -116,7 +116,7 @@
       "name": "Touch Panels",
       "tagline": "The whole switchboard, in glass.",
       "description": "HESEOS Touch Panels replace the entire traditional switchboard with a sleek, modern touch interface. Five series, each in 2, 4, 6, 8 and 12 module sizes.",
-      "image": "/media/browse/touch-panels-4m.webp",
+      "image": "/media/browse/touch-panels-icons.webp",
       "brochurePages": [
         8,
         9,
@@ -908,15 +908,15 @@
       "code": "TEA",
       "tagline": "Glass, framed in metal.",
       "summary": "The Edge Panel Series frames black glass with a metal edge in five finishes, from Rose Gold to Chrome.",
-      "image": "/media/products/studio/edge-panel-series.webp",
+      "image": "/media/products/studio/edge-panel-series-icons.webp",
       "gallery": [
-        "/media/catalog/edge-panel-angle.webp",
-        "/media/catalog/edge-panel-detail.webp",
-        "/media/catalog/edge-panel-touch.webp",
-        "/media/catalog/edge-panel-living-room.webp",
-        "/media/catalog/edge-panel-bedroom.webp",
-        "/media/catalog/edge-panel-finishes.webp",
-        "/media/catalog/edge-panel-sizes.webp"
+        "/media/catalog/edge-panel-angle-icons.webp",
+        "/media/catalog/edge-panel-detail-icons.webp",
+        "/media/catalog/edge-panel-touch-icons.webp",
+        "/media/catalog/edge-panel-living-room-icons.webp",
+        "/media/catalog/edge-panel-bedroom-icons.webp",
+        "/media/catalog/edge-panel-finishes-icons.webp",
+        "/media/catalog/edge-panel-sizes-icons.webp"
       ],
       "badges": [
         "5 finishes"

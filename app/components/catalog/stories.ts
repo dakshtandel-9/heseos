@@ -27,13 +27,13 @@ export const STORIES:Record<string,CategoryStoryContent>={
   journey:{finishesFrom:'edge-panel-series'},
   statement:'Every light, fan, curtain and scene. One beautiful sheet of glass.',
   lineup:{title:'Which switch is right for you?',kind:'range',items:[
-   {slug:'touch-panels',image:'edge-panel-series',kicker:'Replace the switchboard',facts:[{icon:Ruler,text:'2 to 12 modules'},{icon:Palette,text:'Black glass, five metal-edge finishes'},{icon:Wrench,text:'Replaces the switchboard plate and switches'},{icon:Smartphone,text:'Touch, HESEOS app and voice assistants'}]},
+   {slug:'touch-panels',image:'edge-panel-series-icons',kicker:'Replace the switchboard',facts:[{icon:Ruler,text:'2 to 12 modules'},{icon:Palette,text:'Black glass, five metal-edge finishes'},{icon:Wrench,text:'Replaces the switchboard plate and switches'},{icon:Smartphone,text:'Touch, HESEOS app and voice assistants'}]},
    {slug:'retrofit-modules',image:'smart-retrofit-module',kicker:'Keep your switches',facts:[{icon:Ruler,text:'1 to 6 modules'},{icon:Palette,text:'Hidden behind your switchboard'},{icon:Wrench,text:'Fits inside the existing switchboard'},{icon:Smartphone,text:'HESEOS app and voice assistants'}]},
    {slug:'modular-switches',image:'smart-modular-switch',kicker:'Keep your plates',facts:[{icon:Ruler,text:'5 switch types, fan and dimmer included'},{icon:Palette,text:'Glass switch modules'},{icon:Wrench,text:'Replaces switch modules; plates stay'},{icon:Smartphone,text:'Touch, HESEOS app and voice assistants'}]},
    {slug:'premium-glass-touch-switches',image:'premium-leather-touch-switches',kicker:'Designer collection',facts:[{icon:Ruler,text:'1 to 4 switches'},{icon:Palette,text:'Brushed, textured, leather or glass'},{icon:Wrench,text:'Confirmed with your quote'},{icon:Smartphone,text:'Touch, HESEOS app and voice assistants'}]},
    {slug:'screen-control-panels',image:'smart-screen-control-panel',kicker:'One screen for the home',facts:[{icon:Ruler,text:'4, 6 or 8 inch'},{icon:Palette,text:'Touchscreen with a control knob'},{icon:Wrench,text:'Mounts on the wall, connects over Wi-Fi'},{icon:Smartphone,text:'Touch, knob and voice'}]},
   ]},
-  control:{eyebrow:'Touch, tap or talk',title:'However you reach for it.',image:'/media/browse/category/smart-switches-panels/touch-4m.webp',alt:'A fingertip on a glowing key of a black glass touch panel',tiles:[
+  control:{eyebrow:'Touch, tap or talk',title:'However you reach for it.',image:'/media/browse/category/smart-switches-panels/touch-premium.webp',alt:'A fingertip on a square black glass Heseos touch switch with a glowing white line',tiles:[
    {icon:Hand,title:'Touch.',body:'Glass that answers the lightest fingertip, with a soft glow to confirm.'},
    {icon:Smartphone,title:'Tap.',body:'The same switches, scenes and schedules in the Heseos app, at home or away.'},
    {icon:Mic,title:'Talk.',body:'Works with Google Home, Amazon Alexa and Apple Siri.'},

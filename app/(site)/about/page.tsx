@@ -84,7 +84,7 @@ export default function AboutPage() {
           <p className="about-made-in-india">Made in India. Proudly serving the world.</p>
         </div>
         <figure className="about-frame about-intro-photo has-caption" data-reveal>
-          <Image src="/media/about/intro-4m.webp" alt="Illustrative image: a hand touching a Heseos 4-module touch panel, a horizontal black glass touch switch with a rose-gold frame, on a sunlit plaster wall" fill sizes="(max-width: 700px) 100vw, 55vw" />
+          <Image src="/media/about/intro-premium.webp" alt="Illustrative image: a hand touching a Heseos Premium Brushed Touch Switch, a square champagne-gold switch with four keys, on a sunlit plaster wall" fill sizes="(max-width: 700px) 100vw, 55vw" />
           <figcaption>Designed for the spaces we live in · Illustrative</figcaption>
         </figure>
       </div>
@@ -133,7 +133,7 @@ export default function AboutPage() {
     <section className="about-retrofit about-light" aria-labelledby="about-retrofit-title">
       <div className="about-wrap about-retrofit-grid">
         <figure className="about-frame about-retrofit-photo has-caption" data-reveal>
-          <Image src="/media/about/retrofit-range.webp" alt="Illustrative image: the Heseos range on oak shelves, including touch panels, switches, retrofit module, smart plug, door locks, video door phone, doorbell, sensors, downlights, tube light and ceiling fan" fill sizes="(max-width: 700px) 100vw, 50vw" />
+          <Image src="/media/about/retrofit-range-icons.webp" alt="Illustrative image: the Heseos range on oak shelves, including touch panels, switches, retrofit module, smart plug, door locks, video door phone, doorbell, sensors, downlights, tube light and ceiling fan" fill sizes="(max-width: 700px) 100vw, 50vw" />
           <figcaption>The Heseos range · Illustrative</figcaption>
         </figure>
         <div data-reveal>
@@ -169,7 +169,7 @@ export default function AboutPage() {
 
     <section className="about-craft" aria-labelledby="about-craft-title">
       <div className="about-craft-image" aria-hidden="true" />
-      <Image className="about-craft-panel" src="/media/about/craft-panel-v2.webp" alt="" width={1600} height={1085} sizes="(max-width: 700px) 84vw, 46vw" />
+      <Image className="about-craft-panel" src="/media/about/craft-panel-icons.webp" alt="" width={1600} height={1085} sizes="(max-width: 700px) 84vw, 46vw" />
       <div className="about-craft-wash" aria-hidden="true" />
       <div className="about-wrap about-craft-content" data-reveal>
         <p className="about-eyebrow">Made for everyday life</p>

@@ -15,16 +15,23 @@ function tracked(){
 }
 function mesh(group:THREE.Object3D,geometry:THREE.BufferGeometry,material:THREE.Material,x=0,y=0,z=0){const m=new THREE.Mesh(geometry,material);m.position.set(x,y,z);group.add(m);return m;}
 
-// 4M landscape panel: black glass, champagne bezel, four touch rings that glow with the lights.
+// The four touch icons of the 4M panel, cut from its face drawing: centres on it (0-1 from the top left) and half-size (of its width).
+const PANEL_FACE='/media/products/touch-4m-face-icons.webp',FACE_RATIO=3200/1860,FACE_HALF=.0364,FACE_ICONS=[[.3991,.3726],[.6594,.3866],[.3978,.6032],[.6572,.6194]];
+function iconKeys(t:ReturnType<typeof tracked>,size:number){
+ const map=t.keep(new THREE.TextureLoader().load(PANEL_FACE));map.colorSpace=THREE.SRGBColorSpace;map.anisotropy=8;
+ const material=t.keep(new THREE.MeshBasicMaterial({color:IDLE,map,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,toneMapped:false}));
+ const keys=FACE_ICONS.map(([u,v])=>{const g=t.keep(new THREE.PlaneGeometry(size,size)),uv=g.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,u+(uv.getX(i)*2-1)*FACE_HALF,1-v+(uv.getY(i)*2-1)*FACE_HALF*FACE_RATIO);return g;});
+ return {material,keys};
+}
+// 4M landscape panel: black glass, champagne bezel, four touch icons that glow with the lights.
 export function touchPanel():Model{
  const t=tracked(),group=new THREE.Group();
  const bezel=t.keep(new THREE.MeshStandardMaterial({color:'#c9a27a',metalness:.85,roughness:.28}));
  const glass=t.keep(new THREE.MeshStandardMaterial({color:'#040404',metalness:.3,roughness:.06}));
- const ring=t.keep(new THREE.MeshBasicMaterial({color:IDLE,toneMapped:false}));
+ const {material:ring,keys}=iconKeys(t,.0185);
  mesh(group,t.keep(new RoundedBoxGeometry(.146,.086,.012,3,.004)),bezel,0,0,.006);
  mesh(group,t.keep(new RoundedBoxGeometry(.14,.08,.004,2,.0015)),glass,0,0,.0125);
- const torus=t.keep(new THREE.TorusGeometry(.0062,.0007,8,40));
- for(const [x,y] of [[-.022,.016],[-.024,-.016],[.022,.014],[.02,-.017]])mesh(group,torus,ring,x,y,.0148);
+ [[-.022,.016],[.022,.014],[-.024,-.016],[.02,-.017]].forEach(([x,y],i)=>mesh(group,keys[i],ring,x,y,.0148));
  const color=new THREE.Color();
  return {group,update:(on,level)=>{ring.color.copy(color.copy(IDLE).lerp(AMBER,on?.35+.65*level:0));},dispose:t.dispose};
 }
@@ -148,11 +155,11 @@ export function apartmentProduct(spec:InstalledProduct):InstalledModel{
    act=s=>{display.redraw(s.on?'Welcome home':'Lights off',`${s.level}% · ${s.reading} W`);setIndicator(s.on);};
   }else{
    const count=spec.kind==='modular'?4:spec.id==='touch-panel-series'||spec.id==='edge-panel-series'?4:spec.id==='bezel-panel-series'?4:2;
-   const ring=t.keep(new THREE.MeshBasicMaterial({color:'#76899b',toneMapped:false})),torus=t.keep(new THREE.TorusGeometry(.009,.0014,8,24));
+   const icons=spec.id==='edge-panel-series'?iconKeys(t,.03):null,ring=icons?.material??t.keep(new THREE.MeshBasicMaterial({color:'#76899b',toneMapped:false})),torus=t.keep(new THREE.TorusGeometry(.009,.0014,8,24));
    for(let i=0;i<count;i++){
     const cols=count>2?2:1,rows=Math.ceil(count/cols),x=(i%cols-(cols-1)/2)*.045,y=((rows-1)/2-Math.floor(i/cols))*.046;
     mesh(group,t.keep(new CircleGeometry(.016,24)),dark,x,y,.027);
-    mesh(group,torus,ring,x,y,.029);
+    mesh(group,icons?.keys[i]??torus,ring,x,y,.029);
    }
    act=s=>{ring.color.set(productGlow(s.kelvin).getHex());ring.color.lerp(new THREE.Color('#35424e'),s.on?0:.86);};
   }

@@ -10,7 +10,7 @@ export type Product={
 export const PRODUCTS:Product[]=[
  {slug:'touch-panel',name:'Touch Panel',eyebrow:'Touch control',tagline:'One touch. Every light.',
   summary:'Heseos touch switches automate the appliances on a switchboard from a glass panel, your phone or your voice, including appliances with an IR remote.',
-  image:'/media/products/touch-4m.webp',source:'https://www.heseos.com/product-info/4m-touch',price:null,mrp:null,
+  image:'/media/products/touch-4m-icons.webp',source:'https://www.heseos.com/product-info/4m-touch',price:null,mrp:null,
   features:[
    {title:'Touch and voice',body:'Control appliances with a touch on the glass or with a voice command.'},
    {title:'Your home in your pocket',body:'Connects over your home Wi‑Fi, so you can switch off a forgotten AC even when you are not home.'},
@@ -72,7 +72,7 @@ export function parsePackageId(id:string){
 }
 
 // No retrofit module photo is available yet; the UI shows a labelled placeholder.
-export const PACKAGE_IMAGE:Record<PackageType,string|null>={retrofit:null,'touch-switch':'/media/products/touch-4m.webp','touch-panel':'/media/products/touch-6m.webp'};
+export const PACKAGE_IMAGE:Record<PackageType,string|null>={retrofit:null,'touch-switch':'/media/products/touch-4m-icons.webp','touch-panel':'/media/products/touch-6m-icons.webp'};
 
 export type BagLine={id:string;qty:number};
 export type BagEntry={id:string;qty:number;name:string;detail:string;price:number;mrp:number;image:string|null;href:string};
