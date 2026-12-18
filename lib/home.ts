@@ -1,8 +1,8 @@
 // Homepage content. Figures, partners and clients come from the HESEOS 2026–27 brochure (pages 2–5, 67–68); package prices come from lib/catalog.ts.
 // Images in /media/home/gen are AI-generated mood photography (Higgsfield, GPT Image 2.5); product photos are real.
 export const HERO={
- title:'Use less energy.',accent:'Live beautifully.',
- body:'Intelligent controls help your home use only the energy it needs, day and night, so you can keep electricity costs in check.',
+ title:'The future of',accent:'smart homes.',
+ body:'Lights, curtains, locks and climate work together, day and night, for a home that’s more comfortable, more secure and easier on energy.',
  dayImage:'/media/home/hero-day.webp',nightImage:'/media/home/hero-night.webp',
 };
 

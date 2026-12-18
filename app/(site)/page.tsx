@@ -35,10 +35,10 @@ export default function Home(){
  return <div className="hp">
   <Reveal/>
   <HeroScene dayImage={HERO.dayImage} nightImage={HERO.nightImage}>
-   <span className="hx-pill"><span/>Smarter energy for everyday living</span>
+   <span className="hx-pill"><span/>Smart living, made simple</span>
    <h1 id="hero-title">{HERO.title}{' '}<em>{HERO.accent}</em></h1>
    <p>{HERO.body}</p>
-   <div className="ha"><SiteLink className="btn hb" href="/experience">Explore energy savings <ArrowRight size={16}/></SiteLink></div>
+   <div className="ha"><SiteLink className="btn hb" href="/experience">Experience the future <ArrowRight size={16}/></SiteLink></div>
   </HeroScene>
   <NumberStack {...NUMBERS} stats={CATALOG_META.stats} cta={{href:'/products',label:'Explore all products'}}/>
 
