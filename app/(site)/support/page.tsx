@@ -87,6 +87,24 @@ export default function SupportPage() {
     </div>
    </section>
 
+   <section className="sp-ticket" id="contact" aria-labelledby="sp-ticket-title">
+    <div className="sp-wrap sp-ticket-grid">
+     <div data-reveal>
+      <p className="sp-eyebrow">Raise a support ticket</p>
+      <h2 id="sp-ticket-title">The fastest way to<br />get help is the app.</h2>
+      <ul className="sp-ticket-why">{ticketWhy.map(w => <li key={w.title}><w.icon size={20} strokeWidth={1.6} aria-hidden="true" /><span><strong>{w.title}</strong>{w.body}</span></li>)}</ul>
+     </div>
+     <div className="sp-ticket-card" data-reveal>
+      <h3>How to raise a ticket</h3>
+      <ol className="sp-steps">{ticketSteps.map((t, i) => <li key={t}><span>0{i + 1}</span><div><p>{t}</p></div></li>)}</ol>
+      <div className="sp-stores">
+       <a href={APPS.appStore} target="_blank" rel="noopener noreferrer" aria-label="Download Heseos on the App Store (opens in a new tab)"><img src="/media/app/app-store.svg" width={120} height={40} alt="Download on the App Store" /></a>
+       <a href={APPS.googlePlay} target="_blank" rel="noopener noreferrer" aria-label="Get Heseos on Google Play (opens in a new tab)"><img src="/media/app/google-play.png" width={646} height={250} alt="Get it on Google Play" /></a>
+      </div>
+     </div>
+    </div>
+   </section>
+
    <section className="sp-answers" id="answers" aria-labelledby="sp-answers-title">
     <div className="sp-wrap">
      <div className="sp-answers-head">
@@ -100,7 +118,7 @@ export default function SupportPage() {
    <section className="sp-setup" aria-labelledby="sp-setup-title">
     <div className="sp-wrap sp-setup-grid">
      <figure className="sp-setup-photo" data-reveal>
-      <Image src="/media/support/install-panel-premium.webp" alt="Illustrative image: a technician's hands fitting a square black glass Heseos touch switch onto a wall switch box" fill sizes="(max-width: 800px) 100vw, 48vw" />
+      <Image src="/media/support/install-panel-icons.webp" alt="Illustrative image: a technician's hands fitting a horizontal black glass Heseos touch panel with light, fan, AC, lamp, blinds and power icons onto a wall switch box" fill sizes="(max-width: 800px) 100vw, 48vw" />
       <figcaption>Fitted and connected by our team · Illustrative</figcaption>
      </figure>
      <div className="sp-setup-copy" data-reveal>
@@ -162,23 +180,6 @@ export default function SupportPage() {
     <span className="sp-caption">Illustrative imagery</span>
    </section>
 
-   <section className="sp-ticket" id="contact" aria-labelledby="sp-ticket-title">
-    <div className="sp-wrap sp-ticket-grid">
-     <div data-reveal>
-      <p className="sp-eyebrow">Raise a support ticket</p>
-      <h2 id="sp-ticket-title">The fastest way to<br />get help is the app.</h2>
-      <ul className="sp-ticket-why">{ticketWhy.map(w => <li key={w.title}><w.icon size={20} strokeWidth={1.6} aria-hidden="true" /><span><strong>{w.title}</strong>{w.body}</span></li>)}</ul>
-     </div>
-     <div className="sp-ticket-card" data-reveal>
-      <h3>How to raise a ticket</h3>
-      <ol className="sp-steps">{ticketSteps.map((t, i) => <li key={t}><span>0{i + 1}</span><div><p>{t}</p></div></li>)}</ol>
-      <div className="sp-stores">
-       <a href={APPS.appStore} target="_blank" rel="noopener noreferrer" aria-label="Download Heseos on the App Store (opens in a new tab)"><img src="/media/app/app-store.svg" width={120} height={40} alt="Download on the App Store" /></a>
-       <a href={APPS.googlePlay} target="_blank" rel="noopener noreferrer" aria-label="Get Heseos on Google Play (opens in a new tab)"><img src="/media/app/google-play.png" width={646} height={250} alt="Get it on Google Play" /></a>
-      </div>
-     </div>
-    </div>
-   </section>
   </HelpCenter>
  </div>;
 }

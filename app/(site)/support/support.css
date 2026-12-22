@@ -66,10 +66,6 @@
 .sp-topic-card small{display:inline-flex;align-items:center;gap:6px;margin-top:auto;padding-top:10px;color:#b4421c;font-size:12px;font-weight:600}
 .sp-topic-card small svg{transition:transform .2s}
 .sp-topic-card:hover small svg{transform:translateX(3px)}
-/* The seventh card closes the grid as a dark tile. */
-.sp-topic-card:last-child{grid-column:span 2;background:#151515;border-color:#151515;color:#f5f3ef}
-.sp-topic-card:last-child>span{color:#e1dfd9b3}
-.sp-topic-card:last-child>svg,.sp-topic-card:last-child small{color:#ff8a4d}
 
 /* Answer browser */
 .sp-answers{padding:72px 0 96px;scroll-margin-top:12px}
@@ -185,7 +181,6 @@
  .sp-channel:nth-child(3){border-left:0}
  .sp-channel:nth-child(n+3){border-top:1px solid #ffffff1f}
  .sp-topic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .sp-topic-card:last-child{grid-column:1/-1;min-height:150px}
  .sp-browser{grid-template-columns:1fr;gap:24px}
  /* Topics become a scrolling row of pills above the answers. */
  .sp-topics{position:static;margin-inline:-24px;overflow-x:auto;scrollbar-width:none}
@@ -220,7 +215,6 @@
  .sp-topic-card>svg{margin-bottom:6px}
  .sp-topic-card>span{display:none}
  .sp-topic-card strong{font-size:15px}
- .sp-topic-card:last-child{min-height:0}
  .sp-answers{padding:56px 0 72px}
  .sp-answers-head{flex-direction:column;align-items:stretch;gap:18px}
  .sp-answers-head .sp-search{width:100%}

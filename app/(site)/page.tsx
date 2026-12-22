@@ -22,7 +22,10 @@ import { HOME_DESCRIPTION, HOME_TITLE, pageMetadata } from '../../lib/seo';
 export const metadata: Metadata = pageMetadata({title:HOME_TITLE,absoluteTitle:true,description:HOME_DESCRIPTION,path:'/',ogDescription:'We are a team of best seasoned players in the IOT industry with Direct and Indirect experience ranging from 7 years to 45 years in the specific Smart Electrical Field.'});
 
 const popular=POPULAR.map(family).filter((p):p is Product=>!!p).map(p=>({slug:p.slug,href:familyHref(p),name:p.name,tagline:p.tagline,image:p.image,range:trail(p).subcategory.name}));
-const explorer=CATEGORIES.map(c=>({slug:c.slug,name:c.shortName,href:directoryHrefFor(familiesInCategory(c.slug).map(p=>p.slug),'category'),ranges:subcategoriesOf(c.slug).map(s=>({slug:s.slug,name:s.name,tagline:s.tagline,image:s.image,href:directoryHrefFor(familiesOf(s.slug).map(p=>p.slug),'subcategory'),families:familiesOf(s.slug).length}))}));
+// Product-explorer tiles: images framed for each tile's shape (product high and inside the frame, caption area calm), see public/media/home/tiles.
+const TILE_IMAGES=new Set(['touch-panels','retrofit-modules','modular-switches','premium-glass-switches','screen-control-panels','smart-plugs','led-tubelights','security-sensors','bldc-fans']);
+const tileImage=(s:{slug:string;image:string})=>TILE_IMAGES.has(s.slug)?`/media/home/tiles/${s.slug}.webp`:s.image;
+const explorer=CATEGORIES.map(c=>({slug:c.slug,name:c.shortName,href:directoryHrefFor(familiesInCategory(c.slug).map(p=>p.slug),'category'),ranges:subcategoriesOf(c.slug).map(s=>({slug:s.slug,name:s.name,tagline:s.tagline,image:tileImage(s),href:directoryHrefFor(familiesOf(s.slug).map(p=>p.slug),'subcategory'),families:familiesOf(s.slug).length}))}));
 // Frame finishes as the catalogue lists them for the Edge and Bezel series.
 const finishes=family('edge-panel-series')?.options.find(o=>o.key==='finish')?.values??[];
 const half=Math.ceil(CLIENTS.length/2),clientRows=[CLIENTS.slice(0,half),CLIENTS.slice(half)];

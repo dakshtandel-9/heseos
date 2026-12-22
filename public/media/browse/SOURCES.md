@@ -35,3 +35,4 @@ category page and its range pages (`CATEGORY_BANNERS` in `lib/directory-media.ts
 - `category/smart-switches-panels/touch-premium.webp`: edit of `category/smart-switches-panels/touch-4m.webp`, reference `products/studio/glass-touch-switches.webp`.
 
 2026-12-17: `category/smart-switches-panels-icons.webp`, `touch-panels-icons.webp` are the earlier images with the touch rings replaced by icons from the client's panel icon chart (composited locally, no AI).
+- screen-control-panels-v3.webp — 2026-12-22, replaces v2 with the real square HESEOS panel (06:30 screen, Leave/Home mode tiles, no knob), GPT Image 2.6 (Higgsfield, high, 2K, 16:9) from the owner's screen reference and screen-control-panel-4in-2.webp

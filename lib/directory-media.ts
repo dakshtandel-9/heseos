@@ -14,7 +14,7 @@ export const SUBCATEGORY_HEROES:Record<string,{image:string;alt:string}>={
  'ir-blasters':{image:'/media/browse/ir-blasters.webp',alt:'A small IR blaster on a media console below a TV and an air conditioner'},
  'energy-meters':{image:'/media/browse/energy-meters.webp',alt:'The HESEOS three-phase energy meter with its current sensors on a stone ledge'},
  'curtain-automation':{image:'/media/browse/curtain-automation.webp',alt:'Motorised curtains opening onto morning light in a bedroom'},
- 'screen-control-panels':{image:'/media/browse/screen-control-panels-v2.webp',alt:'A HESEOS screen control panel with a rotary knob on a wall beside a doorway in a living room'},
+ 'screen-control-panels':{image:'/media/browse/screen-control-panels-v3.webp',alt:'A square HESEOS screen control panel showing the time and Leave and Home mode buttons, on a plaster wall beside a doorway'},
 };
 
 // Wide hero images for the directory's category pages, keyed by category slug (same source and caveats as above).
