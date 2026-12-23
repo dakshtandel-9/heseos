@@ -14,8 +14,8 @@ const DEMO_DELAY = 5_000, CALL_DELAY = 45_000, REST = 7 * 24 * 60 * 60 * 1000, K
 const QUIET = ['/demo', '/experience', '/simulation', '/privacy-policies', '/terms-condition', '/return-refund-cancellation-policies', '/service-policy'];
 
 const COPY = {
- demo: { type: 'demo', image: '/media/demo/hero-premium.webp', eyebrow: 'Free home demo', title: 'See your home respond to you.', body: 'Try Heseos panels and scenes with our team, then get a setup planned for your space.', button: 'Get a free demo', choice: 'City', options: ['Bangalore', 'Delhi / Delhi NCR', 'Kolkata', 'Mumbai', 'Pune', 'Other'], thanks: 'We’ll call you to fix a time for your demo.' },
- call: { type: 'callback', image: '/media/demo/step-call.webp', eyebrow: 'Free expert call', title: 'Questions? We’ll call you.', body: 'Talk through your rooms, wiring and budget with a Heseos expert. No cost, no obligation.', button: 'Get a free call', choice: 'Best time to call', options: ['Any time', 'Morning', 'Afternoon', 'Evening'], thanks: 'A Heseos expert will call you on the number you gave us.' },
+ demo: { type: 'demo', image: '/media/demo/hero-premium.webp', eyebrow: 'Free home demo', title: ['See your home', 'respond to you.'], body: 'Try Heseos panels and scenes with our team, then get a setup planned for your space.', button: 'Get a free demo', choice: 'City', options: ['Bangalore', 'Delhi / Delhi NCR', 'Kolkata', 'Mumbai', 'Pune', 'Other'], thanks: 'We’ll call you to fix a time for your demo.' },
+ call: { type: 'callback', image: '/media/demo/step-call.webp', eyebrow: 'Free expert call', title: ['Questions?', 'We’ll call you.'], body: 'Talk through your rooms, wiring and budget with a Heseos expert. No cost, no obligation.', button: 'Get a free call', choice: 'Best time to call', options: ['Any time', 'Morning', 'Afternoon', 'Evening'], thanks: 'A Heseos expert will call you on the number you gave us.' },
 } as const;
 
 const read = (): Seen => { try { return JSON.parse(localStorage.getItem(KEY) || '{}') as Seen; } catch { return {}; } };
@@ -97,7 +97,7 @@ function Popup({ kind, onClose }: { kind: Kind; onClose: () => void }) {
    <div className="lp-body">
     {sent ? <div className="lp-thanks" role="status"><i aria-hidden="true"><Check size={26}/></i><h2 id="lp-title">Thank you. We’ve got it.</h2><p>{copy.thanks}</p><button type="button" className="btn" onClick={() => dialog.current?.close()}>Keep browsing</button></div> : <>
      <span className="lp-eyebrow">{copy.eyebrow}</span>
-     <h2 id="lp-title">{copy.title}</h2>
+     <h2 id="lp-title">{copy.title[0]} <span>{copy.title[1]}</span></h2>
      <p>{copy.body}</p>
      <form onSubmit={submit}>
       <label className="lp-honey" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off"/></label>
