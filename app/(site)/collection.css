@@ -122,15 +122,15 @@
  .pc-section{padding:52px 20px}
  .pc-intro h2{font-size:36px}
  .pc-range--feature,.pc-section--single .pc-range--wide{height:245px}
- .pc-range--feature .pc-range-copy,.pc-range--wide .pc-range-copy{width:58%;padding:16px}
+ .pc-range--feature .pc-range-copy,.pc-range--wide .pc-range-copy{top:auto;left:0;width:100%;padding:72px 64px 18px 18px;background:linear-gradient(0deg,#141312f5,#141312c7 48%,#14131200)}
  .pc-range--feature .pc-range-copy strong,.pc-range--wide .pc-range-copy strong{font-size:20px}
  .pc-range-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
  .pc-range-image,.pc-range-grid[data-cols="2"] .pc-range-image{aspect-ratio:1.3}
  .pc-range-copy{min-height:115px;padding:13px}
  .pc-range-copy strong{font-size:14px}
  .pc-range-copy>span:not(.pc-arrow){font-size:11px}
- .pc-section--rows .pc-range--wide{height:145px}
- .pc-section--rows .pc-range--wide .pc-range-copy{width:60%}
+ .pc-section--rows .pc-range--wide{height:220px}
+ .pc-section--rows .pc-range--wide .pc-range-copy{width:100%}
  .pc-cta{min-height:390px;align-items:flex-start}
  .pc-cta-image{inset:auto 0 0;height:190px;opacity:.55}
  .pc-cta-image:before{inset:-1px 0 auto;width:auto;height:85%;background:linear-gradient(#100f0e,transparent)}

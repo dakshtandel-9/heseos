@@ -1,0 +1,59 @@
+/* Lead pop-ups: "Get a free demo" and "Get a free call". A photo beside the form on wide screens, a bottom sheet on phones. */
+.lp{width:min(860px,calc(100% - 48px));max-width:none;max-height:calc(100dvh - 48px);margin:auto;padding:0;border:0;border-radius:28px;overflow:hidden;background:#fffcf6;color:#151515;box-shadow:0 50px 120px -30px #000c}
+.lp[open]{animation:lp-in .45s cubic-bezier(.2,.8,.2,1)}
+.lp::backdrop{background:#07090cb3;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:lp-fade .3s}
+@keyframes lp-in{from{opacity:0;transform:translateY(28px) scale(.98)}}
+@keyframes lp-fade{from{opacity:0}}
+.lp-card{position:relative;display:grid;grid-template-columns:.85fr 1fr;max-height:inherit}
+.lp-photo{position:relative;min-height:100%;background:#1b1e1a}
+.lp-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lp-body{padding:44px 40px 32px;overflow-y:auto;overscroll-behavior:contain}
+.lp-close{position:absolute;right:14px;top:14px;z-index:2;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#1515150f;color:#151515;transition:background .2s}
+.lp-close:hover{background:#15151521}
+.lp-eyebrow{color:#b4421c;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.lp h2{margin:12px 0 10px;font-size:32px;line-height:1.08;font-weight:600;letter-spacing:-.035em;text-wrap:balance}
+.lp-body>p,.lp-thanks p{color:#5b5954;font-size:15px;line-height:1.5}
+.lp form{position:relative;display:grid;gap:12px;margin-top:20px}
+.lp label{display:grid;gap:6px;font-size:13px;font-weight:500;color:#3a3e37}
+.lp input,.lp select{box-sizing:border-box;width:100%;min-width:0;height:48px;padding:0 14px;border:1px solid #d9dad0;border-radius:12px;background:#fff;color:#151515;font:inherit;font-size:16px}
+.lp :is(input,select):focus-visible{outline:2px solid #f05a28;outline-offset:1px;border-color:transparent}
+.lp .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;margin-top:4px;border-radius:999px;font-size:16px;font-weight:600}
+.lp small{color:#77716a;font-size:12px;line-height:1.45}
+.lp-error{color:#b43b23;font-size:14px}
+.lp .lp-honey{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.lp-thanks{display:grid;justify-items:start;align-content:center;min-height:320px}
+.lp-thanks i{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#e3f1e3;color:#2f6b34}
+.lp-thanks .btn{margin-top:24px}
+@media (max-width:734px){
+ .lp{width:100%;max-height:92dvh;margin:auto 0 0;border-radius:26px 26px 0 0}
+ .lp[open]{animation-name:lp-up}
+ .lp-card{display:block;overflow-y:auto;overscroll-behavior:contain}
+ .lp-photo{height:clamp(96px,20dvh,170px);min-height:0}
+ .lp-body{padding:20px 20px calc(20px + env(safe-area-inset-bottom));overflow:visible}
+ .lp-close{right:12px;top:12px;background:#fffcf6e6}
+ .lp h2{margin:8px 0 6px;font-size:26px}
+ .lp form{gap:10px;margin-top:14px}
+ .lp-thanks{min-height:260px}
+}
+@keyframes lp-up{from{transform:translateY(100%)}}
+@media (max-width:734px) and (max-height:700px){.lp-photo{display:none}.lp-body{padding-top:28px}.lp-close{background:#1515150f}}
+@media (prefers-reduced-motion:reduce){.lp[open],.lp::backdrop{animation:none}}
+
+/* Contact dock: Call and WhatsApp, bottom right. It moves up for the shop's bag button and the product page's quote bar. */
+.cd{--up:0px;position:fixed;right:24px;bottom:calc(24px + env(safe-area-inset-bottom));z-index:70;display:grid;gap:12px;transform:translateY(calc(var(--up) * -1));transition:transform .4s var(--ease),opacity .3s,visibility .3s}
+.cd-btn{position:relative;display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:#f05a28;color:#fff;box-shadow:0 0 0 1px #ffffff2e,0 12px 28px -6px #0008;transition:transform .2s,box-shadow .2s}
+.cd-wa{background:#25d366}
+.cd-btn:focus-visible{outline:2px solid #fff;outline-offset:3px;box-shadow:0 0 0 7px #111311}
+.cd-btn span{position:absolute;right:calc(100% + 12px);padding:8px 13px;border-radius:999px;background:#111311;color:#f4f1ea;font-size:13px;font-weight:600;white-space:nowrap;opacity:0;transform:translateX(6px);pointer-events:none;transition:opacity .2s,transform .2s}
+.cd-btn:focus-visible span{opacity:1;transform:none}
+@media (hover:hover){.cd-btn:hover{transform:scale(1.06)}.cd-btn:hover span{opacity:1;transform:none}}
+body:has(.sh-fab) .cd{--up:64px}
+body:has(.pb-bar.show) .cd{--up:80px}
+body:has(.hdr.open,.sh-drawer.open) .cd{opacity:0;visibility:hidden}
+@media (max-width:734px){
+ .cd{right:16px;bottom:calc(16px + env(safe-area-inset-bottom));gap:10px}
+ .cd-btn{width:48px;height:48px}
+ .cd.waits{opacity:0;visibility:hidden}
+ body:has(.cd) .ftr-legal{padding-bottom:88px}
+}
+@media (prefers-reduced-motion:reduce){.cd,.cd-btn,.cd-btn span{transition:none}}

@@ -96,11 +96,11 @@
 }
 /* Phones only see a slice of the house, so the view glides to whatever was switched */
 @media (max-width:734px){
- .hr{bottom:116px}
+ .hr{bottom:calc(76px + env(safe-area-inset-bottom))}
  .hx-stage{--x:50%;--y:0px;transform:translate(calc(var(--x) * -1),calc(-50% - var(--y)));transition:transform 1.1s cubic-bezier(.4,0,.2,1)}
- .hx[data-focus] .hx-stage{--x:30%;--y:225px}
- .hx[data-focus=outside] .hx-stage{--x:54%;--y:130px}
- .hx[data-focus=garage] .hx-stage{--x:76%}
+ .hx[data-focus] .hx-stage{--x:30%}
+ .hx[data-focus=outside] .hx-stage{--x:54%}
+ .hx[data-focus=garage] .hx-stage{--x:73%}
 }
 @media (prefers-reduced-motion:reduce){
  .hx-stage,.hx-stage *{transition-duration:.01s!important;transition-delay:0s!important;animation:none!important}

@@ -230,3 +230,15 @@
  .wa-tools,.wa-pillars{grid-template-columns:1fr}
  .wa-join-card{padding:24px}
 }
+/* Phones: the comparison stacks, one question at a time with the three apps side by side, instead of scrolling sideways */
+@media(max-width:700px){
+ .wa-table-wrap{overflow:visible}
+ .wa-table{display:block;min-width:0}
+ .wa-table thead,.wa-table tbody{display:block}
+ .wa-table tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 12px}
+ .wa-table thead tr>:first-child{display:none}
+ .wa-table thead th{padding:0 0 12px;font-size:14px}
+ .wa-table tbody th{grid-column:1/-1;width:auto;padding:18px 0 8px;border-top:1px solid #1515151a}
+ .wa-table tbody td{padding:0 0 18px;border-top:0;font-size:13px;line-height:1.45;overflow-wrap:break-word}
+ .wa-nav a{min-height:44px}
+}

@@ -10,3 +10,13 @@ main :is(.app-page,.about-page,.support-page,.demo-page) :is(h3,.about-purpose-c
 .ftr-links{grid-template-columns:repeat(3,minmax(0,1fr))}
 .capture-form{box-sizing:border-box}.capture-form input,.capture-form select,.capture-form textarea{box-sizing:border-box;min-width:0;line-height:1.5}.capture-form textarea{resize:vertical}.capture-row{min-width:0}.capture-form label{min-width:0}.capture-form .capture-consent{color:#696e65;line-height:1.6}.capture-form .capture-honey{left:0;top:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(max-width:520px){.ftr-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Touch screens: 16px fields stop iOS zooming in on focus, and small text links get a finger-sized target. */
+@media(max-width:1000px){
+ body :is(main,.ftr,.sh-drawer) :is(input:not([type=range],[type=radio],[type=checkbox]),select,textarea):not(#_){font-size:16px}
+ .lnav .btn{min-height:36px;padding:0 16px;font-size:13px;display:inline-flex;align-items:center}
+ main :is(.sw-link,.vd-link,.sl-link,.bf-link,.sns-link,.acc-link,.rg-inline-link,.pc-explore,.sp-inline-link,.about-pitch-link,.how-cta){min-height:44px;display:inline-flex;align-items:center}
+ main nav[aria-label=Breadcrumb] a{display:inline-block;padding-block:12px;margin-block:-12px}
+}
+/* The shop's floating bag button never covers the last footer line. */
+@media(max-width:734px){body:has(.sh-fab) .ftr-legal{padding-bottom:96px}}

@@ -10,7 +10,7 @@
 .about-button:hover{transform:translateY(-2px);border-color:#ff754b;background:#ff754b}
 .about-button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 /* Image credits sit in the corner of full-bleed sections, out of the layout. */
-.about-hero-caption,.about-craft-caption,.about-cta-caption{position:absolute;right:20px;bottom:14px;color:#ffffffa3;font-size:9px;letter-spacing:.03em}
+.about-hero-caption,.about-craft-caption,.about-cta-caption{position:absolute;right:20px;bottom:14px;color:#ffffffa3;font-size:11px;letter-spacing:.03em}
 /* Photos inside light sections share one frame. */
 .about-frame{position:relative;margin:0;overflow:hidden;border-radius:20px;background:#d9d2c6}
 .about-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -124,7 +124,7 @@
 .about-purpose-card .about-eyebrow{color:#ff9a63}
 .about-purpose-card h2{max-width:400px;font-size:clamp(24px,2.4vw,34px);line-height:1.06;font-weight:600;letter-spacing:-.04em}
 .about-purpose-card>p:last-child{max-width:440px;margin-top:14px;color:#e8e5dfc7;font-size:14.5px;line-height:1.5}
-.about-purpose-caption{position:absolute;right:20px;bottom:14px;color:#ffffffa3;font-size:9px}
+.about-purpose-caption{position:absolute;right:20px;bottom:14px;color:#ffffffa3;font-size:11px}
 
 /* Craft: the genuine panel render on a dark backdrop. */
 .about-craft{position:relative;isolation:isolate;display:flex;align-items:center;min-height:580px;overflow:hidden;background:#0b0c0b;color:#f5f3ef}
@@ -214,7 +214,7 @@
  .about-hero h1{font-size:clamp(42px,11vw,60px)}
  .about-hero-content>p:not(.about-eyebrow){font-size:15px}
  .about-desktop-break{display:none}
- .about-hero-caption,.about-craft-caption,.about-cta-caption{right:12px;bottom:10px;font-size:8px}
+ .about-hero-caption,.about-craft-caption,.about-cta-caption{right:12px;bottom:10px;font-size:11px}
  .about-intro,.about-solutions,.about-retrofit{padding-block:64px}
  .about-intro-grid,.about-retrofit-grid{grid-template-columns:1fr;gap:36px}
  .about-hero-actions .about-button{flex:1 1 auto}

@@ -513,8 +513,8 @@
  .adv-hero-brand{margin-bottom:20px}
  .adv-hero h1{font-size:clamp(46px,13vw,72px)}
  .adv-hero-lead{margin-top:16px}
- .adv-hero-verticals{margin-top:18px;font-size:10px}
- .adv-hero-verticals li+li{margin-left:10px;padding-left:10px}
+ .adv-hero-verticals{gap:8px 14px;margin-top:18px;font-size:11px}
+ .adv-hero-verticals li,.adv-hero-verticals li+li{margin-left:0;padding-left:8px;border-left:2px solid var(--g2)}
  .adv-hero-device{top:auto;bottom:7vh;translate:-50% 0}
  .adv-hero-phone{transform:perspective(1200px) translateY(calc((1 - var(--a))*12vh)) rotateX(calc((1 - var(--a))*12deg)) rotateY(calc(var(--c)*16deg)) rotateZ(calc((1 - var(--a))*-12deg)) scale(calc(.9 + var(--a)*.1))}
  .adv-hero-floor{transform:none}
@@ -540,6 +540,15 @@
  .adv-hw-rail{left:20px;right:20px;top:auto;bottom:40px;width:auto;translate:none}
  .adv-hw-rail li{padding:12px 14px;border:1px solid #ffffff1f;border-radius:12px;background:#0c0c0de6}
  .adv-hw-rail li{display:none}
+ .adv-hw[data-step="1"] .adv-hw-rail{counter-reset:hw 1}
+ .adv-hw[data-step="2"] .adv-hw-rail{counter-reset:hw 2}
+ .adv-hw[data-step="3"] .adv-hw-rail{counter-reset:hw 3}
+ .adv-hw[data-step="4"] .adv-hw-rail{counter-reset:hw 4}
+ .adv-hw[data-step="5"] .adv-hw-rail{counter-reset:hw 5}
+ .adv-hw[data-step="6"] .adv-hw-rail{counter-reset:hw 6}
+ .adv-hw[data-step="7"] .adv-hw-rail{counter-reset:hw 7}
+ .adv-hw[data-step="8"] .adv-hw-rail{counter-reset:hw 8}
+ .adv-hw[data-step="9"] .adv-hw-rail{counter-reset:hw 9}
  .adv-hw[data-step="0"] .adv-hw-rail li:nth-child(1),.adv-hw[data-step="1"] .adv-hw-rail li:nth-child(2),.adv-hw[data-step="2"] .adv-hw-rail li:nth-child(3),.adv-hw[data-step="3"] .adv-hw-rail li:nth-child(4),.adv-hw[data-step="4"] .adv-hw-rail li:nth-child(5),.adv-hw[data-step="5"] .adv-hw-rail li:nth-child(6),.adv-hw[data-step="6"] .adv-hw-rail li:nth-child(7),.adv-hw[data-step="7"] .adv-hw-rail li:nth-child(8),.adv-hw[data-step="8"] .adv-hw-rail li:nth-child(9),.adv-hw[data-step="9"] .adv-hw-rail li:nth-child(10){display:flex;transform:none}
  .adv-hw-rail li:after{display:none}
  .adv-series ul{grid-template-columns:1fr 1fr}
