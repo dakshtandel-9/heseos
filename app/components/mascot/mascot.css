@@ -1,0 +1,9 @@
+/* The Heseos boy (Mascot.tsx): a small canvas that moves over the page. It never takes clicks, and only the home page has it. */
+.mb{position:fixed;left:0;top:0;z-index:95;pointer-events:none;contain:layout style;visibility:hidden;will-change:transform}
+.mb.on{visibility:visible}
+.mb.held{z-index:101}
+.mb canvas{display:block;filter:drop-shadow(0 6px 8px #0006)}
+.mb-say{position:absolute;right:calc(50% + 34px);width:max-content;max-width:180px;padding:8px 13px;border-radius:14px 14px 4px 14px;background:var(--paper);color:var(--text-light);font-size:13px;line-height:1.35;font-weight:600;letter-spacing:-.01em;box-shadow:0 8px 22px -6px #0009;opacity:0;transform:translateY(6px) scale(.94);transform-origin:100% 100%;transition:opacity .22s,transform .3s var(--ease-card)}
+.mb-say.on{opacity:1;transform:none}
+.mb-say.flip{right:auto;left:calc(50% + 34px);border-radius:14px 14px 14px 4px;transform-origin:0 100%}
+@media (max-width:833px){.mb-say{right:calc(50% + 24px);font-size:12px;padding:7px 11px}.mb-say.flip{left:calc(50% + 24px)}}

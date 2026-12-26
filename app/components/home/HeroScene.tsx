@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { Moon, Sun } from 'lucide-react';
 import HomeRemote, { type Device, type HomeState } from './HomeRemote';
 import './HomeRemote.css';
@@ -21,6 +21,10 @@ export default function HeroScene({dayImage,nightImage,children}:{dayImage:strin
  const home:HomeState={...rest,...lights[mode]};
  const [focus,setFocus]=useState<Device|null>(null);
 
+ /* Decode every layer up front, or the first switch stalls and then jumps. */
+ const stage=useRef<HTMLDivElement>(null);
+ useEffect(()=>{stage.current?.querySelectorAll('img').forEach(img=>{img.decode().catch(()=>{})})},[]);
+
  const setLight=(next:Partial<typeof LIGHTS.night>)=>setLights(l=>({...l,[mode]:{...l[mode],...next}}));
  const toggle=(id:Device)=>{
   setFocus(id);
@@ -36,7 +40,7 @@ export default function HeroScene({dayImage,nightImage,children}:{dayImage:strin
  const state=(['inside','outside','curtains','windows','tv','garage'] as const).filter(id=>home[id]).map(id=>`is-${id}`).join(' ')
   +(lights.night.inside?' n-in':'')+(lights.night.outside?' n-out':'')+(lights.day.inside?' d-in':'')+(lights.day.outside?' d-out':'');
  return <section className={`hx hx-${mode} ${state}`} data-focus={focus??undefined} style={{'--level':home.level/100} as CSSProperties} aria-labelledby="hero-title">
-  <div className="hx-media" aria-hidden="true"><div className="hx-view"><div className="hx-stage">
+  <div className="hx-media" aria-hidden="true"><div className="hx-view"><div className="hx-stage" ref={stage}>
    <img className="hx-day-image" src={dayImage} alt="" fetchPriority="high"/>
    <img className="hs-in-on" src={`${CONTROL}/inside-on.webp`} alt=""/>
    <div className="hs-glow"/>

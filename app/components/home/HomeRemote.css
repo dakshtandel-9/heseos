@@ -1,7 +1,8 @@
 /* ---------- The house: layers the remote switches ---------- */
 /* The night photo and its lights-off layers fade as one group, so a dark house never flashes lit on the way to day. */
 .hx-stage{--fade:1.3s cubic-bezier(.4,0,.3,1)}
-.hs-night{position:absolute;inset:0;opacity:0;transition:opacity var(--fade)}
+/* Kept on its own GPU layer: promoting it at each switch made the screen flicker. */
+.hs-night{position:absolute;inset:0;opacity:0;transition:opacity var(--fade);will-change:opacity}
 .hx-night .hs-night{opacity:1}
 .hs-night img{position:absolute;inset:0;width:100%;height:100%;max-width:none}
 .hs-out-off,.hs-in-off,.hx-stage>.hs-in-on{opacity:0;transition:opacity var(--fade)}
@@ -9,11 +10,11 @@
 .n-in .hs-in-off{opacity:calc((1 - var(--level)) * .92)}
 .d-in .hx-stage>.hs-in-on{opacity:calc(var(--level) * .88)}
 /* Daytime outside lights: sconces, soffit and porch downlights */
-.hs-glow{position:absolute;inset:0;opacity:0;mix-blend-mode:screen;transition:opacity var(--fade);background:
+.hs-glow{position:absolute;inset:0;opacity:0;visibility:hidden;mix-blend-mode:screen;transition:opacity var(--fade),visibility var(--fade);background:
  radial-gradient(3.2% 9% at 58.4% 59%,#ffb55cb0,#ffb55c00),radial-gradient(3.2% 9% at 90.3% 60%,#ffb55cb0,#ffb55c00),
  radial-gradient(14% 7% at 29% 33.5%,#ffb45a8c,#ffb45a00),radial-gradient(5% 8% at 51.8% 57%,#ffb45a80,#ffb45a00),
  radial-gradient(13% 6% at 76% 56.5%,#ffb45a8c,#ffb45a00),radial-gradient(9% 5% at 76.5% 36%,#ffb45a80,#ffb45a00)}
-.d-out .hs-glow{opacity:1}
+.d-out .hs-glow{opacity:1;visibility:visible}
 
 /* Everything behind the glass or the shutter: the matte keeps frames, railings and plants in front */
 .hs-behind{position:absolute;inset:0;-webkit-mask:url(/media/home/control/matte.webp) 0 0/100% 100% no-repeat;mask:url(/media/home/control/matte.webp) 0 0/100% 100% no-repeat}
@@ -56,7 +57,7 @@
 @keyframes hs-breeze{from{transform:none}to{transform:skewX(1.6deg) scaleX(.965)}}
 
 /* ---------- The remote ---------- */
-.hr{--hr-line:#ffffff24;position:absolute;left:clamp(18px,1.5vw,44px);bottom:28px;z-index:3;width:214px;padding:14px 10px 10px;border:1px solid #ffffff1f;border-radius:24px;background:#12161ceb;box-shadow:0 18px 40px -14px #000000a6;color:#fff;text-align:left}
+.hr{--hr-line:#ffffff24;position:absolute;left:clamp(18px,1.5vw,44px);top:50%;transform:translateY(-50%);z-index:3;width:214px;padding:14px 10px 10px;border:1px solid #ffffff1f;border-radius:24px;background:#12161ceb;box-shadow:0 18px 40px -14px #000000a6;color:#fff;text-align:left}
 .hr-head{display:flex;align-items:center;gap:7px;padding:0 5px 11px;font-size:13px}
 .hr-head svg{color:#ffffffb3}
 .hr-head b{font-weight:600}
@@ -85,9 +86,24 @@
 .hr-scenes button{display:flex;align-items:center;justify-content:center;gap:5px;padding:9px 2px;border:1px solid var(--hr-line);border-radius:999px;color:#fff;font-size:11.5px;font-weight:600;white-space:nowrap;transition:background .3s ease}
 .hr-scenes button:hover{background:#ffffff24}
 
+/* Daylight: the remote turns light with the scene */
+.hr,.hr-tile svg,.hr-head svg,.hr-state,.hr-dim,.hr-scenes button{transition:background-color .6s ease,border-color .6s ease,color .6s ease}
+.hx-day .hr{--hr-line:#16191e2b;border-color:#ffffffb3;background:#f4f2eef0;box-shadow:0 18px 40px -16px #1b2f4a73;color:#16191e}
+.hx-day .hr-head svg{color:#16191e99}
+.hx-day .hr-tile{background:#16191e12;color:#2b3038}
+.hx-day .hr-tile:hover{background:#16191e1f}
+.hx-day .hr-state{color:#555b64}
+.hx-day .hr-tile[aria-pressed=true]{background:#fff;color:#16191e;box-shadow:0 2px 8px #16191e24}
+.hx-day .hr-dim{color:#2b3038}
+.hx-day .hr-dim input::-webkit-slider-runnable-track{background:linear-gradient(90deg,#e2662f var(--v),#16191e2b var(--v))}
+.hx-day .hr-dim input::-moz-range-track{background:linear-gradient(90deg,#e2662f var(--v),#16191e2b var(--v))}
+.hx-day .hr-scenes button{color:#16191e}
+.hx-day .hr-scenes button:hover{background:#16191e14}
+.hx-day .hr button:focus-visible,.hx-day .hr input:focus-visible{outline-color:#16191e}
+
 /* Narrow windows, tablets and phones: one row of keys above the day/night switch */
 @media (max-width:1180px){
- .hr{left:50%;bottom:134px;width:min(520px,calc(100% - 24px));padding:7px;border-radius:22px;transform:translateX(-50%)}
+ .hr{left:50%;top:auto;bottom:134px;width:min(520px,calc(100% - 24px));padding:7px;border-radius:22px;transform:translateX(-50%)}
  .hr-head,.hr-dim,.hr-scenes,.hr-state,.hr-long{display:none}
  .hr-short{display:inline}
  .hr-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}

@@ -1,8 +1,8 @@
 // Homepage content. Figures, partners and clients come from the HESEOS 2026–27 brochure (pages 2–5, 67–68); package prices come from lib/catalog.ts.
 // Images in /media/home/gen are AI-generated mood photography (Higgsfield, GPT Image 2.5); product photos are real.
 export const HERO={
- title:'The future of',accent:'smart homes.',
- body:'Lights, curtains, locks and climate work together, day and night, for a home that’s more comfortable, more secure and easier on energy.',
+ title:'Heseos The future of',accent:'smart homes.',
+ body:'One Connected Home. Infinite Possibilities. Seamlessly control lights, fans, AC, curtains, security and more.',
  dayImage:'/media/home/hero-day.webp',nightImage:'/media/home/hero-night.webp',
 };
 
@@ -124,7 +124,7 @@ export const SOLUTIONS_SECTION={
 export const FEATURED={
  eyebrow:'Featured product · Heseos Touch Panel',name:'Heseos Touch Panel',model:'4 Module',title:'Control beautifully.',
  body:'Meet the Heseos Touch Panel. A seamless blend of intelligent control, precision engineering and timeless design.',
- image:'/media/products/touch-4m-icons.webp',face:'/media/products/touch-4m-face-icons.webp',backdrop:'/media/home/gen/spotlight.webp',detail:'/media/home/gen/touch-detail-v3.webp',
+ image:'/media/products/touch-4m-icons.webp',face:'/media/products/touch-4m-face-icons.webp',backdrop:'/media/home/gen/spotlight.webp',detail:'/media/home/gen/touch-detail-v4.webp',
  href:'/products/browse/smart-switches-panels/touch-panels',cta:'Explore Touch Panels',
  features:[
   {icon:'design',title:'Premium glass finish',body:'Black glass set in a slim metal frame.'},

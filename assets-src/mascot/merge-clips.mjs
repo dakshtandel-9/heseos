@@ -1,0 +1,13 @@
+import {createRequire} from 'node:module';import fs from 'node:fs';const req=createRequire('/Users/dakshtandel/projects/heseos-site/package.json');
+const I=async n=>import(req.resolve(n));const {NodeIO}=await I('@gltf-transform/core');const {ALL_EXTENSIONS}=await I('@gltf-transform/extensions');const f=await I('@gltf-transform/functions');const {MeshoptSimplifier}=await I('meshoptimizer');const dm=await I('draco3dgltf');const draco=dm.default??dm;const sharp=(await I('sharp')).default;
+await MeshoptSimplifier.ready;const io=new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'draco3d.encoder':await draco.createEncoderModule(),'draco3d.decoder':await draco.createDecoderModule()});
+const files=fs.readdirSync('clips').filter(x=>x.endsWith('.glb')).map(x=>'clips/'+x),short=n=>n.split('|')[1].replace(/_inplace$/,'');
+let base=null;for(const p of files){const d=await io.read(p);if(short(d.getRoot().listAnimations()[0].getName())==='Casual_Walk')base=d;}
+const buf=base.getRoot().listBuffers()[0],nodes=new Map(base.getRoot().listNodes().map(n=>[n.getName(),n]));for(const a of base.getRoot().listAnimations())a.dispose();
+for(const p of files){const d=await io.read(p),a=d.getRoot().listAnimations()[0],o=base.createAnimation(short(a.getName()));let drift=0;
+ for(const c of a.listChannels()){const n=c.getTargetNode().getName(),path=c.getTargetPath();if(path==='scale'||(path==='translation'&&n!=='Hips')||!nodes.has(n))continue;const s=c.getSampler();
+  const mk=x=>base.createAccessor().setType(x.getType()).setArray(x.getArray().slice()).setBuffer(buf);const ns=base.createAnimationSampler().setInput(mk(s.getInput())).setOutput(mk(s.getOutput())).setInterpolation(s.getInterpolation());o.addSampler(ns).addChannel(base.createAnimationChannel().setTargetNode(nodes.get(n)).setTargetPath(path).setSampler(ns));}
+ const r=d.getRoot().listNodes().find(n=>n.getName()==='LeftArm').getRotation(),q=nodes.get('LeftArm').getRotation();console.log(o.getName(),o.listChannels().length,'rest diff',Math.max(...r.map((v,i)=>Math.abs(v-q[i]))).toFixed(4));}
+await base.transform(f.dedup(),f.resample({tolerance:5e-4}),f.weld(),f.simplify({simplifier:MeshoptSimplifier,ratio:.62,error:.003}),f.textureCompress({encoder:sharp,targetFormat:'webp',resize:[1024,1024],quality:88}),f.prune(),f.draco({quantizePosition:14,quantizeTexcoord:13,quantizeNormal:10}));
+await io.write(process.argv[2],base);console.log(fs.statSync(process.argv[2]).size);
+await io.write('web/anim.glb',await (async()=>{const d=await io.read(process.argv[2]);d.getRoot().listExtensionsUsed().filter(e=>/draco/.test(e.extensionName)).forEach(e=>e.dispose());return d;})());

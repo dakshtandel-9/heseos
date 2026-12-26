@@ -1,11 +1,12 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { Menu, Search, X } from 'lucide-react';
+import { ChevronDown, ChevronRight, Menu, Search, X } from 'lucide-react';
 import type { NavItem } from '../../../lib/site';
 import SiteLink from './SiteLink';
 import { openPopup } from '../popups/open';
 import HeaderBag from '../shop/HeaderBag';
+import { CATEGORY_ICONS, CardsMenu, ProductsMenu, hasMenu } from './MegaMenu';
 // The site header: transparent over the homepage hero, solid everywhere else. Flyouts open on hover or focus; below 1000px the links move into a sheet.
 export default function GlobalNav({nav}:{nav:NavItem[]}){
  const pathname=usePathname(),[open,setOpen]=useState(false),[shownPath,setShownPath]=useState(pathname);
@@ -13,6 +14,7 @@ export default function GlobalNav({nav}:{nav:NavItem[]}){
  // A click inside a flyout closes it: drop focus and keep it hidden until the pointer leaves that item, so hover can't hold it open.
  const [hushed,setHushed]=useState<string|null>(null);
  const closeFlyout=(href:string)=>(e:React.MouseEvent)=>{if(!(e.target as HTMLElement).closest('a'))return;setHushed(href);(document.activeElement as HTMLElement|null)?.blur();};
+ const [primed,setPrimed]=useState(false);
  // Every new page starts at the top. Back/forward keeps the browser's restored position; links to a #section keep their anchor.
  const popped=useRef(false);
  useEffect(()=>{const on=()=>{popped.current=true;};window.addEventListener('popstate',on);return()=>window.removeEventListener('popstate',on);},[]);
@@ -30,10 +32,11 @@ export default function GlobalNav({nav}:{nav:NavItem[]}){
  return <header className={'hdr'+(home?' over':'')+(home&&scrolled?' scrolled':'')+(!home&&tucked?' tucked':'')+(open?' open':'')}>
   <nav className="hdr-inner" aria-label="Global">
    <SiteLink href="/" className="hdr-logo" aria-label="Heseos home"><img src="/assets/heseos-logo-white.png" alt="" width="2588" height="896"/></SiteLink>
-   <ul className="hdr-links">{nav.map(item=><li key={item.href} className={'hdr-item'+(hushed===item.href?' hushed':'')} onClick={closeFlyout(item.href)} onMouseLeave={()=>setHushed(h=>h===item.href?null:h)}>
-    <SiteLink href={item.href} className="hdr-link" aria-current={current(item.href)}>{item.label}</SiteLink>
-    {item.groups&&<div className={'hdr-flyout'+(item.href==='/products'?' hdr-flyout--products':'')}>{item.groups.map(g=><div key={g.title}><h2>{g.href?<SiteLink href={g.href}>{g.title}</SiteLink>:g.title}</h2><ul className={g.big?'big':''}>{g.links.map(l=><li key={l.href}><SiteLink href={l.href}>{l.label}</SiteLink></li>)}</ul></div>)}</div>}
-   </li>)}</ul>
+   <ul className="hdr-links" onPointerEnter={()=>setPrimed(true)} onFocus={()=>setPrimed(true)}>{nav.map(item=>{const menu=hasMenu(item);return <li key={item.href} className={'hdr-item'+(menu?' has-menu':'')+(hushed===item.href?' hushed':'')} onClick={closeFlyout(item.href)} onMouseLeave={()=>setHushed(h=>h===item.href?null:h)}
+     onKeyDown={e=>{if(e.key==='Escape'&&menu){setHushed(item.href);e.currentTarget.querySelector<HTMLElement>('.hdr-link')?.focus();}}} onBlur={e=>{if(e.relatedTarget&&!e.currentTarget.contains(e.relatedTarget))setHushed(h=>h===item.href?null:h);}}>
+    <SiteLink href={item.href} className="hdr-link" aria-current={current(item.href)}>{item.label}{menu&&<ChevronDown size={13} strokeWidth={2} aria-hidden="true"/>}</SiteLink>
+    {menu&&<div className={'hdr-flyout'+(item.categories?' is-mega':'')}><div className="hdr-pane">{item.categories?<ProductsMenu categories={item.categories} load={primed}/>:<CardsMenu cards={item.cards!} load={primed}/>}</div></div>}
+   </li>;})}</ul>
    <div className="hdr-actions">
     <SiteLink href="/products#search" className="hdr-icon" aria-label="Search products"><Search size={18} strokeWidth={1.8}/></SiteLink>
     <HeaderBag />
@@ -42,8 +45,9 @@ export default function GlobalNav({nav}:{nav:NavItem[]}){
    </div>
   </nav>
   <div id="hdr-sheet" className="hdr-sheet" inert={!open}>
-   <ul>{nav.map(item=><li key={item.href}><SiteLink href={item.href} onClick={()=>setOpen(false)}>{item.label}</SiteLink></li>)}</ul>
-   <ul className="sub">{['/experience'].map(href=>{const link=nav.flatMap(i=>i.groups??[]).flatMap(g=>g.links).find(l=>l.href===href)!;return <li key={href}><SiteLink href={href} onClick={()=>setOpen(false)}>{link.label}</SiteLink></li>;})}</ul>
+   {nav.filter(i=>i.categories).map(item=><div key={item.href}><p className="hdr-sheet-title">{item.label}<SiteLink href={item.href} onClick={()=>setOpen(false)}>View all</SiteLink></p>
+    <ul className="hdr-tiles">{item.categories!.map(c=>{const Icon=CATEGORY_ICONS[c.icon];return <li key={c.href}><SiteLink href={c.href} onClick={()=>setOpen(false)}><i><Icon size={18} strokeWidth={1.7}/></i>{c.title}</SiteLink></li>;})}</ul></div>)}
+   <ul className="hdr-rows">{nav.filter(i=>!i.categories).map(item=><li key={item.href}><SiteLink href={item.href} aria-current={current(item.href)} onClick={()=>setOpen(false)}>{item.label}<ChevronRight size={18} strokeWidth={1.7} aria-hidden="true"/></SiteLink></li>)}</ul>
    <SiteLink href="/demo" className="btn" onClick={demo}>Book a Demo</SiteLink>
   </div>
  </header>;

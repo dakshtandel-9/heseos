@@ -1,7 +1,9 @@
 // One source for the global navigation, its flyouts, the footer and the company's contact details.
 export type NavLink={label:string;href:string};
 export type NavGroup={title:string;href?:string;big?:boolean;links:NavLink[]};
-export type NavItem={label:string;href:string;groups?:NavGroup[]};
+export type NavCard={label:string;href:string;note?:string;image?:string;icon?:'answers'|'ticket'|'whatsapp'|'policy'};
+export type NavCategory={title:string;href:string;icon:'panels'|'lock'|'video'|'lighting'|'fan'|'security'|'plug'|'home';intro:string;image:string;count:number;cards:(NavCard&{image:string})[]};
+export type NavItem={label:string;href:string;categories?:NavCategory[];cards?:NavCard[]};
 
 // Contact details, social profiles and app listings as published on heseos.com (fetched 2026-11-02).
 export const CONTACT={email:'support@heseos.com',whatsapp:'https://api.whatsapp.com/send?phone=918265077639&text=Hello%20Heseos',website:'https://www.heseos.com'};
@@ -32,15 +34,22 @@ export const NAV:NavItem[]=[
  // The site layout fills in the mega menu from the eight-category product directory.
  {label:'Products',href:'/products'},
  {label:'Shop',href:'/shop'},
- {label:'Simulation',href:'/experience',groups:[
-  {title:'Step inside',big:true,links:[{label:'The Heseos Simulation',href:'/experience'}]},
+ {label:'Simulation',href:'/experience',cards:[{label:'Step inside a Heseos home',href:'/experience',note:'Walk through the rooms and control the lights and curtains yourself.',image:'/media/experience/living-lit.webp'}]},
+ {label:'App',href:'/app',cards:[
+  {label:'Heseos App',href:'/app#customer',note:'For homeowners. Your whole home on your phone.',image:'/media/app/smart-living.webp'},
+  {label:'Partner App',href:'/app#partner',note:'For dealers and designers.',image:'/media/app/partner-studio-premium.webp'},
+  {label:'Installer App',href:'/app#installer',note:'For the people who set it all up.',image:'/media/app/installer-hands-premium.webp'},
  ]},
- {label:'App',href:'/app'},
  {label:'Advantage',href:'/advantage'},
  {label:'About',href:'/about'},
  {label:'Stories',href:'/testimonials'},
  {label:'Partners',href:'/partners'},
- {label:'Support',href:'/support'},
+ {label:'Support',href:'/support',cards:[
+  {label:'Find an answer',href:'/support#answers',note:'Search common questions.',icon:'answers'},
+  {label:'Raise a request',href:'/support#contact',note:'Tell us what needs fixing.',icon:'ticket'},
+  {label:'Chat on WhatsApp',href:CONTACT.whatsapp,note:'Talk to our team.',icon:'whatsapp'},
+  {label:'Service policy',href:'/service-policy',note:'What our service covers.',icon:'policy'},
+ ]},
 ];
 export const FOOTER:NavGroup[]=[
  {title:'Products',links:[{label:'Touch Panels',href:'/products/browse/smart-switches-panels/touch-panels'},{label:'Door Locks',href:'/products/browse/smart-door-locks/digital-door-locks'},{label:'Smart Lighting',href:'/products/browse/smart-lighting/led-cob-lighting'},{label:'Smart Fans',href:'/products/browse/bldc-fans/elegance-series'},{label:'Shop All',href:'/shop'},{label:'View All Products',href:'/products'}]},

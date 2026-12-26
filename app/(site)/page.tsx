@@ -15,6 +15,7 @@ import PanelStudio from '../components/home/PanelStudio';
 import AppShowcase from '../components/home/AppShowcase';
 import PackageShowcase from '../components/home/PackageShowcase';
 import HowItWorks from '../components/home/HowItWorks';
+import Mascot from '../components/mascot/Mascot';
 import TestimonialReel from '../components/testimonials/TestimonialReel';
 import { REEL } from '../../lib/testimonials';
 import type { Metadata } from 'next';
@@ -24,7 +25,8 @@ export const metadata: Metadata = pageMetadata({title:HOME_TITLE,absoluteTitle:t
 const popular=POPULAR.map(family).filter((p):p is Product=>!!p).map(p=>({slug:p.slug,href:familyHref(p),name:p.name,tagline:p.tagline,image:p.image,range:trail(p).subcategory.name}));
 // Product-explorer tiles: images framed for each tile's shape (product high and inside the frame, caption area calm), see public/media/home/tiles.
 const TILE_IMAGES=new Set(['touch-panels','retrofit-modules','modular-switches','premium-glass-switches','screen-control-panels','smart-plugs','led-tubelights','security-sensors','bldc-fans']);
-const tileImage=(s:{slug:string;image:string})=>TILE_IMAGES.has(s.slug)?`/media/home/tiles/${s.slug}.webp`:s.image;
+const TILE_VERSION:Record<string,string>={'touch-panels':'-v2','premium-glass-switches':'-v3','modular-switches':'-v3'};
+const tileImage=(s:{slug:string;image:string})=>TILE_IMAGES.has(s.slug)?`/media/home/tiles/${s.slug}${TILE_VERSION[s.slug]??''}.webp`:s.image;
 const explorer=CATEGORIES.map(c=>({slug:c.slug,name:c.shortName,href:directoryHrefFor(familiesInCategory(c.slug).map(p=>p.slug),'category'),ranges:subcategoriesOf(c.slug).map(s=>({slug:s.slug,name:s.name,tagline:s.tagline,image:tileImage(s),href:directoryHrefFor(familiesOf(s.slug).map(p=>p.slug),'subcategory'),families:familiesOf(s.slug).length}))}));
 // Frame finishes as the catalogue lists them for the Edge and Bezel series.
 const finishes=family('edge-panel-series')?.options.find(o=>o.key==='finish')?.values??[];
@@ -37,23 +39,24 @@ function Head({eyebrow,title,body,children,id}:{eyebrow:string;title:ReactNode;b
 export default function Home(){
  return <div className="hp">
   <Reveal/>
+  <Mascot/>
   <HeroScene dayImage={HERO.dayImage} nightImage={HERO.nightImage}>
-   <span className="hx-pill"><span/>Smart living, made simple</span>
    <h1 id="hero-title">{HERO.title}{' '}<em>{HERO.accent}</em></h1>
    <p>{HERO.body}</p>
    <div className="ha"><SiteLink className="btn hb" href="/experience">Experience the future <ArrowRight size={16}/></SiteLink></div>
   </HeroScene>
-  <NumberStack {...NUMBERS} stats={CATALOG_META.stats} cta={{href:'/products',label:'Explore all products'}}/>
 
   <section className="hsx lt" aria-labelledby="why-title">
    <div className="hw">
     <Head id="why-title" eyebrow={WHY.eyebrow} title={<>{WHY.title[0]}<br/><span className="mute">{WHY.title[1]}</span></>} body={WHY.body}/>
     <div className="why" data-reveal>
-     <figure className="why-photo"><img src={FEATURED.detail} alt="A fingertip on a square Heseos Premium Brushed Touch Switch in champagne gold, set on a walnut wall" loading="lazy"/><figcaption><b>Designed to be touched.</b>Glass, metal and light, made to last.</figcaption></figure>
+     <figure className="why-photo"><img src={FEATURED.detail} alt="A fingertip on a horizontal Heseos touch panel in black glass with a rose-gold edge, two icons above and two below, and the Heseos logo at the bottom right" loading="lazy"/><figcaption><b>Designed to be touched.</b>Glass, metal and light, made to last.</figcaption></figure>
      {WHY.cards.map((c,i)=><article key={c.title} className="why-tile"><span className="why-n">0{i+1}</span><span className="why-ico"><HomeIcon name={c.icon} size={24}/></span><h3>{c.title}</h3><p>{c.body}</p></article>)}
     </div>
    </div>
   </section>
+
+  <NumberStack {...NUMBERS} stats={CATALOG_META.stats} cta={{href:'/products',label:'Explore all products'}}/>
 
   <section className="hsx" aria-labelledby="solutions-title">
    <div className="hw">
