@@ -4,8 +4,9 @@
 import { CATALOG_META, SUBCATEGORIES } from './products';
 import { CONTACT, LEGAL } from './site';
 import type { Link } from './products';
+import { BASICS_FAQS, COMMERCIAL_FAQS, COST_FAQS, CURTAIN_FAQS, ENERGY_FAQS, HESEOS_FAQS, LIGHTING_FAQS, SECURITY_FAQS, SWITCH_FAQS, TECHNICAL_FAQS, VOICE_FAQS } from './faqs';
 
-export type SupportIcon='start'|'app'|'switches'|'security'|'lighting'|'automation'|'warranty'|'visit';
+export type SupportIcon='start'|'app'|'switches'|'security'|'lighting'|'automation'|'warranty'|'visit'|'basics'|'heseos'|'commercial'|'technical';
 export type SupportAnswer={q:string;a:string;about?:string;link?:Link;list?:string[];ordered?:boolean;table?:string[][];note?:string};
 export type SupportTopic={id:string;icon:SupportIcon;title:string;blurb:string;answers:SupportAnswer[]};
 
@@ -25,7 +26,7 @@ const servicePolicy:Link={label:'Read the Service Policy',href:LEGAL.find(l=>l.l
 export const WHATSAPP_DISPLAY=CATALOG_META.contact.whatsapp.replace(/^\+91(\d{5})(\d{5})$/,'+91 $1 $2');
 
 export const SUPPORT_TOPICS:SupportTopic[]=[
- {id:'getting-started',icon:'start',title:'Orders & installation',blurb:'Payment, delivery, installation and wiring.',answers:[
+ {id:'getting-started',icon:'start',title:'Cost & installation',blurb:'Pricing, payment, delivery, installation and wiring.',answers:[
   {q:'Will I need to rewire my home?',a:'Often not. Retrofit modules fit inside your existing switchboard, modular switches keep your existing plates, and the Smart Plug needs no wiring at all. Touch panels replace the switchboard plate and switches. We recommend the right option at your demo.'},
   picturesFaq,
   {q:'How long does it take to install Heseos home automation?',a:'A single switchboard takes approximately 15–20 minutes to install. A standard home installation can typically be completed within 2–4 hours.'},
@@ -50,11 +51,15 @@ export const SUPPORT_TOPICS:SupportTopic[]=[
    'Anything that appears to be missing.',
   ],note:'Report any problem at delivery or within 48 hours of receiving the products. Online store orders follow the Refund Policy, which asks for claims within 24 hours.'},
   {q:'Can I open the product boxes myself?',a:'Please keep every box sealed until an authorised Heseos electrician, technician or engineer visits. This also applies to replacement products and spare parts.'},
+  ...COST_FAQS,
  ]},
+ {id:'basics',icon:'basics',title:'Home automation basics',blurb:'What it is, how it works and where to start.',answers:BASICS_FAQS},
+ {id:'heseos',icon:'heseos',title:'About Heseos',blurb:'What we offer, demos and quotes.',answers:HESEOS_FAQS},
  {id:'app',icon:'app',title:'App & voice',blurb:'The Heseos app, scenes, alerts and voice assistants.',answers:[
   voiceFaq,
   {q:'Can I control my home when I’m away?',a:'Yes. Check your connected home and manage supported devices from the app wherever you are.'},
   {q:'Can several devices run together?',a:'Yes. Bring connected devices together in a scene and activate them with one tap.'},
+  ...VOICE_FAQS,
  ]},
  {id:'switches',icon:'switches',title:'Switches & panels',blurb:'Touch panels, retrofit modules, modular and glass switches.',answers:[
   ...visible(catalogAnswers('smart-switches')),
@@ -64,10 +69,13 @@ export const SUPPORT_TOPICS:SupportTopic[]=[
    'Retrofit switches: modules installed behind your existing switchboard, making your existing switches smart without replacing the switchboard.',
    'Touch panels: completely replace your existing switchboard with a modern smart touch panel.',
   ],note:'Both let you control your appliances through the Heseos app and voice assistants like Alexa.'},
+  ...SWITCH_FAQS,
  ]},
- {id:'security',icon:'security',title:'Locks & security',blurb:'Door locks, video door phones and sensors.',answers:catalogAnswers('smart-security')},
- {id:'lighting-fans',icon:'lighting',title:'Lighting & fans',blurb:'COB downlights, tubelights and BLDC fans.',answers:catalogAnswers('smart-lighting','smart-fans')},
- {id:'automation',icon:'automation',title:'Plugs & automation',blurb:'Smart plugs, IR blasters, energy meters and curtains.',answers:catalogAnswers('home-automation')},
+ {id:'security',icon:'security',title:'Locks & security',blurb:'Door locks, video door phones and sensors.',answers:[...catalogAnswers('smart-security'),...SECURITY_FAQS]},
+ {id:'lighting-fans',icon:'lighting',title:'Lighting & fans',blurb:'COB downlights, tubelights and BLDC fans.',answers:[...catalogAnswers('smart-lighting','smart-fans'),...LIGHTING_FAQS]},
+ {id:'automation',icon:'automation',title:'Curtains & energy',blurb:'Curtain motors, energy meters, smart plugs and IR blasters.',answers:[...catalogAnswers('home-automation'),...CURTAIN_FAQS,...ENERGY_FAQS]},
+ {id:'commercial',icon:'commercial',title:'Hotels & offices',blurb:'Automation for hotels, offices and buildings.',answers:COMMERCIAL_FAQS},
+ {id:'technical',icon:'technical',title:'Technical questions',blurb:'Wi-Fi, Zigbee, power cuts, security and compatibility.',answers:TECHNICAL_FAQS},
  {id:'warranty',icon:'warranty',title:'Warranty & returns',blurb:'Cover, returns, refunds and our policies.',answers:[
   {q:'What is the warranty period for Heseos products?',a:'Heseos offers the following warranty:',list:[
    'Touch panels: 2 years replacement warranty.',
@@ -113,3 +121,7 @@ export const SUPPORT_TOPICS:SupportTopic[]=[
 
 // Downloads without a hosted file yet are requested from support by email.
 export const SUPPORT_DOWNLOADS=CATALOG_META.downloads.map(d=>({...d,href:d.href||`mailto:${CONTACT.email}?subject=${encodeURIComponent(`Request: ${d.label}`)}`,onRequest:!d.href}));
+
+// The whole answer as plain text, for the FAQPage structured data.
+const plain=(a:SupportAnswer)=>[a.a,a.list?.join(' '),a.table?.slice(1).map(row=>`${row[0]}: ${row.slice(1).map((c,i)=>a.table![0].length>2?`${a.table![0][i+1]} – ${c}`:c).join('; ')}.`).join(' '),a.note].filter(Boolean).join(' ');
+export const SUPPORT_FAQS=SUPPORT_TOPICS.flatMap(t=>t.answers.map(a=>({q:a.q,a:plain(a)})));

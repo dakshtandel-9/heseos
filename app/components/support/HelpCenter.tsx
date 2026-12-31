@@ -3,7 +3,7 @@ import { createContext, useContext, useEffect, useId, useMemo, useRef, useState,
 import { ArrowRight, MessageCircle, Search, X } from 'lucide-react';
 import SiteLink from '../site/SiteLink';
 import { SUPPORT_ICONS } from './icons';
-import type { SupportTopic } from '../../../lib/support';
+import type { SupportAnswer, SupportTopic } from '../../../lib/support';
 
 // The hero search, the topic shortcuts and the answer browser share one query and one open topic.
 type HelpState={query:string;setQuery:(q:string)=>void;topic:string;selectTopic:(id:string)=>void;openTopic:(id:string)=>void};
@@ -42,6 +42,23 @@ export function TopicButton({topic,className,children}:{topic:string;className?:
 
 const normalise=(s:string)=>s.toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ');
 
+function Answer({answer:r,topic}:{answer:SupportAnswer;topic?:string}){
+ return <details>
+  <summary><span>{r.about&&<em>{r.about}</em>}{r.q}</span><i aria-hidden="true"/></summary>
+  <div className="sp-faq-body">
+   <p>{r.a}</p>
+   {r.list&&(r.ordered?<ol className="sp-faq-list">{r.list.map(i=><li key={i}>{i}</li>)}</ol>:<ul className="sp-faq-list">{r.list.map(i=><li key={i}>{i}</li>)}</ul>)}
+   {r.table&&<table className="sp-faq-table">
+    <thead><tr>{r.table[0].map(c=><th key={c} scope="col">{c}</th>)}</tr></thead>
+    <tbody>{r.table.slice(1).map(([first,...rest])=><tr key={first}><th scope="row">{first}</th>{rest.map((c,i)=><td key={i}>{c}</td>)}</tr>)}</tbody>
+   </table>}
+   {r.note&&<p>{r.note}</p>}
+   {r.link&&<SiteLink className="sp-inline-link" href={r.link.href}>{r.link.label} <ArrowRight size={14} aria-hidden="true"/></SiteLink>}
+   {topic&&<span className="sp-faq-topic">{topic}</span>}
+  </div>
+ </details>;
+}
+
 export function AnswerBrowser({topics,contactHref}:{topics:SupportTopic[];contactHref:string}){
  const {query,setQuery,topic,selectTopic}=useHelp();
  const statusId=useId();
@@ -57,7 +74,7 @@ export function AnswerBrowser({topics,contactHref}:{topics:SupportTopic[];contac
   const n=nav.getBoundingClientRect(),p=pill.getBoundingClientRect();
   nav.scrollTo({left:nav.scrollLeft+p.left-n.left-(n.width-p.width)/2});
  },[active.id]);
- const results=searching?topics.flatMap(t=>t.answers.filter(a=>{const hay=normalise(`${a.q} ${a.a} ${a.list?.join(' ')??''} ${a.table?.flat().join(' ')??''} ${a.note??''} ${a.about??''} ${t.title}`);return terms.every(w=>hay.includes(w));}).map(a=>({...a,topic:t.title}))):active.answers.map(a=>({...a,topic:active.title}));
+ const results=searching?topics.flatMap(t=>t.answers.filter(a=>{const hay=normalise(`${a.q} ${a.a} ${a.list?.join(' ')??''} ${a.table?.flat().join(' ')??''} ${a.note??''} ${a.about??''} ${t.title}`);return terms.every(w=>hay.includes(w));}).map(a=>({...a,topic:t.title}))):[];
 
  return <div className="sp-browser">
   <nav className="sp-topics" aria-label="Help topics" ref={row}>
@@ -69,26 +86,15 @@ export function AnswerBrowser({topics,contactHref}:{topics:SupportTopic[];contac
     <h3>{searching?<>Results for “{query.trim()}”</>:active.title}</h3>
     <p id={statusId} aria-live="polite">{searching?`${results.length} ${results.length===1?'answer':'answers'}`:active.blurb}</p>
    </div>
-   {results.length>0?<div className="sp-faq">
-    {results.map(r=><details key={`${r.topic}-${r.q}`}>
-     <summary><span>{r.about&&<em>{r.about}</em>}{r.q}</span><i aria-hidden="true"/></summary>
-     <div className="sp-faq-body">
-      <p>{r.a}</p>
-      {r.list&&(r.ordered?<ol className="sp-faq-list">{r.list.map(i=><li key={i}>{i}</li>)}</ol>:<ul className="sp-faq-list">{r.list.map(i=><li key={i}>{i}</li>)}</ul>)}
-      {r.table&&<table className="sp-faq-table">
-       <thead><tr>{r.table[0].map(c=><th key={c} scope="col">{c}</th>)}</tr></thead>
-       <tbody>{r.table.slice(1).map(([first,...rest])=><tr key={first}><th scope="row">{first}</th>{rest.map((c,i)=><td key={i}>{c}</td>)}</tr>)}</tbody>
-      </table>}
-      {r.note&&<p>{r.note}</p>}
-      {r.link&&<SiteLink className="sp-inline-link" href={r.link.href}>{r.link.label} <ArrowRight size={14} aria-hidden="true"/></SiteLink>}
-      {searching&&<span className="sp-faq-topic">{r.topic}</span>}
-     </div>
-    </details>)}
+   {/* Every topic stays in the HTML so search engines can read all the answers; only the open one is shown. */}
+   {topics.map(t=><div key={t.id} className="sp-faq" hidden={searching||t.id!==active.id}>{t.answers.map(a=><Answer key={a.q} answer={a}/>)}</div>)}
+   {searching&&(results.length>0?<div className="sp-faq">
+    {results.map(r=><Answer key={`${r.topic}-${r.q}`} answer={r} topic={r.topic}/>)}
    </div>:<div className="sp-empty">
     <MessageCircle size={26} strokeWidth={1.5} aria-hidden="true"/>
     <p><strong>No answers match that yet.</strong> Try another word, or ask our team directly.</p>
     <div><a className="sp-btn" href={contactHref} target="_blank" rel="noreferrer">Ask on WhatsApp</a><button type="button" className="sp-btn sp-btn-ghost" onClick={()=>setQuery('')}>Clear search</button></div>
-   </div>}
+   </div>)}
   </div>
  </div>;
 }

@@ -15,6 +15,7 @@ import PanelStudio from '../components/home/PanelStudio';
 import AppShowcase from '../components/home/AppShowcase';
 import PackageShowcase from '../components/home/PackageShowcase';
 import HowItWorks from '../components/home/HowItWorks';
+import SwitchFilm from '../components/home/SwitchFilm';
 import SpotTap from '../components/home/SpotTap';
 import Mascot from '../components/mascot/Mascot';
 import TestimonialReel from '../components/testimonials/TestimonialReel';
@@ -52,7 +53,7 @@ export default function Home(){
    <div className="hw">
     <Head id="why-title" eyebrow={WHY.eyebrow} title={<>{WHY.title[0]}<br/><span className="mute">{WHY.title[1]}</span></>} body={WHY.body}/>
     <div className="why" data-reveal>
-     <figure className="why-photo"><img src={FEATURED.detail} alt="A fingertip on a horizontal Heseos touch panel in black glass with a rose-gold edge, two icons above and two below, and the Heseos logo at the bottom right" loading="lazy"/><figcaption><b>Designed to be touched.</b>Glass, metal and light, made to last.</figcaption></figure>
+     <SwitchFilm {...WHY.film}/>
      {WHY.cards.map((c,i)=><article key={c.title} className="why-tile"><span className="why-n">0{i+1}</span><span className="why-ico"><HomeIcon name={c.icon} size={24}/></span><h3>{c.title}</h3><p>{c.body}</p></article>)}
     </div>
    </div>

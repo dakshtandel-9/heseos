@@ -71,6 +71,8 @@
 .cd-btn span{position:absolute;right:calc(100% + 12px);padding:8px 13px;border-radius:999px;background:#111311;color:#f4f1ea;font-size:13px;font-weight:600;white-space:nowrap;opacity:0;transform:translateX(6px);pointer-events:none;transition:opacity .2s,transform .2s}
 .cd-btn:focus-visible span{opacity:1;transform:none}
 @media (hover:hover){.cd-btn:hover{transform:scale(1.06)}.cd-btn:hover span{opacity:1;transform:none}}
+/* The WhatsApp label always shows, so it is part of the button and takes clicks too. */
+.cd-wa span{opacity:1;transform:none;pointer-events:auto}
 .cd-more{display:none}
 body:has(.sh-fab) .cd{--up:64px}
 body:has(.pb-bar.show) .cd{--up:80px}

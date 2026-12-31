@@ -101,6 +101,16 @@ export const STORY={
 export const WHY={
  eyebrow:'Why Heseos',title:['More than smart.','A more beautiful way to live.'],
  body:'Heseos combines intelligent hardware, intuitive software and powerful automation to create spaces that are more comfortable, secure and truly effortless.',
+ // Old switchboard to Heseos panel, one silent loop. `at` is the second each caption starts.
+ film:{
+  src:'/media/home/gen/switch-swap.mp4',start:'/media/home/gen/switch-swap-start.webp',poster:'/media/home/gen/touch-detail-v4.webp',
+  alt:'An old switchboard is replaced by a horizontal Heseos touch panel in black glass with a rose-gold edge, and a fingertip lights its bulb icon',
+  steps:[
+   {at:0,title:'Your old switchboard.',body:'It comes off the wall.'},
+   {at:3.5,title:'Heseos takes its place.',body:'Replaces your existing switchboard.'},
+   {at:7.1,title:'Designed to be touched.',body:'Touch and app control, in glass and metal.'},
+  ],
+ },
  cards:[
   {icon:'support',title:'Trusted Support',body:'Expert guidance from your first demo to everyday living.'},
   {icon:'hardware',title:'Premium Hardware',body:'Precision-crafted controls designed to elevate every space.'},

@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
-import { pageMetadata } from '../../../lib/seo';
+import { faqLd, pageMetadata } from '../../../lib/seo';
 import Image from 'next/image';
 import { ArrowRight, ArrowUpRight, BellRing, Clock, FileText, ListChecks, Mail, MessageCircle, Smartphone } from 'lucide-react';
 import { APPS, CONTACT, LEGAL } from '../../../lib/site';
-import { SUPPORT_DOWNLOADS, SUPPORT_TOPICS, WHATSAPP_DISPLAY } from '../../../lib/support';
+import { SUPPORT_DOWNLOADS, SUPPORT_FAQS, SUPPORT_TOPICS, WHATSAPP_DISPLAY } from '../../../lib/support';
 import SiteLink from '../../components/site/SiteLink';
+import JsonLd from '../../components/seo/JsonLd';
 import Reveal from '../../components/home/Reveal';
 import HelpCenter, { AnswerBrowser, HelpSearch, TopicButton } from '../../components/support/HelpCenter';
 import { SUPPORT_ICONS } from '../../components/support/icons';
@@ -43,6 +44,7 @@ const steps = [
 
 export default function SupportPage() {
  return <div className="support-page">
+  <JsonLd data={faqLd(SUPPORT_FAQS)} />
   <Reveal />
   <HelpCenter initialTopic={SUPPORT_TOPICS[0].id}>
 
