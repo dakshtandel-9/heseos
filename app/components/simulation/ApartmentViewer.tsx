@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+import { cdn } from '../../../lib/media';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { findStop, type ApartmentConfig, type Placement } from '../../../lib/apartments';
 import { airConditioner, apartmentProduct, television, type InstalledModel, type ProductVisualState } from '../../../lib/device-models';
@@ -175,7 +176,7 @@ int apartmentRoom() { ${zoneChecks} return 0; }
   // three's glTF Draco decoder, served as plain static files: the worker evaluates the script text,
   // which must not pass through the dev server's module transform.
   draco.setDecoderPath({js:'/media/draco/draco_wasm_wrapper.js',wasm:'/media/draco/draco_decoder.wasm'});loader.setDRACOLoader(draco);
-  loader.load(home.model,gltf=>{
+  loader.load(cdn(home.model),gltf=>{
    if(disposed)return;
    model=gltf.scene;model.updateMatrixWorld(true);
    model.traverse(o=>{

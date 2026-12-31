@@ -108,7 +108,7 @@
  .hr-short{display:inline}
  .hr-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
  .hr-tile{display:flex;flex-direction:column;justify-content:center;gap:6px;min-height:54px;padding:8px 0;border-radius:15px}
- .hr-name{font-size:10.5px}
+ .hr-name{font-size:11px}
 }
 /* Phones only see a slice of the house, so the view glides to whatever was switched */
 @media (max-width:734px){

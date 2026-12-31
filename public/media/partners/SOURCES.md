@@ -26,6 +26,7 @@ The Installer story's training beat reuses `/media/app/installer-hands.webp`. Th
 
 2026-12-17, Higgsfield GPT Image 2.6 (high, 2K). The 4M touch panel is replaced by a Premium Glass Touch Switch. Illustrative.
 - `partner-showroom-premium.webp`: edit of `partner-showroom.webp`, reference `products/studio/premium-brushed-touch-switches.webp`.
+- `partner-showroom-premium-v2.webp`: `partner-showroom-premium.webp` with the switch logo moved from top left to bottom right (local pixel edit, no AI).
 - `installer-handover-premium.webp`: edit of `installer-handover.webp`, reference `products/studio/premium-leather-touch-switches.webp`.
 - `installer-ride-v3.webp`: edit of `installer-ride-v2.webp`. Installer story, beats 1–2: an Indian electrician with a tool backpack beside an unbranded scooter. Shows an AI-generated face, not a real person.
 

@@ -2,27 +2,22 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { usePathname } from 'next/navigation';
 import { ArrowRight, Check, Phone, X } from 'lucide-react';
-import { POPUP_EVENT, type PopupKind as Kind } from './open';
+import { due, POPUP_EVENT, read, save, type PopupKind as Kind } from './open';
 import './lead-popups.css';
-
-type Seen = Partial<Record<Kind, number>> & { sent?: boolean };
 
 // The demo pop-up opens 5 seconds after a visitor arrives; the call pop-up follows 45 seconds after they close it.
 // A closed pop-up stays away for a week, and sending either form turns both off. Add ?popup=demo or ?popup=call to any link to open one straight away.
-const DEMO_DELAY = 5_000, CALL_DELAY = 45_000, REST = 7 * 24 * 60 * 60 * 1000, KEY = 'heseos-popups';
+const DEMO_DELAY = 5_000, CALL_DELAY = 45_000;
 // Pages with their own form, a full-screen simulation or legal text are left alone.
-const QUIET = ['/demo', '/experience', '/simulation', '/privacy-policies', '/terms-condition', '/return-refund-cancellation-policies', '/service-policy'];
+const QUIET = ['/demo', '/virtual-demo', '/experience', '/simulation', '/privacy-policies', '/terms-condition', '/return-refund-cancellation-policies', '/service-policy'];
 
 const COPY = {
- demo: { type: 'demo', image: '/media/demo/hero-premium.webp', eyebrow: 'Free home demo', title: ['See your home', 'respond to you.'], body: 'Try Heseos panels and scenes with our team, then get a setup planned for your space.', button: 'Get a free demo', choice: 'City', options: ['Bangalore', 'Delhi / Delhi NCR', 'Kolkata', 'Mumbai', 'Pune', 'Other'], thanks: 'We’ll call you to fix a time for your demo.' },
+ demo: { type: 'demo', image: '/media/demo/hero-premium-v2.webp', eyebrow: 'Free home demo', title: ['See your home', 'respond to you.'], body: 'Try Heseos panels and scenes with our team, then get a setup planned for your space.', button: 'Get a free demo', choice: 'City', options: ['Bangalore', 'Delhi / Delhi NCR', 'Kolkata', 'Mumbai', 'Pune', 'Other'], thanks: 'We’ll call you to fix a time for your demo.' },
  call: { type: 'callback', image: '/media/demo/step-call.webp', eyebrow: 'Free expert call', title: ['Questions?', 'We’ll call you.'], body: 'Talk through your rooms, wiring and budget with a Heseos expert. No cost, no obligation.', button: 'Get a free call', choice: 'Best time to call', options: ['Any time', 'Morning', 'Afternoon', 'Evening'], thanks: 'A Heseos expert will call you on the number you gave us.' },
 } as const;
 
-const read = (): Seen => { try { return JSON.parse(localStorage.getItem(KEY) || '{}') as Seen; } catch { return {}; } };
-const save = (next: Seen) => { try { localStorage.setItem(KEY, JSON.stringify({ ...read(), ...next })); } catch { /* storage blocked: the pop-ups simply aren't remembered */ } };
-const due = (kind: Kind) => { const seen = read(); return !seen.sent && Date.now() - (seen[kind] ?? 0) > REST; };
-// Never interrupt someone who is typing or has the menu, bag or another dialog open.
-const busy = () => document.hidden || !!document.activeElement?.matches('input,textarea,select') || document.body.style.overflow === 'hidden' || !!document.querySelector('.hdr.open,dialog[open]');
+// Never interrupt someone who is typing or has the menu, bag or another dialog open, or while the mascot is playing his opening act on the home page.
+const busy = () => document.hidden || !!document.activeElement?.matches('input,textarea,select') || document.body.style.overflow === 'hidden' || !!document.querySelector('.hdr.open,dialog[open],[data-mascot-act]');
 
 export default function LeadPopups() {
  const pathname = usePathname(), quiet = QUIET.includes(pathname);

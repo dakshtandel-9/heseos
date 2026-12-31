@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
+import { cdn } from '../../../lib/media';
 // The exploded-view film, scrubbed by scroll: its time follows the pinned hero's progress (--p, set and eased by
 // ScrollScenes), so scrolling down takes the device apart and scrolling back puts it together. The film runs over
 // START…START+SPAN of the scene, leaving a beat closed at the start and a beat exploded at the end. That run is also
@@ -32,8 +33,8 @@ export default function ExplodeFilm({src,srcSmall,poster,still,label,start=.04,s
  if(isStill)return <div className="xh-film"><img src={still} alt={label}/></div>;
  return <div className="xh-film" role="img" aria-label={label}>
   <video ref={ref} muted playsInline preload="auto" poster={poster} disablePictureInPicture tabIndex={-1}>
-   <source src={srcSmall} type="video/mp4" media="(max-width: 860px)"/>
-   <source src={src} type="video/mp4"/>
+   <source src={cdn(srcSmall)} type="video/mp4" media="(max-width: 860px)"/>
+   <source src={cdn(src)} type="video/mp4"/>
   </video>
  </div>;
 }

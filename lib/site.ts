@@ -7,6 +7,9 @@ export type NavItem={label:string;href:string;categories?:NavCategory[];cards?:N
 
 // Contact details, social profiles and app listings as published on heseos.com (fetched 2026-11-02).
 export const CONTACT={email:'support@heseos.com',whatsapp:'https://api.whatsapp.com/send?phone=918265077639&text=Hello%20Heseos',website:'https://www.heseos.com'};
+// Virtual demo booking (/virtual-demo). Leave empty to show the preview calendar, which books nothing.
+// Once the client approves Calendly, paste the event link here (https://calendly.com/<account>/<event>) and the page shows the real one.
+export const CALENDLY_URL:string='';
 export const SOCIAL=[
  {id:'linkedin',label:'LinkedIn',href:'https://www.linkedin.com/company/heseos-india/'},
  {id:'instagram',label:'Instagram',href:'https://www.instagram.com/heyheseos/'},
@@ -37,8 +40,8 @@ export const NAV:NavItem[]=[
  {label:'Simulation',href:'/experience',cards:[{label:'Step inside a Heseos home',href:'/experience',note:'Walk through the rooms and control the lights and curtains yourself.',image:'/media/experience/living-lit.webp'}]},
  {label:'App',href:'/app',cards:[
   {label:'Heseos App',href:'/app#customer',note:'For homeowners. Your whole home on your phone.',image:'/media/app/smart-living.webp'},
-  {label:'Partner App',href:'/app#partner',note:'For dealers and designers.',image:'/media/app/partner-studio-premium.webp'},
-  {label:'Installer App',href:'/app#installer',note:'For the people who set it all up.',image:'/media/app/installer-hands-premium.webp'},
+  {label:'Partner App',href:'/app#partner',note:'For dealers and designers.',image:'/media/app/partner-studio-premium-v2.webp'},
+  {label:'Installer App',href:'/app#installer',note:'For the people who set it all up.',image:'/media/app/installer-hands-premium-v2.webp'},
  ]},
  {label:'Advantage',href:'/advantage'},
  {label:'About',href:'/about'},

@@ -87,7 +87,7 @@
  .as-heading{grid-column:1;grid-row:1}
  .as-heading .ht{font-size:clamp(36px,8.8vw,48px);max-width:440px;text-wrap:initial}
  .as-lead{max-width:440px;margin-top:18px}
- .as-experience{grid-column:1;grid-row:2}
+ .as-experience{grid-column:1;grid-row:2;padding-top:44px}
  .as-stage{padding-bottom:38px}
  .as-lifestyle{width:88%;border-radius:24px}
  .as-device{width:50%;right:-1%;bottom:0}
@@ -96,7 +96,7 @@
  .as-notification-icon{flex-basis:28px}
  .as-notification-arrow{width:12px}
  .as-notification b{font-size:13px}
- .as-notification small{font-size:9px}
+ .as-notification small{font-size:10.5px;letter-spacing:.06em}
  .as-notification b+span{font-size:11px}
  .as-guide{margin-top:13px}
  .as-controls button{padding:0 16px}

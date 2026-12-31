@@ -264,7 +264,7 @@ button.xp-chip:hover{background:#f4f1ea;color:var(--ink)}
 /* Phones and upright tablets: picture pinned on top, controls scrolling below */
 @media (max-width:899px) and (orientation:portrait),(max-width:599px){
  .xp{display:block;height:auto;min-height:0}
- .xp-main{position:sticky;top:0;z-index:20;box-shadow:0 12px 26px #000000a6}
+ .xp-main{position:sticky;top:var(--hdr-now);transition:top .3s var(--ease);z-index:20;box-shadow:0 12px 26px #000000a6}
  .xp-stage{flex:none;height:var(--xp-stage-h)}
  .xp-bar{left:10px;right:10px;top:10px}
  .xp-chip,.xp-load{min-height:34px;font-size:13px}
@@ -308,7 +308,7 @@ button.xp-chip:hover{background:#f4f1ea;color:var(--ink)}
  .xp-ask.open{display:block}
  .xp-panel{overflow:visible;gap:14px;padding:16px 14px 40px;border-left:0;min-height:calc(100svh - var(--xp-stage-h) - 52px)}
  .xp-panel-head h2{font-size:24px}
- .xp-device{scroll-margin-top:calc(var(--xp-stage-h) + 66px)}
+ .xp-device{scroll-margin-top:calc(var(--xp-stage-h) + var(--hdr-slim) + 14px)}
  .xp-scenes small{display:none}
  .xp-scenes button{grid-auto-flow:column;align-items:center;justify-content:center;gap:7px;padding:10px 6px}
  .xp-scenes svg{margin:0}

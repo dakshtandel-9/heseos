@@ -46,3 +46,7 @@ Generated with Higgsfield GPT Image 2.6 (high, 2K, 2 credits each, 8 total), usi
 - `installer-hands-premium.webp`: edit of `installer-hands-v3.webp`, reference `products/studio/premium-leather-touch-switches.webp`.
 
 2026-12-17: `installer-hands-icons.webp`, `installer-site-icons.webp` are the earlier images with the touch rings replaced by icons from the client's panel icon chart (composited locally, no AI).
+
+2026-12-30: `partner-studio-premium-v2.webp` is `partner-studio-premium.webp` with the misdrawn top-left mark removed and the official mark from `/assets/heseos-logo-white.png` placed bottom right (local, no AI).
+
+2026-12-30: `installer-hands-premium-v2.webp` is `installer-hands-premium.webp` with the logo moved from top left to bottom right, using the official mark (local, no AI).

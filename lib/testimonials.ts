@@ -7,7 +7,7 @@ export type ReelChapter={slug:string;name:string;place:string;line:string;avatar
 
 // Posters and avatars use plain paths (rewritten to R2 in production, see next.config.ts); films stream straight from R2 to spare the host's bandwidth.
 const M='/media/testimonials/';
-const V=`${process.env.NEXT_PUBLIC_MEDIA_URL?.replace(/\/$/,'')??''}${M}`;
+const V=`${(process.env.NEXT_PUBLIC_CDN_URL||process.env.NEXT_PUBLIC_MEDIA_URL)?.replace(/\/$/,'')??''}${M}`;
 const film=(kind:Film['kind'],file:string,duration:number,transcript:Line[]):Film=>({kind,label:kind==='reel'?'Reel':kind==='film'?'Film':'Full interview',orient:kind==='reel'?'v':'h',src:`${V}${file}.mp4`,poster:`${M}${file}.jpg`,duration,transcript});
 
 const MUKESH:Line[]=[

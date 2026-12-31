@@ -59,6 +59,12 @@
 }
 @media (max-width:600px){
  .ns-cta{width:100%;justify-content:space-between}
+ /* A small screen can't fit a fan with readable labels: the four cards lie two by two, each a little askew. */
+ .nc-hand{--w:calc((100vw - 46px)/2);display:grid;grid-template-columns:1fr 1fr;gap:14px;height:auto}
+ .nc-slot{--r:-1.4deg!important;position:relative;left:auto;top:auto;width:auto;aspect-ratio:5/6;transform-origin:50% 50%}
+ .nc-slot:nth-child(4n+2),.nc-slot:nth-child(4n+3){--r:1.4deg!important}
+ .nc-label{font-size:max(11px,6.4cqi)}
+ .nc-detail{font-size:max(14px,5cqi)}
  .nc-stage{flex-direction:column;gap:0}
  .nc-nav{position:absolute;bottom:clamp(20px,4vh,36px)}
  .nc-prev{left:calc(50% - 116px)}

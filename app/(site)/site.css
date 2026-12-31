@@ -5,7 +5,7 @@
  --text-dark:#f4f1ea;--muted-dark:#a1a49e;--text-light:#111311;--muted-light:#626760;
  --border-dark:#ffffff3d;--border-light:#11131129;--focus-dark:#ffb68f;--focus-light:#8b3819;--success:#9dcaa8;
  --font:-apple-system,BlinkMacSystemFont,'SF Pro Text','Inter Variable',Inter,'Helvetica Neue',Helvetica,Arial,sans-serif;
- --nav-h:44px;--lnav-h:52px;--sticky-top:0px;
+ --nav-h:44px;--lnav-h:52px;--hdr-slim:52px;--sticky-top:var(--hdr-slim);
  --content:1260px;--gutter:max(6.25vw,calc((100vw - var(--content))/2));--section-pad:160px;
  --shadow-card:2px 4px 12px #00000014;--shadow-card-hover:2px 4px 16px #00000029;
  --ease:cubic-bezier(.4,0,.6,1);--ease-card:cubic-bezier(0,0,.5,1);
@@ -14,8 +14,10 @@
 @media (max-width:1068px){:root{--section-pad:128px}}
 @media (max-width:833px){:root{--nav-h:48px;--lnav-h:48px}}
 @media (max-width:734px){:root{--section-pad:96px;--content:420px}}
-/* The global nav scrolls away as on apple.com; only a product's local nav stays pinned. */
-html:has(.lnav){--sticky-top:var(--lnav-h)}
+/* The slim site header shows while scrolling up; a local nav pins right below it and moves to the top edge (--hdr-now) while it is tucked away. */
+html{--hdr-now:var(--hdr-slim)}
+html:has(.hdr.tucked){--hdr-now:0px}
+html:has(.lnav){--sticky-top:calc(var(--hdr-slim) + var(--lnav-h))}
 html{scroll-padding-top:var(--sticky-top);-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--stage);color:var(--text-dark);font-family:var(--font);font-size:17px;line-height:1.47059;font-weight:400;letter-spacing:-.022em;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
@@ -532,7 +534,7 @@ h1,h2,h3,h4,p{margin:0}
 }
 
 /* Product local navigation: apple.com's 52px ribbon; it pins to the top once the global nav scrolls away. */
-.lnav{position:sticky;top:0;z-index:90;height:var(--lnav-h);background:#111311cc;backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--border-dark)}
+.lnav{position:sticky;top:var(--hdr-now);transition:top .3s var(--ease);z-index:90;height:var(--lnav-h);background:#111311cc;backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--border-dark)}
 .lnav-inner{max-width:1024px;height:100%;margin:0 auto;padding:0 22px;display:flex;align-items:center;gap:24px}
 .lnav-title{font-size:21px;line-height:1.14286;font-weight:600;letter-spacing:.011em;margin-right:auto}
 .lnav ul{list-style:none;display:flex;gap:24px;margin:0;padding:0;font-size:12px;line-height:1;letter-spacing:-.01em;color:#e8e8e3cc}

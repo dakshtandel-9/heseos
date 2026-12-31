@@ -83,17 +83,21 @@
  .pricing-sizes{flex:1;max-width:268px}
  .pricing-sizes button{flex:1;min-width:0;padding:0 12px}
  .pricing-toolbar{padding-top:22px;margin-bottom:24px}
- .pricing-card{display:flex;padding:25px 24px;border-radius:18px}
+ /* Three tall cards become a row to swipe, with the next one showing at the edge. */
+ .pricing-grid{display:flex;gap:12px;max-width:none;margin:0 -16px;padding:2px 16px 4px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;scrollbar-width:none;overscroll-behavior-x:contain}
+ .pricing-grid::-webkit-scrollbar{display:none}
+ .pricing-card{display:flex;flex:0 0 86%;box-sizing:border-box;padding:25px 22px;border-radius:20px;scroll-snap-align:center}
  .pricing-card-top{margin-bottom:20px}
  .pricing-card h3{font-size:28px}
  .pricing-description{font-size:15px}
- .pricing-amount{width:100%;margin-top:26px;padding-bottom:25px;border-bottom:1px solid #ffffff14}
+ .pricing-amount{width:100%;margin-top:26px}
  .pricing-number{font-size:43px}
- .pricing-benefits{margin:24px 0 23px;padding:0;border:0;gap:15px;font-size:14px}
+ .pricing-benefits{margin:25px 0 23px;padding:24px 0 0;border:0;border-top:1px solid #ffffff14;gap:15px;font-size:14px}
  .pricing-inclusions{margin-top:auto}
  .pricing-cta{margin-top:14px;min-height:52px;font-size:14px}
  .pricing-footer{margin-top:25px;gap:15px}
- .pricing-compare{font-size:12px;flex-shrink:1;gap:8px;line-height:1.5}
+ .pricing-compare{min-height:44px;font-size:14px;flex-shrink:1;gap:8px;line-height:1.5}
+ .pricing-recommendation{font-size:11px}
 }
 @media(max-width:374px){
  .pricing-home-size{flex-direction:column;align-items:flex-start}

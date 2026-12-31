@@ -1,9 +1,111 @@
 /* The Heseos boy (Mascot.tsx): a small canvas that moves over the page. It never takes clicks, and only the home page has it. */
 .mb{position:fixed;left:0;top:0;z-index:95;pointer-events:none;contain:layout style;visibility:hidden;will-change:transform}
 .mb.on{visibility:visible}
-.mb.held{z-index:101}
 .mb canvas{display:block;filter:drop-shadow(0 6px 8px #0006)}
-.mb-say{position:absolute;right:calc(50% + 34px);width:max-content;max-width:180px;padding:8px 13px;border-radius:14px 14px 4px 14px;background:var(--paper);color:var(--text-light);font-size:13px;line-height:1.35;font-weight:600;letter-spacing:-.01em;box-shadow:0 8px 22px -6px #0009;opacity:0;transform:translateY(6px) scale(.94);transform-origin:100% 100%;transition:opacity .22s,transform .3s var(--ease-card)}
+.mb-say{position:absolute;right:calc(50% + var(--gap,34px));width:max-content;max-width:180px;padding:8px 13px;border-radius:14px 14px 4px 14px;background:var(--paper);color:var(--text-light);font-size:13px;line-height:1.35;font-weight:600;letter-spacing:-.01em;box-shadow:0 8px 22px -6px #0009;opacity:0;transform:translateY(6px) scale(.94);transform-origin:100% 100%;transition:opacity .22s,transform .3s var(--ease-card)}
 .mb-say.on{opacity:1;transform:none}
-.mb-say.flip{right:auto;left:calc(50% + 34px);border-radius:14px 14px 14px 4px;transform-origin:0 100%}
-@media (max-width:833px){.mb-say{right:calc(50% + 24px);font-size:12px;padding:7px 11px}.mb-say.flip{left:calc(50% + 24px)}}
+.mb-say.flip{right:auto;left:calc(50% + var(--gap,34px));border-radius:14px 14px 14px 4px;transform-origin:0 100%}
+@media (max-width:833px){.mb-say{right:calc(50% + var(--gap,24px));font-size:12px;padding:7px 11px}.mb-say.flip{left:calc(50% + var(--gap,24px))}}
+
+/* The button beside him, for his act and every game, and the sign that drops out of Book a Demo. */
+.mb-help,.mb-sign{position:fixed;left:0;top:0;visibility:hidden;cursor:pointer;text-align:center;line-height:1.25;letter-spacing:-.01em}
+.mb-help b,.mb-help span,.mb-sign b,.mb-sign span{display:block;white-space:nowrap}
+.mb-help{z-index:96;min-height:44px;padding:6px 15px 7px;border-radius:15px 15px 4px 15px;background:var(--paper);color:var(--text-light);box-shadow:0 8px 22px -6px #0009;opacity:0;scale:.8;transform-origin:100% 100%;transition:opacity .2s,scale .3s var(--ease-card),visibility .2s}
+.mb-help.on{visibility:visible;opacity:1;scale:1}
+.mb-help b{font-size:15px;font-weight:700}
+.mb-help span{font-size:12px;font-weight:500;color:#6a655d}
+.mb-help.on b{animation:mb-plea 1.2s ease-in-out infinite}
+.mb-help:hover{background:#fff}
+.mb-help:focus-visible,.mb-sign:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@keyframes mb-plea{0%,60%,100%{transform:none}15%,45%{transform:rotate(-3deg) scale(1.06)}30%{transform:rotate(3deg) scale(1.06)}}
+.mb-sign{z-index:94;margin-top:34px;padding:9px 16px 10px;border-radius:9px;background:linear-gradient(180deg,#fffaf0,#f6e6cf);color:#151515;box-shadow:0 12px 24px -8px #000a;transform:translateX(-50%) scaleY(0);transform-origin:50% -34px}
+.mb-sign::before,.mb-sign::after{content:"";position:absolute;bottom:100%;width:2px;height:34px;background:#f4dcc0}
+.mb-sign::before{left:20%}.mb-sign::after{right:20%}
+.mb-sign b{font-size:14px;font-weight:700}
+.mb-sign span{font-size:12px;font-weight:600;color:#b4421c}
+.mb-sign.on{visibility:visible;transform:translateX(-50%);animation:mb-drop 1.5s cubic-bezier(.3,.7,.3,1)}
+@keyframes mb-drop{0%{transform:translateX(-50%) scaleY(0)}22%{transform:translateX(-50%) scaleY(1.14) rotate(5deg)}42%{transform:translateX(-50%) scaleY(.96) rotate(-3.5deg)}62%{transform:translateX(-50%) rotate(2deg)}82%{transform:translateX(-50%) rotate(-1deg)}100%{transform:translateX(-50%)}}
+.cd-call.tugged span{opacity:1;transform:none}
+
+.mb-help.flip{border-radius:15px 15px 15px 4px;transform-origin:0 100%}
+html.mb-near,html.mb-near *{cursor:pointer!important}
+/* He can be picked up and thrown. While he is, he is in front of the whole page, header included. */
+.mb .mb-hit{position:absolute;left:0;top:0;border-radius:40%;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.mb .mb-hit.on{pointer-events:auto;cursor:grab}
+.mb .mb-hit.held{cursor:grabbing}
+.mb.stunt{z-index:105}
+.mb-back,.mb-front{position:fixed;inset:0;z-index:104;pointer-events:none;overflow:hidden}
+.mb-front{z-index:106}
+.mb-back svg,.mb-front svg{position:absolute;inset:0;width:100%;height:100%}
+.mb-back path,.mb-front path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.mb-under{stroke:#0b0c0b66;stroke-width:4.6}
+.mb-thread{stroke:#fff;stroke-width:2.2}
+/* The visitor's pointer is on his web: one click cuts it. */
+.mb-thread.hot{stroke:#ff9a66;stroke-width:3.4}
+html.mb-snip,html.mb-snip *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg id='a' stroke='%23151515' stroke-width='5.5'%3E%3Cpath d='M4 4l17 17M4 28l17-17'/%3E%3Ccircle cx='25' cy='25' r='4'/%3E%3Ccircle cx='25' cy='7' r='4'/%3E%3C/g%3E%3Cg stroke='%23fff' stroke-width='2.4'%3E%3Cpath d='M4 4l17 17M4 28l17-17'/%3E%3Ccircle cx='25' cy='25' r='4'/%3E%3Ccircle cx='25' cy='7' r='4'/%3E%3C/g%3E%3C/svg%3E") 6 16,crosshair!important}
+/* The glass he falls against: the page behind him out of focus, a reflection that trembles, his breath and his smudges. */
+.mb-back::before{content:"";position:absolute;inset:0;-webkit-backdrop-filter:blur(5px) brightness(.8);backdrop-filter:blur(5px) brightness(.8);opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
+.mb-back.far::before{opacity:1;visibility:visible;transition:opacity .3s}
+.mb-glare{position:absolute;inset:-8%;background:linear-gradient(112deg,#fff0 34%,#ffffff14 41%,#ffffff26 46%,#fff0 46.3%,#fff0 50%,#ffffff17 50.2%,#fff0 57%);opacity:0;transition:opacity .5s}
+.mb-front.hit .mb-glare{opacity:1;transition:none}
+.mb-pane{position:absolute;inset:0;width:100%;height:100%}
+.mb canvas{transition:filter .3s}
+.mb.glass canvas{filter:drop-shadow(0 30px 26px #0007)}
+.mb.glass .mb-hit{touch-action:pan-y;cursor:default}
+.mb-ladder{position:absolute;left:0;top:0;visibility:hidden;background:linear-gradient(90deg,#a93a12 0 3%,#f05a28 3% 11%,#a93a12 11% 14%,#0000 14% 86%,#a93a12 86% 89%,#f05a28 89% 97%,#a93a12 97%),repeating-linear-gradient(0deg,#0000 0 calc(var(--r) - 7px),#ffe2b0 calc(var(--r) - 7px) calc(var(--r) - 2px),#b98d5a calc(var(--r) - 2px) var(--r));filter:drop-shadow(0 6px 8px #0006)}
+/* More ways back up (gear.ts). Each one fades when he is done with it. */
+.mb-rope,.mb-blind{position:absolute;left:0;top:0;opacity:0;visibility:hidden;transition:opacity .22s,visibility 0s .22s}
+.mb-rope.on,.mb-blind.on{opacity:1;visibility:visible;transition:none}
+.mb.stunt~.mb-help{z-index:107}
+/* Oak steps with a strip of light under the front edge, and the light it throws. */
+.mb-step{position:absolute;left:calc(var(--w)/-2);top:0;width:var(--w);height:calc(var(--w)*.17);border-radius:2px;background:linear-gradient(#e3b88a 0 24%,#a8703f 24% 31%,#7d4c2a 31%,#57331b);box-shadow:0 0 0 .5px #2d1808a6,0 10px 14px -5px #0009;opacity:0;scale:.15 1;visibility:hidden;transition:scale .3s cubic-bezier(.2,1.3,.4,1),opacity .18s,visibility 0s .3s}
+.mb-step.out{opacity:1;scale:1;visibility:visible;transition:scale .3s cubic-bezier(.2,1.3,.4,1),opacity .18s}
+.mb-step::before{content:"";position:absolute;left:3%;right:3%;top:100%;height:3px;border-radius:0 0 3px 3px;background:#4a3a28;transition:background .5s,box-shadow .5s}
+.mb-step::after{content:"";position:absolute;left:-14%;right:-14%;top:calc(100% + 2px);height:calc(var(--w)*.8);background:radial-gradient(50% 100% at 50% 0,#ffbe69c7,#ffae4a4d 42%,#ffae4a00 78%);opacity:0;transition:opacity .6s}
+.mb-step.dim::before{background:#c98a45}
+.mb-step.dim::after{opacity:.22}
+.mb-step.lit::before{background:#fff3d6;box-shadow:0 0 5px 1px #ffd08a,0 2px 16px 4px #ffa93cc4;transition:none}
+.mb-step.lit::after{opacity:1;transition:opacity .08s}
+/* A linen blind on a motor: the case with its small light, the cloth, and the bar he holds. */
+.mb-blind>i{position:absolute;left:calc(var(--w)/-2);width:var(--w)}
+.mb-case{top:-8px;z-index:1;height:16px;border-radius:5px;background:linear-gradient(#fffaf0,#e2d6c2 55%,#b3a48c);box-shadow:0 0 0 .5px #6b5a4480,0 5px 9px -2px #0008}
+.mb-case::after{content:"";position:absolute;right:8px;top:6px;width:4px;height:4px;border-radius:50%;background:#8c7d68}
+.mb-case.busy::after{background:var(--brand);box-shadow:0 0 6px 2px #ff8a4ab3}
+.mb-cloth{top:0;margin-left:4px;max-width:calc(var(--w) - 8px);background:linear-gradient(90deg,#3b230f4d,#3b230f00 13% 87%,#3b230f42),linear-gradient(#3b230f66,#3b230f00 36px),linear-gradient(0deg,#3b230f3d 0 1px,#0000 1px 9px,#3b230f24 9px 10px,#0000 10px) 0 100%/100% 24px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='a' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .62' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .22 0 0 0 0 .1 0 0 0 1.15 -.5'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23a)'/%3E%3C/svg%3E") 0 100%/112px,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='a' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.62 .012' numOctaves='2' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .22 0 0 0 0 .1 0 0 0 1.15 -.5'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23a)'/%3E%3C/svg%3E") 0 100%/112px,linear-gradient(90deg,#e0cba8,#eddcc0 45%,#dcc6a2);box-shadow:0 10px 22px -6px #0007}
+.mb-bar{top:-5px;height:10px;border-radius:5px;background:linear-gradient(#ff9a66,var(--brand) 45%,#a93a12);box-shadow:0 0 0 .5px #7a2a0d,0 6px 9px -2px #0008}
+/* A burst where hands meet. */
+.mb-pop{position:fixed;z-index:97;width:0;height:0;pointer-events:none}
+.mb-pop::before,.mb-pop::after{content:"";position:absolute;left:-34px;top:-34px;width:68px;height:68px;animation:mb-pop .5s ease-out both}
+.mb-pop::before{border-radius:50%;border:3px solid #ffc46b}
+.mb-pop::after{background:#fff3d6;clip-path:polygon(50% 0,58% 34%,85% 15%,66% 42%,100% 50%,66% 58%,85% 85%,58% 66%,50% 100%,42% 66%,15% 85%,34% 58%,0 50%,34% 42%,15% 15%,42% 34%)}
+@keyframes mb-pop{0%{scale:.2;opacity:1}60%{opacity:1}100%{scale:1.25;opacity:0}}
+/* An old switch plate, riding on the logo row. */
+.mb-old{position:fixed;left:0;top:0;z-index:94;width:calc(var(--s)*.8);height:var(--s);border-radius:4px;background:linear-gradient(#fffdf6,#d9cdb6);box-shadow:0 0 0 1px #8b7d66,0 4px 8px -2px #0007;pointer-events:none}
+.mb-old::before{content:"";position:absolute;inset:18% 27%;border-radius:3px;background:linear-gradient(#5c5145 50%,#2f2922 50%)}
+
+/* The house: one window per game. */
+.mb-house{position:fixed;left:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:93;display:flex;align-items:center;min-height:62px;padding:8px 13px;border-radius:18px;border:1px solid #ffffff24;background:#151515f2;color:var(--paper);text-align:left;line-height:1.3;cursor:pointer;box-shadow:0 14px 30px -10px #000a;animation:mb-rise .5s var(--ease-card);transition:border-color .2s,opacity .3s,visibility .3s}
+.mb-house.tuck{opacity:0;visibility:hidden}
+.mb-house.dev{bottom:72px} /* Next's own button sits in this corner in development */
+.mb-house:hover{border-color:#ffc46b88}
+.mb-house:focus-visible,.mb-party button:focus-visible{outline:2px solid #ffc46b;outline-offset:3px}
+.mb-home{position:relative;display:grid;grid-template-columns:repeat(3,9px);gap:3px;padding:4px 5px 5px;margin-top:12px;background:#6b4a33;border-radius:0 0 3px 3px}
+.mb-home::before{content:"";position:absolute;left:-4px;right:-4px;bottom:100%;height:12px;background:var(--brand);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.mb-home i{height:8px;border-radius:1.5px;background:#1c130d;transition:background .3s,box-shadow .3s}
+.mb-home i.on{background:#ffd27d;box-shadow:0 0 7px 1px #ffb24acc}
+.mb-home.broad{grid-template-columns:repeat(5,9px)}
+.mb-count{display:flex;align-items:center;white-space:nowrap}
+.mb-count b{margin-left:10px;font-size:14px;font-weight:700}
+.mb-count span{max-width:0;overflow:hidden;font-size:13.5px;color:#cfc8bb;transition:max-width .45s var(--ease-card),margin .45s}
+.mb-house.wide .mb-count span,.mb-house:hover .mb-count span,.mb-house:focus-visible .mb-count span{max-width:200px;margin-left:10px}
+@keyframes mb-rise{from{opacity:0;transform:translateY(16px)}}
+.mb-party{position:fixed;left:18px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:96;width:min(320px,calc(100vw - 36px));padding:20px;border-radius:20px;background:var(--paper);color:var(--text-light);box-shadow:0 24px 50px -14px #000b;animation:mb-rise .5s var(--ease-card) both}
+.mb-party>b{display:block;padding-right:30px;font-size:20px;font-weight:700;letter-spacing:-.02em}
+.mb-party>span{display:block;margin:6px 0 16px;font-size:14.5px;line-height:1.45;color:#55514a}
+.mb-party .btn{width:100%;margin:0}
+.mb-x{position:absolute;right:8px;top:8px;display:grid;place-items:center;width:44px;height:44px;border:0;background:none;color:#55514a;cursor:pointer}
+.mb-sky{position:fixed;inset:0;z-index:97;overflow:hidden;pointer-events:none}
+.mb-sky:empty{display:none}
+.mb-sky i{position:absolute;left:0;top:0}
+.mb-spark{width:16px;height:16px;margin:-8px;border-radius:50%;background:#fff3d6;box-shadow:0 0 18px 7px #ffb24ab0}
+@media (max-width:833px){.mb-house{left:12px;bottom:calc(14px + env(safe-area-inset-bottom));min-height:50px;padding:4px 10px 4px 8px;border-radius:15px}.mb-home{grid-template-columns:repeat(3,7px);gap:2px;padding:3px 4px 4px}.mb-home.broad{grid-template-columns:repeat(5,7px)}.mb-home i{height:6px}.mb-home::before{height:10px;left:-3px;right:-3px}.mb-count b{margin-left:8px;font-size:13px}.mb-party{left:12px;bottom:calc(80px + env(safe-area-inset-bottom))}}

@@ -13,3 +13,5 @@ The middle step image reuses `public/media/home/gen/touch-detail-v2.webp`.
 - `hero-premium.webp`: edit of `hero.webp`, reference `products/studio/premium-textured-touch-switches.webp`.
 
 2026-12-17: `step-plan-icons.webp` are the earlier images with the touch rings replaced by icons from the client's panel icon chart (composited locally, no AI).
+
+2026-12-30: `hero-premium-v2.webp` is `hero-premium.webp` with the logo on the switch moved from top left to bottom right (composited locally, no AI).

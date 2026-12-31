@@ -1,10 +1,20 @@
 /* Site header and footer: logo, links with flyouts, search, bag and Book a Demo; a brand column, four link columns and updates sign-up. */
 
-.hdr{position:relative;z-index:100;background:#0b0c0b;border-bottom:1px solid #ffffff14}
-.hdr.over{position:fixed;top:0;left:0;right:0;background:linear-gradient(#0b1a3359,#0000);border-bottom:0;transition:background .35s,backdrop-filter .35s}
+.hdr{position:sticky;top:-16px;z-index:100;background:#0b0c0b;border-bottom:1px solid #ffffff14}
+.hdr.over{position:fixed;top:0;left:0;right:0;background:linear-gradient(#0b1a3359,#0000);border-bottom:0;transition:background .35s,backdrop-filter .35s,transform .3s var(--ease)}
 .hdr.over.scrolled{background:#0b0c0bcc;backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4)}
-@media (max-width:1000px){.hdr.over.open{position:fixed;background:#0b0c0b;backdrop-filter:none;-webkit-backdrop-filter:none;transition:none}}
-.hdr-inner{display:flex;align-items:center;gap:24px;max-width:1240px;height:68px;margin:0 auto;padding:0 24px}
+/* Once the page scrolls, the 68px bar slides up 16px and its contents shrink into the 52px left showing (--hdr-slim). The box keeps its height, so nothing on the page jumps. */
+.hdr.over.slim{top:-16px}
+.hdr{transition:transform .3s var(--ease)}
+.hdr.tucked{transform:translateY(-100%)}
+.hdr-inner{transition:padding-top .25s var(--ease)}
+.hdr-logo img{transition:width .25s var(--ease)}
+.hdr.slim:not(.open) .hdr-inner{padding-top:16px}
+.hdr.slim:not(.open) .hdr-logo img{width:112px}
+.hdr.slim:not(.open) .hdr-cta{min-height:0;padding-block:6px}
+@media (prefers-reduced-motion:reduce){.hdr,.hdr.over,.hdr-inner,.hdr-logo img{transition:none}}
+@media (max-width:1000px){.hdr.over.open{position:fixed;top:0;background:#0b0c0b;backdrop-filter:none;-webkit-backdrop-filter:none;transition:none}}
+.hdr-inner{box-sizing:border-box;display:flex;align-items:center;gap:24px;max-width:1240px;height:68px;margin:0 auto;padding:0 24px}
 .hdr-logo{display:flex;align-items:center;flex-shrink:0}
 .hdr-logo img{width:142px;height:auto}
 .hdr-links{display:flex;height:100%;margin:0 0 0 12px;padding:0;list-style:none}
@@ -102,14 +112,17 @@
 .hdr-bag b{position:absolute;top:4px;right:4px;display:inline-flex;align-items:center;justify-content:center;min-width:16px;height:16px;background:#f05a28;color:#fff;border-radius:999px;font-size:9px;font-weight:700}
 .hdr .bag-count{left:auto;right:3px;bottom:4px}
 .hdr-cta{margin-left:10px}
-/* Book a Demo swells and shrinks, sending out a ring on each beat. It holds still, slightly bigger, while it is pointed at. */
-.hdr .hdr-cta{position:relative;background:linear-gradient(135deg,var(--amber),var(--brand) 55%) border-box;animation:cta-pop 1.7s ease-in-out infinite}
-.hdr .hdr-cta::after{content:"";position:absolute;inset:0;border:2px solid var(--brand);border-radius:inherit;pointer-events:none;opacity:0;animation:cta-ring 1.7s ease-out infinite}
-.hdr .hdr-cta:is(:hover,:focus-visible){scale:1.1;animation:none}
-.hdr .hdr-cta:is(:hover,:focus-visible)::after{animation:none}
-@keyframes cta-pop{0%,100%{scale:1}45%{scale:1.12}}
-@keyframes cta-ring{0%,30%{opacity:0;transform:none}45%{opacity:.8}100%{opacity:0;transform:scale(1.22,1.6)}}
-@media (prefers-reduced-motion:reduce){.hdr .hdr-cta,.hdr .hdr-cta::after{animation:none}}
+/* Book a Demo: a soft glow that breathes and one small pop every few seconds. Pointing at it lifts the glow; the click burst is in GlobalNav. */
+.hdr .hdr-cta{position:relative;background:var(--brand);font-weight:600;transition:background-color .2s ease,scale .25s cubic-bezier(.2,.8,.3,1);animation:cta-pop 4.8s ease-in-out infinite}
+.hdr .hdr-cta::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;box-shadow:0 0 18px 1px #f05a28b3,0 0 38px 4px #f05a2859;opacity:.4;transition:opacity .25s ease;animation:cta-glow 4.8s ease-in-out infinite}
+@media (hover:hover){
+ .hdr .hdr-cta:hover{background:var(--brand-hover);scale:1.05;animation:none}
+ .hdr .hdr-cta:hover::after{opacity:1;animation:none}
+}
+.hdr .hdr-cta:active{background:var(--brand-active);scale:.95;animation:none}
+@keyframes cta-pop{0%,76%,100%{scale:1}84%{scale:1.07}91%{scale:.99}}
+@keyframes cta-glow{0%,60%,100%{opacity:.4}30%{opacity:.7}84%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.hdr .hdr-cta,.hdr .hdr-cta::after{animation:none;transition:none}.hdr .hdr-cta:is(:hover,:active){scale:1}}
 .hdr-cta-short{display:none}
 .hdr-menu,.hdr-sheet{display:none}
 /* Small laptops: tighter links, so the bigger logo and the button both fit. */
@@ -119,11 +132,7 @@
  .hdr-cta-short{display:inline}
  .hdr .hdr-cta{min-width:0;min-height:36px;margin:0 2px 0 4px;padding:0 14px;font-weight:600}
  .hdr-menu{display:grid}
- /* The header stays in reach on long pages, except where a page has its own sticky bar. */
- .hdr:not(.over){position:sticky;top:0;transition:transform .3s var(--ease)}
- .hdr.tucked:not(.open){transform:translateY(-100%)}
- body:has(.lnav,.wa-nav,.sh-nav,.sim,.xp) .hdr:not(.over):not(.open){position:relative;transform:none}
- .hdr.open{position:sticky;top:0;background:#0b0c0b;transform:none;transition:none}
+ .hdr.open{position:sticky;top:0;background:#0b0c0b;transition:none}
  .hdr-icon{width:44px;height:44px}
  .hdr-actions{gap:0;margin-right:-10px}
  .hdr-logo{min-height:44px}

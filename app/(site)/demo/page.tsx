@@ -16,7 +16,7 @@ export default async function DemoPage({searchParams}:{searchParams:Promise<{pro
  return <div className="demo-page">
   <section className="demo-hero" aria-labelledby="demo-title">
    <div className="demo-visual">
-    <img src="/media/demo/hero-premium.webp" alt="A Heseos consultant showing a homeowner a square black and chrome Heseos touch switch in their living room" fetchPriority="high"/>
+    <img src="/media/demo/hero-premium-v2.webp" alt="A Heseos consultant showing a homeowner a square black and chrome Heseos touch switch in their living room" fetchPriority="high"/>
     <div className="demo-toast" aria-hidden="true"><span className="demo-toast-dot"/><div><strong>Evening scene</strong><small>Lights 40% · Curtains closed</small></div></div>
     <div className="demo-visual-copy">
      <span className="demo-eyebrow">Free home demo</span>

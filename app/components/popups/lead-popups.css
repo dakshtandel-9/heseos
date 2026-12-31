@@ -62,20 +62,34 @@
 @media (max-width:734px){.lp-photo{box-shadow:0 1px 0 #ffffff1a,0 14px 30px #000000a6}}
 @media (prefers-reduced-motion:reduce){.lp .btn{transition:none}}
 
-/* Contact dock: Call and WhatsApp, bottom right. It moves up for the shop's bag button and the product page's quote bar. */
+/* Contact dock: Virtual demo, Call and WhatsApp, bottom right. It moves up for the shop's bag button and the product page's quote bar. */
 .cd{--up:0px;position:fixed;right:24px;bottom:calc(24px + env(safe-area-inset-bottom));z-index:70;display:grid;gap:12px;transform:translateY(calc(var(--up) * -1));transition:transform .4s var(--ease),opacity .3s,visibility .3s}
 .cd-btn{position:relative;display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:#f05a28;color:#fff;box-shadow:0 0 0 1px #ffffff2e,0 12px 28px -6px #0008;transition:transform .2s,box-shadow .2s}
 .cd-wa{background:#25d366}
+.cd-cal{background:#fffcf6;color:#b4421c}
 .cd-btn:focus-visible{outline:2px solid #fff;outline-offset:3px;box-shadow:0 0 0 7px #111311}
 .cd-btn span{position:absolute;right:calc(100% + 12px);padding:8px 13px;border-radius:999px;background:#111311;color:#f4f1ea;font-size:13px;font-weight:600;white-space:nowrap;opacity:0;transform:translateX(6px);pointer-events:none;transition:opacity .2s,transform .2s}
 .cd-btn:focus-visible span{opacity:1;transform:none}
 @media (hover:hover){.cd-btn:hover{transform:scale(1.06)}.cd-btn:hover span{opacity:1;transform:none}}
+.cd-more{display:none}
 body:has(.sh-fab) .cd{--up:64px}
 body:has(.pb-bar.show) .cd{--up:80px}
 body:has(.hdr.open,.sh-drawer.open) .cd{opacity:0;visibility:hidden}
 @media (max-width:734px){
- .cd{right:16px;bottom:calc(16px + env(safe-area-inset-bottom));gap:10px}
- .cd-btn{width:48px;height:48px}
+ .cd{right:14px;bottom:calc(14px + env(safe-area-inset-bottom));gap:12px;pointer-events:none}
+ .cd-btn{width:50px;height:50px}
+ .cd-btn:not(.cd-more){visibility:hidden;opacity:0;transform:translateY(14px) scale(.86);transition:opacity .2s,transform .28s var(--ease-card),visibility 0s .2s}
+ .cd-more{display:grid;order:1;pointer-events:auto;background:linear-gradient(135deg,var(--amber),var(--brand) 60%);color:var(--ink)}
+ /* Open: the three rise with their names, over a soft shade that keeps the names readable on any page. */
+ .cd::before{content:"";position:absolute;z-index:-1;right:-14px;bottom:calc(-14px - env(safe-area-inset-bottom));width:100vw;height:330px;background:radial-gradient(120% 100% at 100% 100%,#07090ce6 12%,#07090c99 46%,#07090c00 76%);opacity:0;transition:opacity .25s;pointer-events:none}
+ .cd.open::before{opacity:1}
+ .cd.open .cd-btn:not(.cd-more){visibility:visible;opacity:1;transform:none;pointer-events:auto;transition:opacity .22s var(--d,0s),transform .34s var(--ease-card) var(--d,0s),visibility 0s var(--d,0s)}
+ .cd.open .cd-call{--d:.04s}
+ .cd.open .cd-cal{--d:.08s}
+ .cd.open .cd-btn span{opacity:1;transform:none;font-size:14px;padding:9px 14px}
+ .cd.open .cd-more{background:var(--paper);color:var(--text-light)}
+ /* Out of the way while someone is typing. */
+ body:has(:is(main,.ftr) :is(input:not([type=range],[type=radio],[type=checkbox]),textarea,select):focus) .cd{opacity:0;visibility:hidden}
  .cd.waits{opacity:0;visibility:hidden}
  body:has(.cd) .ftr-legal{padding-bottom:88px}
 }

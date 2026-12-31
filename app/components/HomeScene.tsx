@@ -8,6 +8,7 @@ import { getTourPose } from '../../lib/tour';
 import { fitTourCamera, getTourFrame } from '../../lib/framing';
 import { getHouseLighting } from '../../lib/lighting';
 import { faceGeometry } from '../../lib/product-face';
+import { cdn } from '../../lib/media';
 type Device='lights'|'climate'|'standby';
 type Props={progress:number;chapter:number;power:PowerState;rotation:number;reducedMotion:boolean;resetView:number;onToggle:(device:Device)=>void;onReady:()=>void;onProgress:(value:number)=>void;onError:()=>void};
 const DEVICE_LABELS={lights:'All home lighting',climate:'Bedroom AC',standby:'Entertainment standby'};
@@ -33,7 +34,7 @@ export default function HomeScene(props:Props){
   const manager=new THREE.LoadingManager();
   manager.onLoad=()=>{if(alive&&!failed){assetsReady=true;latest.current.onProgress(1);}};
   manager.onError=()=>{failed=true;if(alive)setStatus('fallback');};
-  new GLTFLoader(manager).load('/assets/heseos-home.glb',gltf=>{
+  new GLTFLoader(manager).load(cdn('/assets/heseos-home.glb'),gltf=>{
    if(!alive){gltf.scene.traverse(obj=>{if(obj instanceof THREE.Mesh){obj.geometry.dispose();(Array.isArray(obj.material)?obj.material:[obj.material]).forEach(m=>m.dispose());}});return;}
    model=gltf.scene;scene.add(model);model.traverse(o=>{if(o instanceof THREE.Mesh){o.castShadow=true;o.receiveShadow=true;for(const m of Array.isArray(o.material)?o.material:[o.material])if(m instanceof THREE.MeshStandardMaterial){if(m.name==='house-warm-light'&&!materials.lights.includes(m))materials.lights.push(m);if(m.name==='tv-screen'||m.name==='tv-image'){if(o.name.startsWith('theatre-')){const copy=m.clone();o.material=copy;materials.tv.push(copy);}else if(!materials.houseTv.includes(m))materials.houseTv.push(m);}if(m.name==='climate-led'&&!materials.climate.includes(m))materials.climate.push(m);}}});latest.current.onProgress(.96);
   },event=>{if(alive&&event.total>0)latest.current.onProgress(event.loaded/event.total*.9);},()=>{failed=true;if(alive)setStatus('fallback');});

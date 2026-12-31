@@ -14,6 +14,8 @@ const P='perspective(1400px)';
 const REST=`${P} translate(0px,0px) scale(1) rotate(0deg) rotateY(0deg)`;
 const IO='cubic-bezier(.65,0,.35,1)';
 const angle=(i:number,n:number)=>(i-(n-1)/2)*15;
+// How far a card is really turned: the phone layout lays them out differently (NumberStack.css).
+const tilt=(card:HTMLElement)=>parseFloat(getComputedStyle(card.parentElement!).getPropertyValue('--r'))||0;
 
 // A card: the photo fills it, the figure and its label sit top-left, the corner that shows in the fan. The dealt card adds the detail line.
 function Face({value,label,photo,detail}:{value:string;label:string;photo?:Photo;detail?:string}){
@@ -42,7 +44,7 @@ export default function NumberStack({eyebrow,title,body,stats,details,photos,cta
  const fromHand=(i:number)=>{
   const c=cards.current[i],b=big.current;if(!c||!b)return null;
   const r=c.getBoundingClientRect(),q=b.getBoundingClientRect();
-  return `${P} translate(${r.left+r.width/2-(q.left+q.width/2)}px,${r.top+r.height/2-(q.top+q.height/2)}px) scale(${c.offsetWidth/b.offsetWidth}) rotate(${angle(i,n)}deg) rotateY(0deg)`;
+  return `${P} translate(${r.left+r.width/2-(q.left+q.width/2)}px,${r.top+r.height/2-(q.top+q.height/2)}px) scale(${c.offsetWidth/b.offsetWidth}) rotate(${tilt(c)}deg) rotateY(0deg)`;
  };
 
  // Fly in from the hand once the dialog has rendered, before it paints.

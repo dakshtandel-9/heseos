@@ -13,3 +13,6 @@ None of these show a real Heseos app screen. `hero.webp` and `install-edge-panel
 - `install-panel-premium.webp`: edit of `install-panel-4m.webp`, reference `products/studio/glass-touch-switches.webp`.
 
 2026-12-17: `hero-icons.webp` are the earlier images with the touch rings replaced by icons from the client's panel icon chart (composited locally, no AI).
+
+2026-12-30, Hugging Face Space HiDream-O1-Image (free). Illustrative.
+- `install-panel-indian-box.webp`: `install-panel-icons.webp` with only the wall box replaced by an Indian-style GI metal box with PVC conduit. The box is AI-generated; its wires were drawn and composited locally.

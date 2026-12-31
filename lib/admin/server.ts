@@ -9,7 +9,8 @@ export const id=()=>crypto.randomUUID();
 export class HttpError extends Error {constructor(public status:number,message:string){super(message);}}
 export const json=(data:unknown,status=200,headers:Record<string,string>={})=>Response.json(data,{status,headers:{'Cache-Control':'no-store',...headers}});
 export function fail(error:unknown){if(error instanceof HttpError)return json({error:error.message},error.status);console.error('Commerce request failed',error);return json({error:'Unable to save this request. Please try again.'},500);}
-export function sameOrigin(req:Request){const origin=req.headers.get('origin');if(origin&&origin!==new URL(req.url).origin)throw new HttpError(403,'Request origin is not allowed.');}
+// Compared with the Host header, not req.url: behind Nginx, req.url holds the internal address (127.0.0.1:3000).
+export function sameOrigin(req:Request){const origin=req.headers.get('origin');if(origin&&(!URL.canParse(origin)||new URL(origin).host!==(req.headers.get('host')||new URL(req.url).host)))throw new HttpError(403,'Request origin is not allowed.');}
 export async function body(req:Request){sameOrigin(req);const raw=await req.text();if(raw.length>40000)throw new HttpError(413,'Request is too large.');try{return JSON.parse(raw);}catch{throw new HttpError(400,'Invalid request.');}}
 export function str(value:unknown,label:string,max=300,required=true){if(typeof value!=='string'||value.length>max||(required&&!value.trim()))throw new HttpError(400,`Enter a valid ${label}.`);return value.trim();}
 export function email(value:unknown,required=true){const v=str(value??'','email address',254,required).toLowerCase();if((required||v)&&!/^\S+@\S+\.\S+$/.test(v))throw new HttpError(400,'Enter a valid email address.');return v;}

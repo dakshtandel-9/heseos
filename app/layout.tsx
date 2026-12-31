@@ -26,4 +26,4 @@ export async function generateMetadata(): Promise<Metadata> {
  return gsc ? { ...BASE_METADATA, verification: { google: gsc } } : BASE_METADATA;
 }
 export const viewport: Viewport = {themeColor:'#000000',colorScheme:'dark light'};
-export default function RootLayout({children}:Readonly<{children:React.ReactNode}>){return <html lang="en-IN"><body>{children}</body></html>}
+export default function RootLayout({children}:Readonly<{children:React.ReactNode}>){return <html lang="en-IN"><body suppressHydrationWarning>{children}</body></html>}

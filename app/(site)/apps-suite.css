@@ -38,7 +38,7 @@
 @keyframes wa-nudge{50%{transform:translateY(4px)}}
 
 /* Sticky app switcher */
-.wa-nav{position:sticky;top:0;z-index:60;border-block:1px solid #ffffff12;background:#05080fd9;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.wa-nav{position:sticky;top:var(--hdr-now);transition:top .3s var(--ease);z-index:60;border-block:1px solid #ffffff12;background:#05080fd9;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .wa-nav>div{display:flex;justify-content:center;gap:6px;max-width:1250px;margin:auto;padding:9px 16px;overflow-x:auto;scrollbar-width:none}
 .wa-nav a{display:inline-flex;flex:none;align-items:center;gap:8px;min-height:38px;padding:0 15px;border-radius:99px;color:#b4bccb;font-size:14px;font-weight:600;transition:background .3s,color .3s}
 .wa-nav img{border-radius:5px}.wa-nav a:hover{color:#fff;background:#ffffff0d}.wa-nav a[aria-current]{background:#fff;color:#0b0d12}

@@ -6,7 +6,7 @@ import { revalidateTag } from 'next/cache';
 import { cleanIntegration, INTEGRATIONS_TAG, readIntegrations, type Integrations } from '../../../../lib/integrations';
 export const dynamic='force-dynamic';
 type Context={params:Promise<{path:string[]}>};
-const cookie=(req:Request,token:string,age=28800)=>`heseos_admin=${token}; HttpOnly; SameSite=Strict; Path=/; Max-Age=${age}${new URL(req.url).protocol==='https:'?'; Secure':''}`;
+const cookie=(req:Request,token:string,age=28800)=>`heseos_admin=${token}; HttpOnly; SameSite=Strict; Path=/; Max-Age=${age}${new URL(req.url).protocol==='https:'||req.headers.get('x-forwarded-proto')==='https'?'; Secure':''}`;
 const sessionToken=(req:Request)=>req.headers.get('cookie')?.split(';').map(v=>v.trim()).find(v=>v.startsWith('heseos_admin='))?.slice(13);
 const rows=<T,>(snap:QuerySnapshot)=>snap.docs.map(d=>d.data() as T);
 const col=(name:string)=>store().collection(name);

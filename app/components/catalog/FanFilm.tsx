@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useRef } from 'react';
+import { cdn } from '../../../lib/media';
 // A film scrubbed by scroll: its time follows the enclosing scene's progress (--p, set and eased by ScrollScenes). Between
 // start and start+span of the scene it runs from `from` to `to` (fractions of the film), so two films can share one scene.
 // Files are encoded with a keyframe every few frames so seeking stays smooth. With reduced motion ScrollScenes doesn't run,
@@ -23,7 +24,7 @@ export default function FanFilm({src,srcSmall,poster,start,span,from=0,to=1,clas
   return()=>{io.disconnect();cancelAnimationFrame(frame);};
  },[start,span,from,to]);
  return <video ref={ref} className={className} muted playsInline preload="auto" poster={poster} disablePictureInPicture tabIndex={-1} aria-hidden="true">
-  {srcSmall&&<source src={srcSmall} type="video/mp4" media="(max-width: 860px)"/>}
-  <source src={src} type="video/mp4"/>
+  {srcSmall&&<source src={cdn(srcSmall)} type="video/mp4" media="(max-width: 860px)"/>}
+  <source src={cdn(src)} type="video/mp4"/>
  </video>;
 }

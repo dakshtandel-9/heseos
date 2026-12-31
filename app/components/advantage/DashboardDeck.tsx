@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { DashScreen } from './DashScreens';
+import { cdn } from '../../../lib/media';
 
 export type Deck = { key: string; eyebrow: string; title: string; body: string; points: string[]; label: string };
 
@@ -64,7 +65,7 @@ export default function DashboardDeck({ items, children }: { items: Deck[]; chil
         </div>
       </div>
       <div className="adv-lap" role="img" aria-label={items[active].label}>
-        <video ref={film} className="adv-lap-film" src="/media/advantage/laptop-open.mp4" poster="/media/advantage/laptop-closed.webp" muted playsInline preload="auto" disablePictureInPicture tabIndex={-1} aria-hidden="true" />
+        <video ref={film} className="adv-lap-film" src={cdn('/media/advantage/laptop-open.mp4')} poster="/media/advantage/laptop-closed.webp" muted playsInline preload="auto" disablePictureInPicture tabIndex={-1} aria-hidden="true" />
         <div className="adv-lap-still" aria-hidden="true">
           <div className="adv-lap-screen">
             {items.map((it, i) => <div key={it.key} className={`adv-lap-dash${active === i ? ' on' : ''}`}><DashScreen kind={it.key} /></div>)}

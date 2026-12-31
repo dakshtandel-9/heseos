@@ -15,9 +15,11 @@ import PanelStudio from '../components/home/PanelStudio';
 import AppShowcase from '../components/home/AppShowcase';
 import PackageShowcase from '../components/home/PackageShowcase';
 import HowItWorks from '../components/home/HowItWorks';
+import SpotTap from '../components/home/SpotTap';
 import Mascot from '../components/mascot/Mascot';
 import TestimonialReel from '../components/testimonials/TestimonialReel';
 import { REEL } from '../../lib/testimonials';
+import { cdn } from '../../lib/media';
 import type { Metadata } from 'next';
 import { HOME_DESCRIPTION, HOME_TITLE, pageMetadata } from '../../lib/seo';
 export const metadata: Metadata = pageMetadata({title:HOME_TITLE,absoluteTitle:true,description:HOME_DESCRIPTION,path:'/',ogDescription:'We are a team of best seasoned players in the IOT industry with Direct and Indirect experience ranging from 7 years to 45 years in the specific Smart Electrical Field.'});
@@ -63,7 +65,7 @@ export default function Home(){
     <Head id="solutions-title" eyebrow={SOLUTIONS_SECTION.eyebrow} title={SOLUTIONS_SECTION.title} body={SOLUTIONS_SECTION.body}/>
     <div className="sol" data-reveal>{SOLUTIONS_SECTION.cards.map((c,i)=><SiteLink key={c.title} className="sol-card" href={`/demo?space=${encodeURIComponent(c.title)}`} aria-label={`Explore ${c.title}`}>
      <img src={c.image} alt="" loading="lazy"/>
-     {'video' in c&&<video src={c.video} poster={c.poster} autoPlay muted loop playsInline preload="metadata" aria-hidden="true"/>}
+     {'video' in c&&<video src={cdn(c.video)} poster={c.poster} autoPlay muted loop playsInline preload="metadata" aria-hidden="true"/>}
      <span className="sol-n">0{i+1}</span>
      <span className="sol-copy"><span className="sol-name"><span className="sol-ico"><HomeIcon name={c.icon} size={18}/></span>{c.title}</span><span className="sol-body">{c.body}</span></span>
     </SiteLink>)}</div>
@@ -84,12 +86,12 @@ export default function Home(){
   <section className="hsx lt" aria-labelledby="listens-title">
    <div className="hw">
     <Head id="listens-title" eyebrow="Connected living" title={LISTENS.title} body={LISTENS.body}/>
-    <figure className="ls-media" data-reveal>
+    <SpotTap>
      <img src={LISTENS.image} alt="An open-plan living room with a ceiling fan, downlights, curtains, a touch panel, a smart door lock and a smart plug" loading="lazy"/>
      {LISTENS.hotspots.map(h=><SiteLink key={h.label} href={h.href} aria-label={`${h.label}: ${h.detail}`} className={'spot'+(h.x>60?' left':'')+(h.y<20?' below':'')} style={{left:`${h.x}%`,top:`${h.y}%`}}>
       <span className="spot-dot" aria-hidden="true"/><span className="spot-card"><b>{h.label}</b><span>{h.detail}</span></span>
      </SiteLink>)}
-    </figure>
+    </SpotTap>
     <ul className="ls-points" data-reveal>{LISTENS.points.map(p=><li key={p.title}><span className="pi"><HomeIcon name={p.icon} size={20}/></span><span><b>{p.title}</b><span>{p.body}</span></span></li>)}</ul>
    </div>
   </section>

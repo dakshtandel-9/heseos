@@ -1,1 +1,5 @@
 @import 'tailwindcss';
+
+/* Text and images on the site can't be highlighted; form fields still can. */
+html { -webkit-user-select: none; user-select: none; }
+input, textarea, select, [contenteditable='true'] { -webkit-user-select: text; user-select: text; }

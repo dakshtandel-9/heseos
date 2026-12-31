@@ -33,7 +33,7 @@
 .sh-hero-stats dt{color:#a9a59d;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
 
 /* Sticky aisle index */
-.sh-nav{position:sticky;top:0;z-index:40;height:var(--nav-h);border-bottom:1px solid var(--line);background:#f5f2ecf0;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.sh-nav{position:sticky;top:var(--hdr-now);transition:top .3s var(--ease);z-index:40;height:var(--nav-h);border-bottom:1px solid var(--line);background:#f5f2ecf0;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 .sh-nav ol{display:flex;align-items:center;gap:4px;height:100%;margin:0;padding:0 var(--edge);list-style:none;overflow-x:auto;scrollbar-width:none}
 .sh-nav ol::-webkit-scrollbar{display:none}
 .sh-nav a{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:999px;color:var(--muted);font-size:13.5px;font-weight:550;white-space:nowrap;transition:background .2s,color .2s}
@@ -47,7 +47,7 @@
 .sh-aisle--dark{--muted:#a9a59d;--line:#ffffff1f;background:var(--night);color:#f5f3ef}
 .sh-aisle.is-pinned{--travel:max(0px,calc(var(--n) * (var(--card) + var(--gap)) + var(--card) * .8 + 2 * var(--edge) - 100vw));height:calc(100svh + var(--travel))}
 .sh-stage{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:center;gap:clamp(22px,4svh,44px);padding-block:calc(var(--nav-h) + 56px) 72px;overflow:hidden}
-.is-pinned .sh-stage{position:sticky;top:0;height:100svh;padding-block:calc(var(--nav-h) + 20px) 32px}
+.is-pinned .sh-stage{position:sticky;top:0;height:100svh;padding-block:calc(var(--hdr-slim) + var(--nav-h) + 20px) 32px}
 .sh-numeral{position:absolute;top:calc(var(--nav-h) - 10px);right:calc(var(--edge) - .06em);z-index:-1;font-size:clamp(140px,20vw,300px);font-weight:700;line-height:1;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1px var(--line);pointer-events:none;font-variant-numeric:tabular-nums}
 .sh-aisle-head{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;padding-inline:var(--edge)}
 .sh-aisle-no{display:block;margin-bottom:12px;color:var(--accent-ink);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}

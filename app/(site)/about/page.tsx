@@ -84,7 +84,7 @@ export default function AboutPage() {
           <p className="about-made-in-india">Made in India. Proudly serving the world.</p>
         </div>
         <figure className="about-frame about-intro-photo has-caption" data-reveal>
-          <Image src="/media/about/intro-premium.webp" alt="Illustrative image: a hand touching a Heseos Premium Brushed Touch Switch, a square champagne-gold switch with four keys, on a sunlit plaster wall" fill sizes="(max-width: 700px) 100vw, 55vw" />
+          <Image src="/media/about/intro-premium-no-logo.webp" alt="Illustrative image: a hand touching a Heseos Premium Brushed Touch Switch, a square champagne-gold switch with four keys, on a sunlit plaster wall" fill sizes="(max-width: 700px) 100vw, 55vw" />
           <figcaption>Designed for the spaces we live in · Illustrative</figcaption>
         </figure>
       </div>

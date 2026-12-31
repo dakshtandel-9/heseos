@@ -21,3 +21,5 @@ Replaced on this page: `/media/home/cta-dusk.webp` (hero), the former catalogue 
 - `intro-premium.webp`: edit of `intro-4m.webp`, reference `products/studio/premium-brushed-touch-switches.webp`.
 
 2026-12-17: `craft-panel-icons.webp`, `retrofit-range-icons.webp` are the earlier images with the touch rings replaced by icons from the client's panel icon chart (composited locally, no AI).
+
+2026-12-30: `intro-premium-no-logo.webp` is `intro-premium.webp` with the logo mark removed from the switch (retouched locally, no AI).

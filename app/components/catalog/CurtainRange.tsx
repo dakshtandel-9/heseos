@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ArrowDown, ArrowUp, Pause } from 'lucide-react';
 import ScrollScenes from './ScrollScenes';
+import { cdn } from '../../../lib/media';
 import './curtain-range.css';
 
 // The Curtain Automation range page, told the way the motor feels at home: the hero opens on a lowered roller blind that
@@ -43,8 +44,8 @@ class Motor{
 
 function Film({film,poster,className,videoRef}:{film:string;poster:string;className?:string;videoRef:React.RefObject<HTMLVideoElement|null>}){
  return <video ref={videoRef} className={className} muted playsInline preload="auto" poster={poster} disablePictureInPicture tabIndex={-1} aria-hidden="true">
-  <source src={`${MEDIA}${film}-720.mp4`} type="video/mp4" media="(max-width: 860px)"/>
-  <source src={`${MEDIA}${film}.mp4`} type="video/mp4"/>
+  <source src={cdn(`${MEDIA}${film}-720.mp4`)} type="video/mp4" media="(max-width: 860px)"/>
+  <source src={cdn(`${MEDIA}${film}.mp4`)} type="video/mp4"/>
  </video>;
 }
 // iOS only decodes frames for seeking once a video has played.
